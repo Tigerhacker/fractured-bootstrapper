@@ -52,11 +52,54 @@ The 2017 cook left it null. No other export-table field (flags, super, outer, cl
   - `ShipDetectionArea_Unknown` (461 → 428) and its `Timeline_WarpSphere` (794 → 12 bytes,
     properties emptied: the timeline's curve tracks are gone).
   - the level script class, its CDO, 19 functions (incl. `ExecuteUbergraph`, 12,135 → 12,226 B).
-  - **added**: functions `CharonVoiceCombat`, `CharonVoiceFinished`, `CharonDispatchStoryVoice`,
-    `CharonRewardReady`, `CharonDisplayRewardBanner`, and 18 variables (`CharonVoice*Sent`,
-    `CharonSpotted/CombatVoicePending`, `CharonReward*`, `CharonVisibilityMainHUD/Sector`, …),
-    with new imports of `AudioController.TriggerVOEventFromBlueprint/AndWait`,
-    `TargetingComponent.GetSelectedTarget`, `W_Notifications` widgets, `W_Minimap(Sector)`.
+    15 of the functions differ only in their ubergraph entry `IntConst` (+18, a side effect of the
+    longer ubergraph).
+  - **added**: 23 exports (#929–#951) and 65 imports (337 → 402). #929–#932
+    (`CharonVisibilityMainHUD/Sector`, `CharonLineHitDistance`, `CharonSphereHitDistance`) are
+    locals for the minimap refresh and the extra `BreakHitResult` outputs: compatibility, despite
+    the prefix. #933–#951 are the voice lines and reward banner (next section).
+
+## Where the added voice lines and reward banner live
+
+All of it is compiled blueprint bytecode in `Map_ActionConquest_Alpha_Design_Halloween` (`.umap` +
+`.uexp`); there is no source for it in this repo, the author's repo or PRs #7/#8. The other 10
+packages take no part. Found by disassembling every function of the old and new package (all
+decode without error and match their stored bytecode size); the disassembler is not in this repo.
+Offsets below are in the `.uexp` (export offset − 170,107, the header size).
+
+| Export | What it is | `.uexp` range |
+|---|---|---|
+| #943 `CharonDispatchStoryVoice` | Client VO sequencer, polled every tick. Plays one line at a time through `AudioController.TriggerVOEventAndWait` (stock), callback `CharonVoiceFinished`: `Halloween_StartLevel` once at match start (game stage 4); `Halloween_CharonSpotsPlayer` once the local player is in the hidden sector; `Halloween_CharonEngage` once Charon has a target | 227978–228704 |
+| #941 `CharonVoiceFinished` (+ #942) | Latent callback: clears `CharonVoiceBusy` | 227888–227978 |
+| #937 `CharonVoiceCombat` | Reliable multicast: marks the Engage line pending on clients | 227668–227774 |
+| #948 `CharonRewardReady` (+ #949, #950) | Reliable multicast: stores winning team and bounty, marks the banner pending | 228852–229099 |
+| #951 `CharonDisplayRewardBanner` | Client, polled every tick: fills `W_Notifications`' ally/enemy "+amount" texts and images and plays its `KillNotification_Charon` animation. That animation is already in the stock `W_Notifications` (Oct 2017 and current `BP.pak`); no widget is added | 229099–231456 |
+| #933–#936, #938–#940, #944–#947 | 9 bool and 2 int state variables (`CharonVoice*Sent`, `CharonVoiceBusy`, `Charon*Pending`, `CharonRewardBannerShown`, `CharonRewardTeam/Amount`), not replicated | 227516–228852 (interleaved) |
+| #427 class, #428 CDO | 5 `FuncMap` entries and the `Children` chain for the above; 11 defaults, all false/0 | — |
+
+Hooks into the historical level script:
+
+- `ReceiveTick` (#375, 72 → 305 B): two calls prepended (`CharonDisplayRewardBanner`,
+  `CharonDispatchStoryVoice`, uexp 27286–27306); original body kept; a **dedicated-server-only**
+  combat detector appended (27331–27544): once per match, if the Halloween bot's
+  `TargetingComponent.GetSelectedTarget()` is valid and the bot is alive, call `CharonVoiceCombat`.
+- `PlayerJoinedHiddenSector` (#346, 74 → 200 B): after the original call (25623–25749), if the
+  joining player is the local one, mark the Spotted line pending.
+- `ExecuteUbergraph` (#336): the single `MiningGameState.BP_AddResource(team, BadmanBounty)` that
+  pays Charon's bounty (uexp 13760–13810; every bounty value, 2,000–12,500, goes through it) is
+  replaced by a jump to a block appended at the end of the script (25012–25073). That block makes
+  the same `BP_AddResource` call, then calls `CharonRewardReady`, then jumps back.
+
+**Removing it** is separable from the compatibility work: deleting the two prepended calls in
+`ReceiveTick` alone silences every line and the banner (nothing else calls the two functions). A
+full removal would also drop the detector and the `PlayerJoinedHiddenSector` addition, restore the
+original 30-byte `BP_AddResource` statement and delete the appended block (no jump target moves),
+and delete exports #933–#951 (the last 19, so nothing renumbers). Not built or tested.
+
+The rest of the 151 changed `Design_Halloween` exports (126 `BoxComponent`s,
+`ShipDetectionArea_Unknown`, `Timeline_WarpSphere`, `SetHiddenSectorVisibility`'s minimap
+refresh, the entry-offset shifts) and the remaining ubergraph edits (`BreakHitResult` outputs,
+patrol-index fix) are compatibility work, in byte ranges separate from the hooks above.
 
 ## What the patch does
 
@@ -72,14 +115,20 @@ asset is overridden (every path is new to the current game).
 - `Timeline_WarpSphere` losing its tracks and the two removed curve imports look like references
   to sub-objects that no longer exist in the current `ShipDetectionAreaBlueprint`. Not confirmed.
 - **The voice triggers and the reward banner are new behaviour**, not compatibility. The author
-  says so too ("not claiming … exact original 2017 timing"). They use only existing recordings and
-  widgets.
+  says so too ("not claiming … exact original 2017 timing"). They use existing VO event names and
+  the stock notification widget.
 
 ## Not established / limitations
 
-- Bytecode inside the 151 changed Design_Halloween exports was not disassembled here; the list
-  above says *which* exports changed, not every instruction. The voice/banner additions cannot be
-  removed without re-authoring that bytecode.
+- **The Engage line needs a dedicated server**: its detector is gated on `IsDedicatedServer`, so
+  it never plays on a listen server or in standalone play. The intro and Spotted lines and the
+  banner do not depend on it.
+- If the VO callback never fires, `CharonVoiceBusy` stays set and no later line plays.
+- The `Halloween_*` VO event names were not checked against the game's audio banks.
+- Leftovers: `AudioController.TriggerVOEventFromBlueprint` is imported and named in the
+  preload-dependency lists of `BeginForPvP`, `PlayerJoinedHiddenSector` and `CharonVoiceCombat`
+  (as is `CharonVoiceIntroSent` for `BeginForPvP`), but no script calls it. Probably an earlier
+  design; harmless as far as can be seen statically.
 - The reflection capture's "lossless" conversion (size drop 1.57 MB → 0.28 MB) is the author's
   claim; not verified pixel by pixel.
 - Not tested in-game on this branch. Requires matching server event logic.

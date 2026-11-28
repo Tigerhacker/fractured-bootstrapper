@@ -45,6 +45,46 @@ Omega_Art_BuiltData `.uexp` and `.ubulk`; T3Jump `.ubulk`.
   imports: `ShipPawn.bServerFinishedPostSpawn`, `TargetingComponent.GetSelectedTarget`,
   `ShipPawn.GetCurrentSector`, the `W_ScoreGamma` widgets, `Widget.RemoveFromParent`.
 
+## Where the added combat taunts live
+
+All of it is compiled blueprint bytecode in `Blueprints/Makichika/Xmas/XmasEventLogic` (`.uasset` +
+`.uexp`); there is no source for it in this repo, the author's repo or PRs #7/#8. The placed
+`XmasEventLogic_Restored` actor in Omega_Design has no taunt-specific properties, and a name scan
+of all 11 packages finds the taunt names only in XmasEventLogic. Found by disassembling every
+function of this package and of the current game's XmasEventLogic (all decode without error and
+match their stored bytecode size); the disassembler is not in this repo. Offsets are in the `.uexp`.
+
+| Export | What it is | `.uexp` range |
+|---|---|---|
+| e596 `XmasDetectCombat` (+ e597 local) | Dedicated server, polled every tick: once per boss pawn, if the Xmas bot is spawned (`bServerFinishedPostSpawn`), alive and its `TargetingComponent.GetSelectedTarget()` is a ShipPawn in its own sector, call `XmasCombatTargeted` | 0xdf46–0xe128 |
+| e595 `XmasCombatTargeted` | Reliable multicast: marks a taunt pending on clients | 0xdf00–0xdf46 |
+| e598 `XmasSelectEncounterVoice` (+ e599, e600) | Pure `Name(Name OriginalEvent)`: returns `OriginalEvent`, except on a client with a taunt pending after the first intro line, where it returns `Rutolf_TauntEnemy_01/02/03` and clears the flag | 0xe128–0xe322 |
+| e592–e594 | `XmasCombatVoicePending`, `XmasIntroVoicePlayed` (client), `XmasTauntedBossPawn` (server) | 0xde98–0xdf00 |
+| e2 class, e3 CDO | 6 `Children` and 3 `FuncMap` entries; 2 defaults (false). The CDO's other +520 B are the reward values | — |
+| imports i326–i333 | the last 8 imports, used only by the above | header |
+
+Hooks into the current game's XmasEventLogic:
+
+- `ReceiveTick` (e51): `XmasDetectCombat` call prepended (uexp 0x83f0–0x83fa), next to the
+  `XmasConfigureGammaHUD` call (the HUD fix).
+- `ExecuteUbergraph` (e8): the stock "Triggering Rutolf VO now" block picks one of three
+  `TriggerVOEventAndWait(Rutolf_CharacterSelection_0N)` calls at random. Each is replaced by a
+  jump (0x4d15, 0x4d70, 0x4dcb, then padding) to a block appended at the end of the script
+  (0x7af0–0x7bd7) that makes the same call with the event name passed through
+  `XmasSelectEncounterVoice`.
+- `TickUpGammaClient` (e24): resets the two client flags (0x7f57–0x7f65).
+
+So a taunt **replaces the next stock Ru-T0lf intro line**; it does not play when the boss starts
+targeting. The current game's English VO bank lists `VO_PLT_04_TauntEnemy_01..03` beside
+`VO_PLT_04_CharacterSelection_01..03` for Ru-T0lf, so the recordings exist; how the FName maps to
+them was not found.
+
+**Removing it** is separable from the compatibility work: deleting the `ReceiveTick` call alone
+stops it. A full removal would restore the three 66-byte original statements in the ubergraph (no
+jump target moves), delete the appended block, the `TickUpGammaClient` resets, exports e592–e600
+and imports i326–i333 (all at the end of their tables, so nothing renumbers). The spawn fix and
+the HUD fix are separate bytes. Not built or tested.
+
 ## What the patch does
 
 Adds the 22 files to a new pak, `Event_Christmas.pak`, mounted at `spacegame/Content/`. All paths
@@ -68,8 +108,19 @@ lives under `Blueprints/Makichika/Xmas/` and the stock one is untouched.
 
 ## Not established / limitations
 
+- **Taunts need a dedicated server**: detection is gated on `IsDedicatedServer`, so they never
+  happen on a listen server or in standalone play. The first intro line after each reset is never
+  swapped, and the reset in `TickUpGammaClient` is only reached while `OmegaNumberServer < 3`.
+  Whether taunts are audible in practice needs an in-game check.
+- **Broken import**: the taunt local `XmasVoiceTarget` (e597) declares its class as
+  `/Script/Engine.ShipPawn` (i326), which does not exist (the real class is
+  `/Script/spacegame.ShipPawn`). What the engine does with it at load time was not tested.
+- **Undocumented change** in `ExecuteUbergraph` (uexp 0x6a75): in the `OmegaNumberServer` switch,
+  case 2's compare `NotEqual_IntInt(OmegaNumberServer, 2)` became `Less_IntInt(OmegaNumberServer, 2)`.
+  Not mentioned in the author's notes; purpose not established.
 - `ShipDetectionArea_Gamma1` growing by 45 bytes is not explained by the notes.
 - The CDO's reward values were not decoded and compared with the Dec 2017 reference.
-- Bytecode of the changed functions was not disassembled here.
+- Of the changed XmasEventLogic bytecode, only the taunt hooks, the spawn fix and the switch
+  change above were decoded in detail.
 - Reflection captures' "lossless" conversion is the author's claim.
 - Not tested in-game on this branch. Requires a compatible Christmas server.
