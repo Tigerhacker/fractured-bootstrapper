@@ -1,0 +1,123 @@
+
+== Blueprints/Makichika/Xmas/XmasEventLogic  (vs 2019-01-21 Blueprints/Maps/XmasEvent/XmasEventLogic.uasset)
+  names +50 -1  added: /Game/Blueprints/Makichika/Xmas/XmasEventLogic, bServerFinishedPostSpawn, GenericStatusModifierComponent_0, W_Notifications_27, /Game/Blueprints/HUD/W_MainHUD, SceneComponent_1, SceneComponent_0, StatusEffectWarhead_0, 0, Rutolf_CharacterSelection, GameStageChanged_Event_0, NewVar_0 ...  removed: /Game/Blueprints/Maps/XmasEvent/XmasEventLogic
+  import + /Script/CoreUObject.BoolProperty /Script/spacegame.ShipPawn.bServerFinishedPostSpawn
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_MainHUD_01.W_MainHUD_01_C.W_ScoreGamma_268
+  import + /Script/CoreUObject.Package /Game/Blueprints/HUD/W_ScoreGamma
+  import + /Script/UMG.WidgetBlueprintGeneratedClass /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.GammaBarsBg
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.GammaCountdown
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.AllyGammaShips
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.EnemyGammaShips
+  import + /Script/CoreUObject.Class /Script/UMG.PanelWidget
+  import + /Script/CoreUObject.Class /Script/UMG.Widget
+  import + /Script/CoreUObject.Function /Script/UMG.Widget.GetParent
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.NotEqual_ObjectObject
+  import + /Script/CoreUObject.Function /Script/UMG.Widget.RemoveFromParent
+  import + /Script/CoreUObject.Class /Script/Engine.ShipPawn
+  import + /Script/CoreUObject.ObjectProperty /Script/spacegame.ShipPawn.TargetingComponent
+  import + /Script/CoreUObject.Class /Script/spacegame.TargetingComponent
+  import + /Script/CoreUObject.Function /Script/spacegame.TargetingComponent.GetSelectedTarget
+  import + /Script/CoreUObject.Function /Script/spacegame.ShipPawn.GetCurrentSector
+  import + /Script/CoreUObject.Class /Script/CoreUObject.NameProperty
+  import + /Script/CoreUObject.NameProperty /Script/CoreUObject.Default__NameProperty
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.EqualEqual_NameName
+  exports: 600 | identical 581 | identical-after-name-remap 0 | changed 5 | added 14 | removed 0
+    changed  /Script/Engine.BlueprintGeneratedClass   XmasEventLogic_C  796 -> 876 B
+    changed  XmasEventLogic_C                         Default__XmasEventLogic_C  7632 -> 8204 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.ExecuteUbergraph_XmasEventLogic  22024 -> 22460 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.TickUpGammaClient  60 -> 74 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.ReceiveTick  72 -> 92 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfiguredScore  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasConfigureGammaHUD  509 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasMainHUD  36 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasScore  36 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasGammaPanel  36 B
+    added    /Script/CoreUObject.BoolProperty         XmasEventLogic_C.XmasCombatVoicePending  34 B
+    added    /Script/CoreUObject.BoolProperty         XmasEventLogic_C.XmasIntroVoicePlayed  34 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasTauntedBossPawn  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasCombatTargeted  70 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasDetectCombat  446 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasDetectCombat.XmasVoiceTarget  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasSelectEncounterVoice  442 B
+    added    /Script/CoreUObject.NameProperty         XmasEventLogic_C.XmasSelectEncounterVoice.OriginalEvent  32 B
+    added    /Script/CoreUObject.NameProperty         XmasEventLogic_C.XmasSelectEncounterVoice.ReturnValue  32 B
+
+== Environment/Planets/Zeroed/Materials/Omega/BP_Planet_Omega_A_Atmos  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/BP_Planet_Omega_A_Atmos.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +3 -0  added: SCS_Node_0, SimpleConstructionScript_0, 0
+  exports: 7 | identical 7 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Moon_Omega_A  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Moon_Omega_A.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A_Atmos  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A_Atmos.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Map_ActionConquest_A1_B2_XmasEvent  (vs 2018-03-01 Maps/ActionConquest/Map_ActionConquest_A1_B2_XmasEvent.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +23 -0  added: BookMark_0, BookMark_2, BP_CommunicationManager_144, 0, InstancedFoliageActor_0, LevelStreamingAlwaysLoaded_1, LevelStreamingAlwaysLoaded_10, LevelStreamingAlwaysLoaded_11, LevelStreamingAlwaysLoaded_13, LevelStreamingAlwaysLoaded_14, LevelStreamingAlwaysLoaded_15, LevelStreamingAlwaysLoaded_16 ...
+  exports: 52 | identical 52 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +224 -0  added: MapBuildDataId, /Game/Environment/Sky/Nebulas/BP_Nebula_3, MI_Nebula_Vertex_9, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_01/SM_Env_Asteroid_Rainbow, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_02/SM_Env_Asteroid_Rainbow, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_04/SM_Env_Asteroid_Rainbow, /Game/Environment/Sky/Textures/MI_Nebula_Vertex_9, /Game/Environment/Skybox/SM_Starmesh, SceneComponent_1, SM_Starmesh, StatusEffectWarhead_0, BodySetup_588 ...
+  exports: 436 | identical 435 | identical-after-name-remap 0 | changed 1 | added 0 | removed 0
+    changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_Omega_Art.PersistentLevel.SphereReflectionCapture_Alpha1.NewReflectionComponent  1573174 -> 685837 B
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +269 -0  added: HQ_Lightmap0_31, HQ_Lightmap0_32, HQ_Lightmap0_33, HQ_Lightmap0_34, HQ_Lightmap0_35, HQ_Lightmap0_36, HQ_Lightmap0_37, HQ_Lightmap0_38, HQ_Lightmap0_39, HQ_Lightmap0_40, HQ_Lightmap0_41, HQ_Lightmap0_42 ...
+  exports: 270 | identical 270 | identical-after-name-remap 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +557 -0  added: /Game/Blueprints/Makichika/Xmas/XmasEventLogic, XmasEventLogic_C, Default__XmasEventLogic_C, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, GenericStatusModifierComponent_0, W_Notifications_27, /Game/Blueprints/HUD/W_MainHUD, SceneComponent_1, SceneComponent_0 ...
+  import + /Script/CoreUObject.Package /Game/Blueprints/Makichika/Xmas/XmasEventLogic
+  import + /Script/Engine.BlueprintGeneratedClass /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C
+  import + /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C /Game/Blueprints/Makichika/Xmas/XmasEventLogic.Default__XmasEventLogic_C
+  import + /Script/Engine.SceneComponent /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C.DefaultSceneRoot_GEN_VARIABLE
+  exports: 1570 | identical 1566 | identical-after-name-remap 0 | changed 2 | added 2 | removed 0
+    changed  /Script/Engine.Level                     Map_ActionConquest_Omega_Design.PersistentLevel  2526 -> 2526 B
+    changed  /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C Map_ActionConquest_Omega_Design.PersistentLevel.ShipDetectionArea_Gamma1  446 -> 491 B
+    added    /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C Map_ActionConquest_Omega_Design.PersistentLevel.XmasEventLogic_Restored  70 B
+    added    /Script/Engine.SceneComponent            Map_ActionConquest_Omega_Design.PersistentLevel.XmasEventLogic_Restored.DefaultSceneRoot  12 B
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +46 -0  added: MapBuildDataId, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, FlightModelStatusModifierComponent_0, SceneComponent_1, SceneComponent_3, SceneComponent_9, SceneComponent_2, SphereComponent_9, StatusEffectWarhead_0 ...
+  exports: 126 | identical 125 | identical-after-name-remap 0 | changed 1 | added 0 | removed 0
+    changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_T3Jump.PersistentLevel.SphereReflectionCapture_T1Jump1.NewReflectionComponent  1573129 -> 213914 B
