@@ -74,8 +74,18 @@ function loadBase(target) {
     return file;
 }
 
+// A new pak (bases.json "new": {...}) has no pristine file: it starts empty and
+// only exists when a selected patch puts something into it. Its output name in
+// data/ comes from bases.json "data" until it ships and gets a dataMapping entry.
+function newPakSpec(target) {
+    const base = loadBases()[target];
+    return base && base.new ? base : null;
+}
+
 function outputFor(target, opts) {
     const m = dataMapping.find((d) => d.dest === target);
+    const spec = newPakSpec(target);
+    if (!m && spec && spec.data) return path.join(opts.out, spec.data);
     if (!m) throw new Error(`target ${target} is not in patch_manifest.js dataMapping`);
     return path.join(opts.out, m.src);
 }
@@ -123,7 +133,15 @@ function copyBase(target, opts) {
 }
 
 function buildPak(target, patches, opts) {
-    const pak = openPak(loadBase(target));
+    const spec = newPakSpec(target);
+    if (spec) {
+        const { mountPoint, encrypted = false } = spec.new;
+        if (!mountPoint) throw new Error(`${target}: bases.json "new" needs a "mountPoint"`);
+        if (encrypted) throw new Error(`${target}: encrypted new paks are not supported (bootstrapper paks are plain so modders can inspect them)`);
+    }
+    const pak = spec
+        ? { entries: [], mountPoint: spec.new.mountPoint, key: null }
+        : openPak(loadBase(target));
     const baseEntries = new Map(pak.entries.map((e) => [e.name, e]));
     const assets = new Map(); // name -> { data, by: [ids], replacedBy, claims }
 
@@ -160,10 +178,10 @@ function buildPak(target, patches, opts) {
         return st ? { name: e.name, data: st.data, compress: e.compression !== 0 } : { name: e.name, from: { pak, entry: e } };
     });
     for (const name of [...assets.keys()].filter((n) => !baseEntries.has(n)).sort()) {
-        items.push({ name, data: assets.get(name).data });
+        items.push({ name, data: assets.get(name).data, encrypt: !spec });
     }
     const out = outputFor(target, opts);
-    writePak(out, { mountPoint: pak.mountPoint, items, key: pak.key || require('./lib/pak').loadKey() });
+    writePak(out, { mountPoint: pak.mountPoint, items, key: spec ? null : (pak.key || require('./lib/pak').loadKey()) });
 }
 
 function writeOut(target, buf, opts) {
@@ -187,6 +205,7 @@ function main() {
     // matches bases + selected patches. (--only builds just the targets it names.)
     if (!opts.only) {
         for (const target of Object.keys(loadBases())) {
+            if (newPakSpec(target)) continue; // exists only when a patch fills it
             if (!byTarget.has(target)) byTarget.set(target, []);
         }
     }
