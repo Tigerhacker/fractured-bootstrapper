@@ -9,7 +9,7 @@
       "path": "Blueprints/Makichika/Xmas/XmasEventLogic.uasset",
       "replace": "files/Blueprints/Makichika/Xmas/XmasEventLogic.uasset",
       "baseSha256": null,
-      "sha256": "02d96e7a63be991269a1ef09bf8a106513463bf29bd3f5b39c8dd24b36ec1e41",
+      "sha256": "bb15800f97791d2ff38645a13e303bd61d301db9d0bb19299668a3b97a1b8a8a",
       "historical": {
         "build": "2019-01-21",
         "manifest": "8101770338226431610",
@@ -243,7 +243,7 @@
       "path": "Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap",
       "replace": "files/Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap",
       "baseSha256": null,
-      "sha256": "22c7b505149971b939c4350de0eafb23b6fc3cf1af9e51062004a38efd167d03",
+      "sha256": "854e506f22a83886501a5bd0889baa9bc4515d3173b1f414520e03689925023f",
       "historical": {
         "build": "2018-03-01",
         "manifest": "3764739295157615738",

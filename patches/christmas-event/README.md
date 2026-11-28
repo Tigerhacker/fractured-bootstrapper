@@ -85,6 +85,25 @@ jump target moves), delete the appended block, the `TickUpGammaClient` resets, e
 and imports i326–i333 (all at the end of their tables, so nothing renumbers). The spawn fix and
 the HUD fix are separate bytes. Not built or tested.
 
+## Import fixes made here
+
+Two header-only fixes on top of the PR's files, applied by [`fix-imports.js`](fix-imports.js) (one int32
+each in the import table; export data unchanged). Found when the solo episode crashed the client
+on map load:
+
+- `Omega_Design` import -384 `/Script/spacegame.spaceGameHUD.InGameCoherentUIHUD`: the Mar 2018 cook
+  declares it a `WeakObjectProperty`; the current exe's native property is an `ObjectProperty`. The
+  loader logged `FindExistingImport class mismatch WeakObjectProperty != ObjectProperty`, then failed
+  the `SpaceGameHUDBlueprint` imports loaded after it, and the client crashed. Class name changed to
+  `ObjectProperty`. Only the disabled historical level script uses it.
+- `XmasEventLogic` import -326 (`XmasVoiceTarget`'s class) was `/Script/Engine.ShipPawn`, which does not
+  exist (logged as a skipped import). Its outer is now `/Script/spacegame`, so it resolves to the real
+  `ShipPawn` like import -87.
+
+Still logged and harmless as far as known: `Omega_Design` imports
+`/Script/spacegame.AIShipPawn:ForceJumpToDestination`, which the current exe doesn't have; only the
+disabled level script calls it.
+
 ## What the patch does
 
 Adds the 22 files to a new pak, `Event_Christmas.pak`, mounted at `spacegame/Content/`. All paths
@@ -112,9 +131,6 @@ lives under `Blueprints/Makichika/Xmas/` and the stock one is untouched.
   happen on a listen server or in standalone play. The first intro line after each reset is never
   swapped, and the reset in `TickUpGammaClient` is only reached while `OmegaNumberServer < 3`.
   Whether taunts are audible in practice needs an in-game check.
-- **Broken import**: the taunt local `XmasVoiceTarget` (e597) declares its class as
-  `/Script/Engine.ShipPawn` (i326), which does not exist (the real class is
-  `/Script/spacegame.ShipPawn`). What the engine does with it at load time was not tested.
 - **Undocumented change** in `ExecuteUbergraph` (uexp 0x6a75): in the `OmegaNumberServer` switch,
   case 2's compare `NotEqual_IntInt(OmegaNumberServer, 2)` became `Less_IntInt(OmegaNumberServer, 2)`.
   Not mentioned in the author's notes; purpose not established.
