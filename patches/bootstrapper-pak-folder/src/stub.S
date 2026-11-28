@@ -2,7 +2,8 @@
 # command line has -NoBootstrapperPaks. GNU as, Intel syntax; build with ./build.sh.
 #
 # Entered by a jmp that replaces the first instruction of the epilogue of
-# FPakPlatformFile::GetPakFolders (rva 0x1AA54C0, hook at 0x1AA5679), after it has added
+# FPakPlatformFile::GetPakFolders (client rva 0x1AA54C0, hook at 0x1AA5679; server rva 0x182A8D0,
+# hook at 0x182AA89), after it has added
 # Content/Paks/, Saved/Paks/ and Engine/Content/Paks/ to OutPakFolders. State at that point,
 # from the original code:
 #   rbx = TArray<FString>* OutPakFolders      rbp = frame pointer (mov rbp,rsp in its prolog)
@@ -23,13 +24,26 @@
     .globl _start
 
 # Functions in the base exe (absolute VAs at the default image base; calls are rel32, so the
-# stub is position independent like the rest of the image).
+# stub is position independent like the rest of the image). The same code goes into the client
+# (Fractured Space.exe, source build -30) and the local server the client starts for solo play
+# (spserver.exe, Steam). Assemble with --defsym SERVER=1 for the server; see build.sh.
+.ifndef SERVER
     .set FCommandLine_Get,          0x14075EB10
     .set FParse_Param,              0x1407904F0   # bool (const TCHAR* Stream, const TCHAR* Param)
     .set FPaths_ProjectContentDir,  0x140792850   # FString* (FString* Result)
     .set FString_Printf,            0x1406C83E0   # FString* (FString* Result, const TCHAR* Fmt, ...)
     .set TArray_FString_ResizeGrow, 0x141709710   # void (TArray<FString>* this, int32 OldNum)
     .set FMemory_Free,              0x1406E3A70   # void (void*)
+.else
+    # spserver.exe: GetPakFolders at rva 0x182A8D0 (hook 0x182AA89), same code and frame,
+    # UNWIND_INFO at 0x2E560D8 byte-identical to the client's.
+    .set FCommandLine_Get,          0x1407340B0
+    .set FParse_Param,              0x140766050
+    .set FPaths_ProjectContentDir,  0x1407683B0
+    .set FString_Printf,            0x14069DB80
+    .set TArray_FString_ResizeGrow, 0x141F52D00
+    .set FMemory_Free,              0x1406B92B0
+.endif
 
 _start:
     .fill 0x20, 1, 0xCC                 # keep code past the copied prolog size; never executed

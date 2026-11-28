@@ -19,6 +19,38 @@ rva **0x1AA54C0** (.pdata entry 0x1AA54C0–0x1AA5693, UNWIND_INFO at 0x325C968)
 - `FParse::Param` = 0x1407904F0 (the `NoPak` call). `FCommandLine::Get` = 0x14075EB10: the call
   whose result is passed straight to `FParse::Param` as `rcx` at 282 sites.
 
+## The local server (spserver.exe)
+
+Solo matches (legacy episodes, proving grounds) run on `spserver.exe`, a separate Steam server build
+the client starts and connects to (its output appears in the client log as `<SPServer>` lines). It
+mounts paks itself, so it needs the same hook: without it the client lists the event map, drafting
+runs, and the server drops the connection when it travels to a map only `BootstrapperPaks/` has.
+
+The base is the Steam `spserver.exe` (sha256 `22e5a945…`; ManifestID 8101770338226431610 lists it
+with SHA-1 `c009243d…`). Its `GetPakFolders` (rva 0x182A8D0, `.pdata` 0x182A8D0–0x182AAA3) is the
+same code with the same frame; its UNWIND_INFO (0x2E560D8) is byte-identical to the client's.
+Addresses, found the same way as above (the three `"%sPaks/"` references at 0x182A90D/996/A1A, the
+`"NoPak"` call, and the function passed straight to `FParse::Param` at 195 sites, whose body is
+identical to the client's `FCommandLine::Get`):
+
+| | client | server |
+|---|---|---|
+| hook (epilogue `mov rbx,[rsp+0x60]`) | 0x1AA5679 | 0x182AA89 (file 0x182A089) |
+| `FCommandLine::Get` | 0x14075EB10 | 0x1407340B0 |
+| `FParse::Param` | 0x1407904F0 | 0x140766050 |
+| `FPaths::ProjectContentDir` | 0x140792850 | 0x1407683B0 |
+| `FString::Printf` | 0x1406C83E0 | 0x14069DB80 |
+| `TArray<FString>` grow | 0x141709710 | 0x141F52D00 |
+| free | 0x1406E3A70 | 0x1406B92B0 |
+| stub claim | 0x3E08000 (`files/stub.bin`) | 0x3965000 (`files/stub-server.bin`) |
+
+The stub is the same source (`src/stub.S`, `--defsym SERVER=1` for the server; `build.sh` builds
+both). The server's `.fspcode`/`.fspdata` windows start at its SizeOfImage (`bases.json`).
+`spserver.exe` has no `dataMapping` entry yet: `bases.json` `"data"` names its output, and a build
+only produces it when a selected patch changes it, so shipped-only builds are unchanged. The server
+is started by the client, so `-NoBootstrapperPaks` on the client does not reach it; with safe mode
+on the server still mounts the folder, which only adds maps nobody can select.
+
 ## What the patch does
 
 One 5-byte edit and a 0x14C-byte code claim (source `src/stub.S`, build `build.sh`, listing

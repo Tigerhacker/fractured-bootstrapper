@@ -82,10 +82,17 @@ function newPakSpec(target) {
     return base && base.new ? base : null;
 }
 
+// A base that doesn't ship yet (no dataMapping entry) is only built when a selected patch
+// changes it, into bases.json "data" (new paks, and exes such as spserver.exe whose only
+// patches are still testing), so a normal build never adds an unpatched copy to data/.
+function unshippedOutput(target) {
+    const base = loadBases()[target];
+    return base && base.data && !dataMapping.some((d) => d.dest === target) ? base.data : null;
+}
+
 function outputFor(target, opts) {
     const m = dataMapping.find((d) => d.dest === target);
-    const spec = newPakSpec(target);
-    if (!m && spec && spec.data) return path.join(opts.out, spec.data);
+    if (!m && unshippedOutput(target)) return path.join(opts.out, unshippedOutput(target));
     if (!m) throw new Error(`target ${target} is not in patch_manifest.js dataMapping`);
     return path.join(opts.out, m.src);
 }
@@ -205,7 +212,7 @@ function main() {
     // matches bases + selected patches. (--only builds just the targets it names.)
     if (!opts.only) {
         for (const target of Object.keys(loadBases())) {
-            if (newPakSpec(target)) continue; // exists only when a patch fills it
+            if (newPakSpec(target) || unshippedOutput(target)) continue; // only exists when a patch changes it
             if (!byTarget.has(target)) byTarget.set(target, []);
         }
     }

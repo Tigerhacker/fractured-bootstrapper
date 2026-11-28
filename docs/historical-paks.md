@@ -93,12 +93,15 @@ are `testing`. To ship them together:
 
 1. Test in-game with `npm run patches:build -- --testing --out ../fs-test` (copy the exe over
    `spacegame/Binaries/Win64/Fractured Space.exe` and `BootstrapperPaks/*.pak` into
-   `spacegame/Content/BootstrapperPaks/`, and `BP.pak` into `spacegame/Content/Paks/`), once with
+   `spacegame/Content/BootstrapperPaks/`, `BP.pak` into `spacegame/Content/Paks/` and `spserver.exe`
+   into `spacegame/Binaries/Win64/`), once with
    and once without `-NoBootstrapperPaks`. Play both solo episodes (Solo > Legacy Episodes).
 2. Set `"status": "shipped"` on `bootstrapper-pak-folder`, the event patches and
    `solo-event-episodes`.
 3. In `views/js/patch_manifest.js` add a `dataMapping` entry per pak
-   (`src: "BootstrapperPaks/Event_Charon.pak"`, `dest: "spacegame/Content/BootstrapperPaks/Event_Charon.pak"`)
+   (`src: "BootstrapperPaks/Event_Charon.pak"`, `dest: "spacegame/Content/BootstrapperPaks/Event_Charon.pak"`),
+   one for the patched local server (`src: "spserver.exe"`, `dest: "spacegame/Binaries/Win64/spserver.exe"`;
+   solo matches run on it, see `patches/bootstrapper-pak-folder/README.md`), and drop its `bases.json` `"data"`
    and `"spacegame/Content/BootstrapperPaks"` to `createDirs` (the installer creates no other folder).
 4. `npm run patches:build`, then `npm run hashes -- --update --bump`.
 
