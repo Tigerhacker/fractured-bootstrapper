@@ -102,13 +102,13 @@
   summary.fileVersionUE4: {"historical":0,"restored":514}
   summary.customVersions: +31 -0
   names +557 -0  added: /Game/Blueprints/Makichika/Xmas/XmasEventLogic, XmasEventLogic_C, Default__XmasEventLogic_C, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, GenericStatusModifierComponent_0, W_Notifications_27, /Game/Blueprints/HUD/W_MainHUD, SceneComponent_1, SceneComponent_0 ...
-  import + /Script/CoreUObject.ObjectProperty /Script/spacegame.spaceGameHUD.InGameCoherentUIHUD
+  import + /Script/CoreUObject.WeakObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
   import + /Script/CoreUObject.Package /Game/Blueprints/Makichika/Xmas/XmasEventLogic
   import + /Script/Engine.BlueprintGeneratedClass /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C
   import + /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C /Game/Blueprints/Makichika/Xmas/XmasEventLogic.Default__XmasEventLogic_C
   import + /Script/Engine.SceneComponent /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C.DefaultSceneRoot_GEN_VARIABLE
-  import - /Script/CoreUObject.WeakObjectProperty /Script/spacegame.spaceGameHUD.InGameCoherentUIHUD
-  import ~ #384: /Script/CoreUObject.WeakObjectProperty /Script/spacegame.spaceGameHUD.InGameCoherentUIHUD -> /Script/CoreUObject.ObjectProperty /Script/spacegame.spaceGameHUD.InGameCoherentUIHUD
+  import - /Script/CoreUObject.ObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
+  import ~ #276: /Script/CoreUObject.ObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState -> /Script/CoreUObject.WeakObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
   exports: 1570 | identical 1163 | identical-after-name-remap 0 | flags-changed 403 | changed 2 | added 2 | removed 0
     flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.UberGraphFrame  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
     flags-changed /Script/Engine.BlueprintGeneratedClass   Map_ActionConquest_Omega_Design_C  755 -> 755 B  [notForClient 0->1; notForServer 0->1]
@@ -524,5 +524,7 @@
   summary.fileVersionUE4: {"historical":0,"restored":514}
   summary.customVersions: +31 -0
   names +46 -0  added: MapBuildDataId, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, FlightModelStatusModifierComponent_0, SceneComponent_1, SceneComponent_3, SceneComponent_9, SceneComponent_2, SphereComponent_9, StatusEffectWarhead_0 ...
-  exports: 126 | identical 125 | identical-after-name-remap 0 | flags-changed 0 | changed 1 | added 0 | removed 0
+  exports: 126 | identical 123 | identical-after-name-remap 0 | flags-changed 0 | changed 3 | added 0 | removed 0
+    changed  /Script/Engine.LightMapTexture2D         Map_ActionConquest_T3Jump_BuiltData.HQ_Lightmap0_1  5903 -> 5903 B
+    changed  /Script/Engine.LightMapTexture2D         Map_ActionConquest_T3Jump_BuiltData.LQ_Lightmap_0_1  3159 -> 3159 B
     changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_T3Jump.PersistentLevel.SphereReflectionCapture_T1Jump1.NewReflectionComponent  1573129 -> 213914 B

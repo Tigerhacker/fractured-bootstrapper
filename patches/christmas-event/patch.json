@@ -191,7 +191,7 @@
       "path": "Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData.uasset",
       "replace": "files/Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData.uasset",
       "baseSha256": null,
-      "sha256": "6acd6e6e63997afc870e1f9202c6316748b6f9ff851782aeea6b3de6441a9a4a",
+      "sha256": "2a4ceaff538f4d73901e78f060ba3d139b6a9e7ca5bd74f2d6db2aaa4c9bf8d8",
       "historical": {
         "build": "2018-03-01",
         "manifest": "3764739295157615738",
@@ -243,7 +243,7 @@
       "path": "Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap",
       "replace": "files/Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap",
       "baseSha256": null,
-      "sha256": "854e506f22a83886501a5bd0889baa9bc4515d3173b1f414520e03689925023f",
+      "sha256": "8feb27b6bbf032dee504faa7df9619d738aa4a6f7156b9f93310c455e0a8be12",
       "historical": {
         "build": "2018-03-01",
         "manifest": "3764739295157615738",
@@ -269,7 +269,7 @@
       "path": "Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump.uexp",
       "replace": "files/Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump.uexp",
       "baseSha256": null,
-      "sha256": "b96325662b115aa801e1eb744a3bb7104f333c574d411f8a3a23c8551a91fec7",
+      "sha256": "6f084d1527d528bb226442c65257dab7762c0cadd380daf8c4781fb550ea3107",
       "historical": {
         "build": "2018-03-01",
         "manifest": "3764739295157615738",

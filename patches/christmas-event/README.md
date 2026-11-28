@@ -85,24 +85,31 @@ jump target moves), delete the appended block, the `TickUpGammaClient` resets, e
 and imports i326–i333 (all at the end of their tables, so nothing renumbers). The spawn fix and
 the HUD fix are separate bytes. Not built or tested.
 
-## Import fixes made here
+## Fixes made here
 
-Two header-only fixes on top of the PR's files, applied by [`fix-imports.js`](fix-imports.js) (one int32
-each in the import table; export data unchanged). Found when the solo episode crashed the client
-on map load:
+Applied on top of the PR's files by [`fix-headers.js`](fix-headers.js) (each checks the value it
+replaces; export data unchanged). Found when the solo episode crashed the client on map load:
 
-- `Omega_Design` import -384 `/Script/spacegame.spaceGameHUD.InGameCoherentUIHUD`: the Mar 2018 cook
-  declares it a `WeakObjectProperty`; the current exe's native property is an `ObjectProperty`. The
-  loader logged `FindExistingImport class mismatch WeakObjectProperty != ObjectProperty`, then failed
-  the `SpaceGameHUDBlueprint` imports loaded after it, and the client crashed. Class name changed to
-  `ObjectProperty`. Only the disabled historical level script uses it.
-- `XmasEventLogic` import -326 (`XmasVoiceTarget`'s class) was `/Script/Engine.ShipPawn`, which does not
-  exist (logged as a skipped import). Its outer is now `/Script/spacegame`, so it resolves to the real
-  `ShipPawn` like import -87.
+- **Bulk data offsets (the crash).** A cooked package reads `.ubulk` data at stored offset +
+  `BulkDataStartOffset`, and stock packages satisfy *last stored end + BulkDataStartOffset = .ubulk
+  size*. Converting the Mar 2018 cooks grew their headers, which moved `BulkDataStartOffset` but not
+  the stored offsets, so every `.ubulk` read was shifted. `Omega_Art_BuiltData`'s last lightmap read
+  ran 7,635 bytes past the end of its `.ubulk` and `FPakPrecacher` crashed (access violation writing
+  0x27 on a pool thread at rva 0x1AAA09D, block 0x8D = the `.ubulk` size / 64 KiB).
+  - `Omega_Art_BuiltData` (`.uexp`/`.ubulk` byte-identical to Mar 2018): `BulkDataStartOffset` back to
+    the original 1,348,614; its 393 `.ubulk` records then cover the file exactly.
+  - `T3Jump` (`.uexp` already changed by the reflection-capture conversion): its two `.ubulk`
+    records shifted so they address the same `.ubulk` bytes as in Mar 2018 under the new header.
+- **`Omega_Design` import -276** `/Script/spacegame.StatusEffectInflictorData.InflictorPlayerState`:
+  the Mar 2018 cook says `ObjectProperty`, the current game has a `WeakObjectProperty` (as every
+  current package, and `XmasEventLogic`, imports it); the loader logged `FindExistingImport class
+  mismatch`. Class name changed to `WeakObjectProperty`. Only the disabled level script uses it.
+- **`XmasEventLogic` import -326** (`XmasVoiceTarget`'s class) was `/Script/Engine.ShipPawn`, which
+  does not exist; its outer is now `/Script/spacegame`, so it resolves to the real `ShipPawn`.
 
 Still logged and harmless as far as known: `Omega_Design` imports
 `/Script/spacegame.AIShipPawn:ForceJumpToDestination`, which the current exe doesn't have; only the
-disabled level script calls it.
+disabled level script calls it. Charon has no `.ubulk` files, so it was not affected.
 
 ## What the patch does
 
