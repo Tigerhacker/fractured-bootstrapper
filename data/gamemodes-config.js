@@ -13,6 +13,7 @@
   // gamemodes-script.js has no case for these Ids, so the click is handled here (see
   // onEventEpisodeClick), the same way it launches the other legacy episodes. Tile art exists in
   // the legacy size only (this page always uses it), made by solo-event-episodes/make-tiles.js.
+  const EVENT_LAUNCH_TIMEOUT_MS = 15000;
   const EVENT_EPISODES = {
     'svaCharonEvent': 'charon',
     'svaXmasEvent': 'xmas'
@@ -457,6 +458,11 @@
     var view = document.querySelector('.view-gamemodes');
     if (view) {
       view.classList.add('no-input');
+      // If the engine can't start the episode (it only logs "Failed to find tutorial with id"),
+      // nothing else re-enables the menu. A successful launch leaves this page long before.
+      setTimeout(function unlockIfStillHere() {
+        view.classList.remove('no-input');
+      }, EVENT_LAUNCH_TIMEOUT_MS);
     }
     if (window.utils && typeof utils.preventAudioEvents === 'function') {
       utils.preventAudioEvents();

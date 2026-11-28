@@ -28,14 +28,14 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "549714fc88bd9562c3f5636fb3b63d17",
-        sha256: "a4d76f3e0f6eadd01738765307fd5886c302ebfcd880372e142ea80b54996dff",
+        md5: "d9c1741d4bb2d5c829628b263be6591c",
+        sha256: "1db03809fcb272bddaf4a19a9fc1ae990691a9de1238f24f4c92bd0eb61d7a22",
     },
     {
         src: "gamemodes-styles.css",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-styles.css",
-        md5: "a77c0549eef2a7ec86c47d00c24658ea",
-        sha256: "51b2eddc2dc7193bb954bc19f8706994ba7070d13fe2f7eedd079403a08e3a4d",
+        md5: "986196a1b298b7c78ef5e703a2c2c5a5",
+        sha256: "78ce877b65d96e9161a8d1dffed055535367b2b386fdef0495c4924988c6bdf6",
     },
     {
         src: "nsloctext.js",

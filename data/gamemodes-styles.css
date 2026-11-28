@@ -220,6 +220,17 @@ body:not(.not-game) #container .view-gamemodes.no-input{
   grid-template: repeat(auto-fit, 23.5em) / repeat(2, 1fr);
 }
 
+/* fractured-bootstrapper: rows beyond the ones that fit (auto-fit) are implicit and would be
+   sized to their content, squashing the tiles in them (Legacy Episodes with the event tiles has
+   seven panels, four rows). Give them the same height as the explicit rows. */
+.view-gamemodes .gamemode-container[data-panels="5"],
+.view-gamemodes .gamemode-container[data-panels="6"],
+.view-gamemodes .gamemode-container[data-panels="7"],
+.view-gamemodes .gamemode-container[data-panels="8"],
+.view-gamemodes .gamemode-container[data-panels="9"] {
+  grid-auto-rows: 23.5em;
+}
+
 /* fractured-bootstrapper: Solo page with five tiles. Legacy Episodes becomes a one-row banner
    across the top (images/wide), with Conquest, Frontline, Tutorial and Firing Range in a 2x2
    grid below it (images/large), instead of the scrolling two-column list used for 5+ panels. */
