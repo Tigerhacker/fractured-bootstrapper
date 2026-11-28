@@ -6,6 +6,8 @@ const steam = require('./find-steam.js');
 const { isLinux } = require('./platform.js');
 const { GAME_EXE, resolveGamePath, resolveGamePaths } = require('./game-folder.js');
 const { dataMapping, createDirs } = require('./patch_manifest.js');
+const settings = require('./settings.js');
+const bootstrapperPaks = require('./bootstrapper-paks.js');
 
 function redact(text) {
     return String(text).replace(/-discord=[^\s"]+/g, "-discord=<removed>");
@@ -109,6 +111,9 @@ module.exports = function (options, callback) {
             '-discord=' + (options.offline ? OFFLINE_NAME : options.accessToken),
             '-culture=' + options.lang,
         ];
+        // Safe mode: the patched exe skips spacegame/Content/BootstrapperPaks/ (the stock exe
+        // ignores the unknown switch).
+        if (settings.sotreGet(bootstrapperPaks.SAFE_MODE_SETTING)) args.push(bootstrapperPaks.SAFE_MODE_ARG);
 
         if (isLinux) {
             launchLinux(folder, args, done);

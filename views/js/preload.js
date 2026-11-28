@@ -22,6 +22,7 @@ window.interop.settingGetFolder = settings.sotreGetFolder;
 window.interop.isTokenValid = helper.isTokenValid;
 
 window.interop.steam = steam;
+window.interop.bootstrapperPaks = require('./bootstrapper-paks.js');
 window.interop.checkGameFolder = gameFolder.checkGameFolder;
 window.interop.gameFolderRequired = gameFolder.REQUIRED;
 

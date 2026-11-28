@@ -5,6 +5,7 @@ const { shell, ipcRenderer } = require('electron')
 
 const steam = require('./find-steam.js');
 const { resolveGamePaths } = require('./game-folder.js');
+const bootstrapperPaks = require('./bootstrapper-paks.js');
 
 const patchManifest = require('./patch_manifest.js')
 const dataMapping = patchManifest.dataMapping;
@@ -34,6 +35,29 @@ function showMissingFolders(message, errors) {
     });
 }
 
+// A shipped pak in BootstrapperPaks/ the user disabled (renamed to .pak.disabled) stays disabled.
+function targetPath(v, paths) {
+    const p = paths[v.dest];
+    return p && bootstrapperPaks.isInFolder(v.dest) ? bootstrapperPaks.installPath(p) : p;
+}
+
+// Paks in BootstrapperPaks/ that the bootstrapper didn't install (mods, leftovers) can change
+// gameplay or break online play; tell the user which ones are active and how to turn them off.
+function warnExtraPaks(directory) {
+    let extra = [];
+    try { extra = bootstrapperPaks.extraEnabled(directory); } catch (e) { console.log(e); }
+    if (!extra.length) return;
+    ipcRenderer.invoke("showMessageBox", {
+        "title": " ",
+        "type": "warning",
+        "message": `${extra.length} extra pak${extra.length === 1 ? '' : 's'} will be loaded`,
+        "detail": `These files in ${bootstrapperPaks.FOLDER} were not installed by the bootstrapper:\n\n`
+            + extra.map((p) => `${p.name}${p.modified ? ' (changed from the bootstrapper version)' : ''}`).join("\n")
+            + `\n\nMods can change gameplay or stop the game from working online. Turn them off under "Extra paks", `
+            + `or tick "Safe mode" there to start the game without any of them.`
+    });
+}
+
 // Returns false (nothing copied) if a target folder is missing
 function replaceFiles(directory) {
     const { paths, create, errors } = resolveTargets(directory);
@@ -48,7 +72,7 @@ function replaceFiles(directory) {
             if (!fs.existsSync(d)) fs.mkdirSync(d);
         });
         dataMapping.forEach((v) => {
-            fs.copyFileSync(path.join(src, v.src), paths[v.dest]);
+            fs.copyFileSync(path.join(src, v.src), targetPath(v, paths));
         });
     }catch (e){
         alert("Patching failed: \n"+e)
@@ -67,7 +91,7 @@ function validateFiles(directory) {
         let hash = null;
         try {
             if (!paths[v.dest]) throw new Error(`No path for ${v.dest}`);
-            hash = sha256File(paths[v.dest]);
+            hash = sha256File(targetPath(v, paths));
             if(hash != v.sha256){
                 errors.push(v.dest);
             }else{
@@ -150,6 +174,7 @@ module.exports.install = function (callback) {
                 success = false;
             }
         }
+        if (success) warnExtraPaks(folder);
         callback(success);
     });
 };
@@ -177,6 +202,7 @@ module.exports.validate = function (callback) {
                 "detail": `All ${valid.length} files match`
             });
         }
+        warnExtraPaks(folder);
     });
 };
 

@@ -134,6 +134,27 @@
           <button class="btn btn-outline-info w-100" type="button" id="check-files">Check patch</button>
         </div>
 
+        <div class="inner cover jumbotron" id="extra-paks-section">
+            <h2 class="cover-heading">Extra paks:</h2>
+            <small class="text-muted">
+                Event content and mods go in <code>spacegame/Content/BootstrapperPaks</code>. The patched
+                game loads every enabled pak there. Steam's "Verify integrity of game files" restores the
+                stock game, which ignores this folder.
+            </small>
+            <ul class="list-group mt-2" id="extra-paks-list"></ul>
+            <small id="extra-paks-status" class="text-muted"></small>
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="extra-paks-safe-mode">
+                <label class="form-check-label" for="extra-paks-safe-mode">
+                    Safe mode: start the game without any extra paks (for troubleshooting)
+                </label>
+            </div>
+            <div class="mt-2">
+                <button class="btn btn-sm btn-outline-info" type="button" id="extra-paks-refresh">Refresh</button>
+                <button class="btn btn-sm btn-outline-info" type="button" id="extra-paks-open">Open folder</button>
+            </div>
+        </div>
+
         <div class="inner cover jumbotron" id="linux-settings-section" style="display: none;">
             <h2 class="cover-heading">Linux settings:</h2>
             <div id="linux-preview-warning" class="alert alert-warning" style="display: none;">
