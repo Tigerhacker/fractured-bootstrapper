@@ -32,10 +32,12 @@ const OFFLINE_NAME = 'Captain';
 // the game exits. An offline flag also names the running emulator's launch-check URL and a
 // per-run nonce; the game only locks Online if that URL answers with the same nonce, so a file
 // left behind by a crash or hard reboot (dead port, old nonce) can never block online play.
+// "events" lists the solo event episodes whose pak is enabled (bootstrapper-paks.js
+// eventEpisodes()), so the Legacy page only offers maps that are installed.
 // Not in patch_manifest.js: it isn't validated.
 const LAUNCH_FLAG = 'spacegame/Content/UIResources/frontend/views/gamemodes/bootstrapper-launch.json';
 
-function writeLaunchFlag(folder, emulator) {
+function writeLaunchFlag(folder, emulator, events) {
     const { path: flagPath, error } = resolveGamePath(folder, LAUNCH_FLAG);
     if (error) {
         console.log('Could not write the launch flag:', error);
@@ -44,6 +46,7 @@ function writeLaunchFlag(folder, emulator) {
     const flag = emulator && emulator.launchCheck && emulator.nonce
         ? { offline: true, check: emulator.launchCheck, nonce: emulator.nonce }
         : { offline: false };
+    flag.events = events || [];
     try {
         fs.writeFileSync(flagPath, JSON.stringify(flag));
     } catch (e) {
@@ -96,7 +99,8 @@ module.exports = function (options, callback) {
             };
         }
 
-        const removeLaunchFlag = writeLaunchFlag(folder, emulator);
+        const safeMode = !!settings.sotreGet(bootstrapperPaks.SAFE_MODE_SETTING);
+        const removeLaunchFlag = writeLaunchFlag(folder, emulator, bootstrapperPaks.eventEpisodes(folder, safeMode));
         const finish = done;
         done = () => {
             removeLaunchFlag();
@@ -113,7 +117,7 @@ module.exports = function (options, callback) {
         ];
         // Safe mode: the patched exe skips spacegame/Content/BootstrapperPaks/ (the stock exe
         // ignores the unknown switch).
-        if (settings.sotreGet(bootstrapperPaks.SAFE_MODE_SETTING)) args.push(bootstrapperPaks.SAFE_MODE_ARG);
+        if (safeMode) args.push(bootstrapperPaks.SAFE_MODE_ARG);
 
         if (isLinux) {
             launchLinux(folder, args, done);

@@ -1,0 +1,49 @@
+{
+  "id": "solo-event-episodes",
+  "title": "Solo vs AI legacy episodes for the Charon and Christmas event maps",
+  "status": "testing",
+  "requires": [
+    "charon-event",
+    "christmas-event",
+    "bootstrapper-pak-folder"
+  ],
+  "target": "spacegame/Content/Paks/BP.pak",
+  "assets": [
+    {
+      "path": "BP_TutorialDatabase.uasset",
+      "replace": "files/BP_TutorialDatabase.uasset",
+      "baseSha256": "f256d1fb71472e3d12277e068361782e53e4aa59cbda17c471e04154100a0e85",
+      "sha256": "fe31398f663ff359012e3951c7626ae38f112302ea79c6e1509fb7f331b2ef83"
+    },
+    {
+      "path": "BP_TutorialDatabase.uexp",
+      "replace": "files/BP_TutorialDatabase.uexp",
+      "baseSha256": "a656a2b422c85be7c208bb497f21e13f4500fbb55f6f5ce69df7a7e17c2fb892",
+      "sha256": "0e31361c38ab4108bbe9060c91364ea474f8aae9b0fddfd8897541aa3cdf3395"
+    },
+    {
+      "path": "Tutorials/CharonEventSinglePlayer.uasset",
+      "replace": "files/Tutorials/CharonEventSinglePlayer.uasset",
+      "baseSha256": null,
+      "sha256": "874564efd5098bacd2f3fb2c7602641ad5b20a8528991f2469c7403d9db49891"
+    },
+    {
+      "path": "Tutorials/CharonEventSinglePlayer.uexp",
+      "replace": "files/Tutorials/CharonEventSinglePlayer.uexp",
+      "baseSha256": null,
+      "sha256": "e11d3266392578b93f328557c9484b0e2a4dc0623d16e413ef09b8b4303fe3d3"
+    },
+    {
+      "path": "Tutorials/XmasEventSinglePlayer.uasset",
+      "replace": "files/Tutorials/XmasEventSinglePlayer.uasset",
+      "baseSha256": null,
+      "sha256": "d7bbf023753e12ee23b3f2f461ae602620f906171398eafef0b2b97cd5d7b316"
+    },
+    {
+      "path": "Tutorials/XmasEventSinglePlayer.uexp",
+      "replace": "files/Tutorials/XmasEventSinglePlayer.uexp",
+      "baseSha256": null,
+      "sha256": "bf576cc7960886c7833ef492e97693594fb32e5935a18b56bb72a0ab2967155f"
+    }
+  ]
+}

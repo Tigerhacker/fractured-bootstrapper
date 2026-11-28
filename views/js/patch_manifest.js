@@ -28,8 +28,8 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "98ef75a070c63ade15da66dbb187a6b8",
-        sha256: "3c4faf4289b6cff79c4a7af42fd0d027b26ee8cde8b273da6ffdee9e095c5067",
+        md5: "0647444f60e25a63c0062af833f568c8",
+        sha256: "820914bce5d5c7ae30e8091baf506f566ed8c4b63507224711802c51771d1660",
     },
     {
         src: "gamemodes-styles.css",
@@ -40,8 +40,8 @@ const dataMapping = [
     {
         src: "nsloctext.js",
         dest: "spacegame/Content/UIResources/frontend/data/translations/nsloctext.js",
-        md5: "322cedd955cd2b720967dda851164140",
-        sha256: "d677ad0f5d8efa53b7f24ef6574fa348d469de33e96033ad95c0f39316a71c0b",
+        md5: "8358adc1d01b360d775b0a11f2f06df4",
+        sha256: "8a79cb67578199d5d24f32b0c964ccb8b776f1ae2ce374b1e238b1e380c6e810",
     },
     {
         src: "BP.pak",

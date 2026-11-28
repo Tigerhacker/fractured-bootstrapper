@@ -102,4 +102,23 @@ function isInFolder(dest) {
     return dest.startsWith(FOLDER + '/');
 }
 
-module.exports = { FOLDER, SAFE_MODE_ARG, SAFE_MODE_SETTING, folderPath, list, extraEnabled, setEnabled, installPath, isInFolder };
+// Event paks that have a solo episode (patches/solo-event-episodes: SinglePlayerTutorial IDs the
+// game launches with LaunchTutorialByID). The game's mode picker only shows an episode's Legacy
+// tile when the launcher says its pak is installed and enabled (bootstrapper-launch.json
+// "events"), so a disabled or missing pak never leaves a tile that loads a map that isn't there.
+const EVENT_EPISODES = { 'event_charon.pak': 'charon', 'event_christmas.pak': 'xmas' };
+
+// Episode IDs whose event pak is enabled. Empty in safe mode (the exe then skips the folder).
+function eventEpisodes(gameDir, safeMode) {
+    if (!gameDir || safeMode) return [];
+    let paks;
+    try { paks = list(gameDir); } catch (e) { return []; }
+    const ids = new Set();
+    for (const p of paks) {
+        const id = EVENT_EPISODES[p.name.toLowerCase()];
+        if (id && p.enabled && !p.duplicate) ids.add(id);
+    }
+    return [...ids].sort();
+}
+
+module.exports = { FOLDER, SAFE_MODE_ARG, SAFE_MODE_SETTING, folderPath, list, extraEnabled, setEnabled, installPath, isInFolder, eventEpisodes };

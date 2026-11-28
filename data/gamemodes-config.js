@@ -7,6 +7,15 @@
     CATALYST: '74F96315716C4F46975F8247AB0EB8B5',
     ARKAIN: '6AB7EF24EB0E42FCB5AB7E35136A073E'
   };
+
+  // Restored event maps as solo legacy episodes (patches/solo-event-episodes adds the
+  // SinglePlayerTutorial entries the engine looks up by ID). Panel Id -> tutorial ID. The stock
+  // gamemodes-script.js has no case for these Ids, so the click is handled here (see
+  // onEventEpisodeClick), the same way it launches the other legacy episodes.
+  const EVENT_EPISODES = {
+    'svaCharonEvent': 'charon',
+    'svaXmasEvent': 'xmas'
+  };
   
   var panels = {
     'lastStand': {
@@ -269,6 +278,28 @@
       'IsNew': false,
       'IsLegacy': true
     },
+    'svaCharonEvent': {
+      'Id': 'svaCharonEvent',
+      'Name': 'GameModeCharonEventSolo',
+      'Image': 'views/gamemodes/images/{{Folder}}/solo-conquest.png',
+      'Description': 'GameModeCharonEventSoloDescription',
+      'RecommendedStatus': false,
+      'IsLocked': false,
+      'IsBeta': false,
+      'IsNew': true,
+      'IsLegacy': true
+    },
+    'svaXmasEvent': {
+      'Id': 'svaXmasEvent',
+      'Name': 'GameModeXmasEventSolo',
+      'Image': 'views/gamemodes/images/{{Folder}}/solo-conquest.png',
+      'Description': 'GameModeXmasEventSoloDescription',
+      'RecommendedStatus': false,
+      'IsLocked': false,
+      'IsBeta': false,
+      'IsNew': true,
+      'IsLegacy': true
+    },
     // Solo vs AI Frontline (from ThaumicTheory's PR #2). The stock gamemodes-script.js
     // already handles Config.GAME_MODE_IDS.SOLO_VS_AI_FRONTLINE in modeSelect by calling
     // engine.call('LaunchProvingGroundsFrontline'); the game just never listed a panel for it.
@@ -300,7 +331,9 @@
   // the engine answers with the key itself, and l10n.js prefers that answer over the default
   // ('value || defaultValue'), so the raw key would be shown. Put the English default back
   // whenever the engine only echoed the key (a real translation is left alone).
-  const BOOTSTRAPPER_STRINGS = ['GameModeOnlineUnavailableOffline'];
+  const BOOTSTRAPPER_STRINGS = ['GameModeOnlineUnavailableOffline',
+    'GameModeCharonEventSolo', 'GameModeCharonEventSoloDescription',
+    'GameModeXmasEventSolo', 'GameModeXmasEventSoloDescription'];
 
   function restoreBootstrapperStrings() {
     var l10n = window.utils && utils.l10n;
@@ -360,8 +393,13 @@
     }
   }
 
-  function requestLaunchMode(onOffline) {
+  // onEvents(ids): the event episodes the launcher says are installed (flag.events), online or
+  // offline. A stale file can at worst offer an episode whose map is missing.
+  function requestLaunchMode(onOffline, onEvents) {
     getJSON(LAUNCH_FLAG_URL, 0, function onLaunchFlag(flag) {
+      if (onEvents && Array.isArray(flag.events)) {
+        onEvents(flag.events);
+      }
       if (flag.offline !== true || typeof flag.nonce !== 'string' || !flag.nonce ||
           typeof flag.check !== 'string' || flag.check.indexOf(LAUNCH_CHECK_PREFIX) !== 0) {
         return;
@@ -377,12 +415,78 @@
   function GameModeConfig() {
     this.gameModeObjects = {};
     this.offline = false;
+    this.eventEpisodes = [];
 
     requestLaunchMode(function onOffline() {
       this.offline = true;
       this.applyLaunchMode();
+    }.bind(this), function onEvents(ids) {
+      this.eventEpisodes = Object.keys(EVENT_EPISODES).filter(function (panelId) {
+        return ids.indexOf(EVENT_EPISODES[panelId]) !== -1;
+      });
+      this.applyEventEpisodes();
     }.bind(this));
+
+    // Capture phase: runs before the tile's own click handler, which ignores unknown Ids
+    window.addEventListener('click', onEventEpisodeClick, true);
   }
+
+  function gameModeTile(el) {
+    while (el && el !== document) {
+      if (el.classList && el.classList.contains('gamemode') && el.dataset && el.dataset.badgeName) {
+        return el;
+      }
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function onEventEpisodeClick(event) {
+    var tile = gameModeTile(event.target);
+    var id = tile && EVENT_EPISODES[tile.dataset.badgeName];
+    if (!id || tile.classList.contains('locked-is-true')) {
+      return;
+    }
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    // As ModeSelection.modeSelect + loadLegacyEpisodes do for the stock episodes
+    if (window.AudioPlayer && AudioPlayer.play) {
+      AudioPlayer.play(AudioPlayer.GameModeSelectorPanelClick);
+    }
+    var view = document.querySelector('.view-gamemodes');
+    if (view) {
+      view.classList.add('no-input');
+    }
+    if (window.utils && typeof utils.preventAudioEvents === 'function') {
+      utils.preventAudioEvents();
+    }
+    engine.call('LaunchTutorialByID', id);
+  }
+
+  // Event episodes go after the numbered episodes, before Last Stand
+  GameModeConfig.prototype.applyEventEpisodes = function applyEventEpisodes() {
+    var legacy = this.gameModeObjects['stage-three-legacy'];
+    if (!legacy) {
+      return;
+    }
+    restoreBootstrapperStrings();
+    for (var i = 0; i < this.eventEpisodes.length; i++) {
+      var panelId = this.eventEpisodes[i];
+      var present = legacy.some(function (gameMode) { return gameMode.Id === panelId; });
+      if (present) {
+        continue;
+      }
+      var horde = -1;
+      for (var j = 0; j < legacy.length; j++) {
+        if (legacy[j].Id === panels.svaHorde.Id) {
+          horde = j;
+        }
+      }
+      var tile = Object.assign({}, panels[panelId]);
+      tile.Image = tile.Image.format({ 'Folder': 'legacy' }, false);
+      legacy.splice(horde === -1 ? legacy.length : horde, 0, tile);
+    }
+  };
 
   GameModeConfig.prototype.update = function update() {
     this.buildGameObjects();
@@ -425,6 +529,7 @@
 
     this.updateImages();
     this.legacyEpisodeLockedState();
+    this.applyEventEpisodes();
     this.applyLaunchMode();
   };
 
