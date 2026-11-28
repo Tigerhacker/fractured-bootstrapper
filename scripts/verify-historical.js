@@ -23,6 +23,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { ROOT, loadPatches } = require('./lib/patchfmt');
 const { historicalEntry: entry } = require('./lib/historical');
+const { totalHeaderSize } = require('./lib/uasset');
 
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 function historicalEntry(manifest, pakName, relPath) {
@@ -42,8 +43,13 @@ function check(p, a) {
     switch (h.relation) {
         case 'identical':
             return orig.equals(mine) ? { status: 'ok', note: 'byte-identical' } : { status: 'FAIL', note: 'claimed identical but differs' };
-        case 'exports-identical':
-            return tail ? { status: 'ok', note: `equals the last ${mine.length} of ${orig.length} bytes` } : { status: 'FAIL', note: 'claimed exports-identical but the tail differs' };
+        case 'exports-identical': {
+            // The .uexp must be the historical file from the end of its header onwards: all exports.
+            const headerEnd = totalHeaderSize(orig);
+            if (!tail) return { status: 'FAIL', note: 'claimed exports-identical but the tail differs' };
+            if (orig.length - mine.length !== headerEnd) return { status: 'FAIL', note: `matches only the last ${mine.length} bytes; the exports start at ${headerEnd}` };
+            return { status: 'ok', note: `equals bytes ${headerEnd}..${orig.length} (every export) of the historical package` };
+        }
         case 'header-rewritten':
             if (!/\.(uasset|umap)$/i.test(a.path)) return { status: 'FAIL', note: 'header-rewritten is only for .uasset/.umap' };
             if (!mine.subarray(0, 4).equals(orig.subarray(0, 4))) return { status: 'FAIL', note: 'not an Unreal package' };
@@ -60,7 +66,7 @@ function check(p, a) {
 function main() {
     const only = process.argv.slice(2);
     const patches = loadPatches().filter((p) => (only.length ? only.includes(p.id) : true));
-    let fail = 0, checked = 0;
+    let fail = 0, checked = 0, review = 0;
     for (const p of patches) {
         const rows = [];
         for (const t of p.targets) for (const a of t.assets || []) {
@@ -68,13 +74,14 @@ function main() {
             let r;
             try { r = check(p, a); } catch (e) { r = { status: 'FAIL', note: e.message }; }
             if (r.status === 'FAIL') fail++;
+            if (r.status === 'review') review++;
             checked++;
             rows.push(`  ${r.status.padEnd(6)} ${(a.historical.relation || '').padEnd(17)} ${a.path}  ${r.note || ''}`);
         }
         if (rows.length) console.log(`${p.id}\n${rows.join('\n')}`);
     }
     if (!checked) console.log('no patches with historical provenance');
-    console.log(fail ? `\n${fail} provenance claim(s) FAILED` : `\nall ${checked} provenance claims hold ("review" entries are explained in each patch README)`);
+    console.log(`\n${checked - fail - review} proven unchanged, ${review} changed (review: see the patch README and \`node scripts/asset-diff.js <patch-id>\`), ${fail} FAILED`);
     process.exit(fail ? 1 : 0);
 }
 

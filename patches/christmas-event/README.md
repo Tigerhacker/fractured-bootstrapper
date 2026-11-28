@@ -26,14 +26,18 @@ Omega_Art_BuiltData `.uexp` and `.ubulk`; T3Jump `.ubulk`.
 | Xmas/Map_ActionConquest_Omega_Art_BuiltData | 270 | all identical |
 | Xmas/Map_ActionConquest_Omega_Art | 436 | 435 identical, 1 changed |
 | Xmas/Map_ActionConquest_T3Jump | 126 | 125 identical, 1 changed |
-| Xmas/Map_ActionConquest_Omega_Design | 1570 | 1566 identical, 2 changed, 2 added |
+| Xmas/Map_ActionConquest_Omega_Design | 1570 | 1163 identical, 403 identical bytes but flags changed, 2 changed, 2 added |
 | Blueprints/Makichika/Xmas/XmasEventLogic (vs current game) | 600 | 581 identical, 5 changed, 14 added |
 
 **Changed exports:**
 - Omega_Art `SphereReflectionCapture_Alpha1.NewReflectionComponent`: 1,573,174 → 685,837 bytes.
 - T3Jump `SphereReflectionCapture_T1Jump1.NewReflectionComponent`: 1,573,129 → 213,914 bytes.
-- Omega_Design: `PersistentLevel` (same size, 2,526 B), `ShipDetectionArea_Gamma1` (446 → 491),
-  and an added actor `XmasEventLogic_Restored` (+ its root component), importing
+- Omega_Design: the **historical level script is switched off**: all 403 exports of
+  `Map_ActionConquest_Omega_Design_C` (class, functions, properties, CDO and the level script actor
+  `PersistentLevel.Map_ActionConquest_Omega_Design_C_0`) keep their bytes but gain
+  `bNotForClient` and `bNotForServer`, so neither side loads them. Also changed:
+  `PersistentLevel` (same size, 2,526 B), `ShipDetectionArea_Gamma1` (446 → 491), and an added
+  actor `XmasEventLogic_Restored` (+ its root component), importing
   `/Game/Blueprints/Makichika/Xmas/XmasEventLogic`.
 - XmasEventLogic (vs current game): class, CDO, `ExecuteUbergraph` (22,024 → 22,460 B),
   `TickUpGammaClient`, `ReceiveTick` changed; **added** functions `XmasConfigureGammaHUD`,
@@ -49,11 +53,12 @@ lives under `Blueprints/Makichika/Xmas/` and the stock one is untouched.
 
 ## Interpretation
 
-- Header changes (explicit versions, template imports) and the two reflection captures are
-  compatibility work, matching the author's notes.
-- Omega_Design's added `XmasEventLogic_Restored` actor and the same-size `PersistentLevel` change
-  match "one private controller instead of the historical LevelScript" (an actor reference added
-  and the level script disabled). Not confirmed byte by byte.
+- Header changes (explicit versions and custom versions, added names) and the reflection
+  captures are compatibility work, matching the author's notes. Unlike the 2017 Charon cooks, the
+  Mar 2018 packages already carry their templates, so no template imports were added.
+- The disabled level script plus the added `XmasEventLogic_Restored` actor are the author's "one
+  private controller instead of the historical LevelScript". The same-size `PersistentLevel`
+  change is most likely its actor list gaining the new actor; not decoded.
 - In XmasEventLogic, `bServerFinishedPostSpawn` (spawn readiness) and `XmasConfigureGammaHUD`
   (remove Gamma HUD widgets that overlap Omega) are fixes for the current game. The restored
   Dec 2017 reward modifier values would be in the changed CDO.

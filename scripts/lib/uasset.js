@@ -133,4 +133,21 @@ function resolve(pkg, idx, depth = 0) {
 
 function importKey(pkg, im) { return `${im.classPackage}.${im.className} ${resolve(pkg, -(pkg.imports.indexOf(im) + 1))}`; }
 
-module.exports = { parse, resolve, importKey, V };
+// TotalHeaderSize from a package summary, without parsing the rest (works for unversioned too):
+// in a single-file cook the exports start right after it.
+function totalHeaderSize(buf) {
+    const r = new R(buf);
+    if (r.u32() !== TAG) throw new Error('not an Unreal package (bad tag)');
+    const legacy = r.i32();
+    if (legacy !== -4) r.i32();
+    r.i32(); r.i32();
+    if (legacy <= -2) {
+        const n = r.i32();
+        for (let i = 0; i < n; i++) {
+            if (legacy === -2) { r.i32(); r.i32(); } else if (legacy >= -5) { r.guid(); r.i32(); r.fstring(); } else { r.guid(); r.i32(); }
+        }
+    }
+    return r.i32();
+}
+
+module.exports = { parse, resolve, importKey, totalHeaderSize, V };

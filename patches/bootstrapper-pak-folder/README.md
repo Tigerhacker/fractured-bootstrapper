@@ -21,23 +21,26 @@ rva **0x1AA54C0** (.pdata entry 0x1AA54C0–0x1AA5693, UNWIND_INFO at 0x325C968)
 
 ## What the patch does
 
-One 5-byte edit and a 0x13C-byte code claim (source `src/stub.S`, build `build.sh`, listing
+One 5-byte edit and a 0x14C-byte code claim (source `src/stub.S`, build `build.sh`, listing
 `stub.lst`; rebuilt output matches the pinned sha256 with GNU binutils 2.42):
 
 | rva | was | now |
 |---|---|---|
 | 0x1AA5679 | `mov rbx,[rsp+0x60]` (first instruction of the epilogue) | `jmp 0x3E08020` |
 
-The stub (claim 0x3E08000–0x3E0813C in `.fspcode`) runs after the three stock folders are added:
+The stub (claim 0x3E08000–0x3E0814C in `.fspcode`) runs after the three stock folders are added:
 
 1. `if (FParse::Param(FCommandLine::Get(), TEXT("NoBootstrapperPaks")))` skip to 3.
 2. `OutPakFolders.Add(FString::Printf(TEXT("%sBootstrapperPaks/"), *FPaths::ProjectContentDir()))`,
    i.e. `../../../spacegame/Content/BootstrapperPaks/`, using the same instruction sequence as
    the original's three adds, then frees both temporaries the way the original does.
-3. Runs the displaced `mov rbx,[rsp+0x60]` and jumps back to 0x1AA567E.
+3. Runs GetPakFolders' own epilogue (the four register restores, `add rsp,0x50`, `pop rbp`,
+   `ret`), so it returns straight to the caller. Ending in a real epilogue rather than a `jmp`
+   back keeps stack walks correct on every instruction (a `jmp` out of the stub's range would
+   look like an epilogue tail jump to the unwinder).
 
-It never touches `rsp`, so its unwind entry (0x3E08000–0x3E080D1) points at a byte copy of
-GetPakFolders' own UNWIND_INFO (24 bytes, at 0x3E080D4). The first 0x20 bytes are `int3` padding
+It never touches `rsp` before that epilogue, so its unwind entry (0x3E08000–0x3E080E1) points at
+a byte copy of GetPakFolders' own UNWIND_INFO (24 bytes, at 0x3E080E4). The first 0x20 bytes are `int3` padding
 so no executed address is inside the copied prolog size (0x1C).
 
 **Safe mode:** start the game with `-NoBootstrapperPaks` to load only the stock folders. The

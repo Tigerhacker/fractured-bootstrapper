@@ -11,14 +11,19 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { dataMapping } = require('./patch_manifest.js');
+const { resolveGamePath } = require('./game-folder.js');
 
 const FOLDER = 'spacegame/Content/BootstrapperPaks';
 const DISABLED_SUFFIX = '.disabled';
 const SAFE_MODE_ARG = '-NoBootstrapperPaks';
 const SAFE_MODE_SETTING = 'bootstrapper_paks_safe_mode';
 
+// The folder as it is (or would be) on disk. On Linux the existing spacegame/Content parts are
+// matched case-insensitively like Wine does, so we never create a second "content" beside them.
 function folderPath(gameDir) {
-    return path.join(gameDir, ...FOLDER.split('/'));
+    const r = resolveGamePath(gameDir, FOLDER);
+    if (r.error) throw new Error(r.error);
+    return r.path;
 }
 
 // name relative to the folder ('/' separated) -> sha256, for the paks the bootstrapper ships
@@ -70,16 +75,19 @@ function extraEnabled(gameDir) {
     return list(gameDir).filter((p) => p.enabled && (!p.shipped || p.modified));
 }
 
-// Rename <name> <-> <name>.disabled. Throws on anything outside the folder or a name clash.
+// Rename <name> <-> <name>.disabled. Only paks list() found can be renamed (so nothing outside
+// the folder), using their actual on-disk names (any suffix case). Throws on a name clash.
 function setEnabled(gameDir, name, enabled) {
-    const root = folderPath(gameDir);
-    const on = path.resolve(root, ...name.split('/'));
-    if (!on.startsWith(path.resolve(root) + path.sep) || !/\.pak$/i.test(on)) throw new Error(`not a pak in ${FOLDER}: ${name}`);
-    const off = on + DISABLED_SUFFIX;
-    const [from, to] = enabled ? [off, on] : [on, off];
-    if (!fs.existsSync(from)) return false; // already in the wanted state
-    if (fs.existsSync(to)) throw new Error(`both ${path.basename(on)} and ${path.basename(off)} exist; remove one first`);
-    fs.renameSync(from, to);
+    const all = list(gameDir);
+    const same = all.filter((p) => p.name.toLowerCase() === String(name).toLowerCase());
+    if (!same.length) throw new Error(`not a pak in ${FOLDER}: ${name}`);
+    if (same.length > 1) throw new Error(`both ${name} and ${name}${DISABLED_SUFFIX} exist; delete one first`);
+    const p = same[0];
+    if (p.enabled === !!enabled) return false; // already in the wanted state
+    const to = enabled ? p.file.slice(0, -DISABLED_SUFFIX.length) : p.file + DISABLED_SUFFIX;
+    const dir = path.dirname(p.file), base = path.basename(to).toLowerCase();
+    if (fs.readdirSync(dir).some((n) => n.toLowerCase() === base)) throw new Error(`${path.basename(to)} already exists; delete one first`);
+    fs.renameSync(p.file, to);
     return true;
 }
 

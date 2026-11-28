@@ -31,16 +31,18 @@ versions). Each restored package is split into `.uasset/.umap` + `.uexp`.
 For 9 packages the `.uexp` is byte-for-byte the tail of the historical file.
 
 **Header changes common to every package:** `FileVersionUE4` 0 → 510 with 27 explicit custom
-versions, and one `Default__<Class>` import per export class (the export's template object, which
-the current loader requires: `TemplateIndex`, UE4 version 508).
+versions, and every export's `TemplateIndex` (UE4 version 508) now names its archetype: a
+`Default__<Class>` object (one new import per class) or a `*_GEN_VARIABLE` component template.
+The 2017 cook left it null. No other export-table field (flags, super, outer, class) changed.
 
 **Other header changes:**
 - BP_Asteroid_Colony_Alpha1b moved from `/Game/Environment/Asteroids/Mined/` to
   `/Game/Blueprints/Makichika/Charon/Legacy/`. The Fog_Halloween map's imports point to the new
-  path (37 imports renamed, nothing else).
-- Design_Halloween: `/Script/spacegame.QuickOrderComponent` → `BaseQuickOrderComponent` (incl.
-  `EventPing`); `EGameMatchType` from `/Script/spacegame` → `/Script/OnlineSubsystem`; imports
-  `CurveFloat_2`/`CurveVector_2` of `ShipDetectionAreaBlueprint` removed.
+  path (38 import slots retargeted in place: package, class and 36 components; nothing else).
+- Design_Halloween, import slots retargeted in place: `/Script/spacegame.QuickOrderComponent` →
+  `BaseQuickOrderComponent` (and its `EventPing`); `EGameMatchType` from `/Script/spacegame` →
+  `/Script/OnlineSubsystem`; `ShipDetectionAreaBlueprint_C.CurveFloat_2`/`CurveVector_2` →
+  `CurveFloat_0`/`CurveVector_0` (the curves the current blueprint has).
 
 **Changed exports:**
 - Fog_Halloween `SphereReflectionCapture_Alpha1.NewReflectionComponent`: 1,573,248 → 283,226 bytes.

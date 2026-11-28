@@ -7,11 +7,13 @@
 # from the original code:
 #   rbx = TArray<FString>* OutPakFolders      rbp = frame pointer (mov rbp,rsp in its prolog)
 #   [rbp-0x30], [rbp-0x20] = FString temporaries it has finished with (both already freed)
-#   rsi, rdi, r14 = callee-saved, restored by the epilogue we return to; free to use
+#   rsi, rdi, r14 = callee-saved, restored by the epilogue; free to use
 #   rsp = 16-byte aligned, [rsp .. rsp+0x20) = its shadow space for callees
-# The stub never changes rsp, so GetPakFolders' unwind info describes its frame exactly;
-# its .pdata2 entry points at a copy of that info (unwind_info below). Code starts 0x20 bytes
-# into the claim so every address in it lies past the copied prolog size (0x1C).
+# The stub never changes rsp before its epilogue, so GetPakFolders' unwind info describes its
+# frame exactly; its .pdata2 entry points at a copy of that info (unwind_info below). Code
+# starts 0x20 bytes into the claim so every address in it lies past the copied prolog size
+# (0x1C). It ends with GetPakFolders' own epilogue instead of jumping back into it: a jmp to an
+# address outside the stub's range would look like an epilogue tail jump to the unwinder.
 #
 # Behaviour is the original's own "OutPakFolders.Add(FString::Printf(TEXT("%sPaks/"), *Dir))"
 # with Dir = FPaths::ProjectContentDir() and the format "%sBootstrapperPaks/".
@@ -28,7 +30,6 @@
     .set FString_Printf,            0x1406C83E0   # FString* (FString* Result, const TCHAR* Fmt, ...)
     .set TArray_FString_ResizeGrow, 0x141709710   # void (TArray<FString>* this, int32 OldNum)
     .set FMemory_Free,              0x1406E3A70   # void (void*)
-    .set RESUME,                    0x141AA567E   # instruction after the displaced one
 
 _start:
     .fill 0x20, 1, 0xCC                 # keep code past the copied prolog size; never executed
@@ -87,9 +88,14 @@ hook:                                   # rva 0x3E08020, target of the hook jmp
     je      done
     call    FMemory_Free
 
-done:
-    mov     rbx, [rsp + 0x60]           # displaced first instruction of the epilogue
-    jmp     RESUME
+done:                                   # GetPakFolders' epilogue (rva 0x1AA5679-0x1AA5692), verbatim
+    mov     rbx, [rsp + 0x60]
+    mov     rsi, [rsp + 0x68]
+    mov     rdi, [rsp + 0x70]
+    mov     r14, [rsp + 0x78]
+    add     rsp, 0x50
+    pop     rbp
+    ret
 code_end:
 
     .balign 4

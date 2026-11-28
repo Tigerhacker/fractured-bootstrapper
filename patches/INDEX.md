@@ -35,7 +35,7 @@ Added sections (RVA ranges claimed in `.fspcode` / `.fspdata`):
 
 | Patch | Status | Kind | RVA range |
 |---|---|---|---|
-| [bootstrapper-pak-folder](bootstrapper-pak-folder/README.md) | testing | code | `0x3E08000..0x3E0813C` |
+| [bootstrapper-pak-folder](bootstrapper-pak-folder/README.md) | testing | code | `0x3E08000..0x3E0814C` |
 | [bootstrapper-pak-folder](bootstrapper-pak-folder/README.md) | testing | unwind | 1 entry |
 
 ### `spacegame/Content/BootstrapperPaks/Event_Charon.pak`
