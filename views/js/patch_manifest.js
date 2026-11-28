@@ -28,8 +28,8 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "0647444f60e25a63c0062af833f568c8",
-        sha256: "820914bce5d5c7ae30e8091baf506f566ed8c4b63507224711802c51771d1660",
+        md5: "549714fc88bd9562c3f5636fb3b63d17",
+        sha256: "a4d76f3e0f6eadd01738765307fd5886c302ebfcd880372e142ea80b54996dff",
     },
     {
         src: "gamemodes-styles.css",
@@ -66,6 +66,18 @@ const dataMapping = [
         dest: "Engine/Config/BaseEngine.ini",
         md5: "280bf6a1ea48fa3c536a7a3b20cc150c",
         sha256: "047690ae6ce7ba5c0c7a5c8ab5b786050f02f985f3f8958f4d66f85ad1223dd4",
+    },
+    {
+        src: "images/gamemodes/legacy/charon-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/charon-event.png",
+        md5: "87d989de8907dadabe053c25186217e2",
+        sha256: "cb7d6efe2c0682342dde1b87170fdc3b8c397b6d5a132563e205884cca2de198",
+    },
+    {
+        src: "images/gamemodes/legacy/xmas-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/xmas-event.png",
+        md5: "8ca8a934bc4555c76223cc623171aa55",
+        sha256: "d030283c97c009d8f1e1bf0db45cfa83c4840681a840ea45779309cc8644dcbf",
     }
 ];
 

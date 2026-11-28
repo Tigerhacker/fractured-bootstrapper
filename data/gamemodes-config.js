@@ -11,7 +11,8 @@
   // Restored event maps as solo legacy episodes (patches/solo-event-episodes adds the
   // SinglePlayerTutorial entries the engine looks up by ID). Panel Id -> tutorial ID. The stock
   // gamemodes-script.js has no case for these Ids, so the click is handled here (see
-  // onEventEpisodeClick), the same way it launches the other legacy episodes.
+  // onEventEpisodeClick), the same way it launches the other legacy episodes. Tile art exists in
+  // the legacy size only (this page always uses it), made by solo-event-episodes/make-tiles.js.
   const EVENT_EPISODES = {
     'svaCharonEvent': 'charon',
     'svaXmasEvent': 'xmas'
@@ -281,7 +282,7 @@
     'svaCharonEvent': {
       'Id': 'svaCharonEvent',
       'Name': 'GameModeCharonEventSolo',
-      'Image': 'views/gamemodes/images/{{Folder}}/solo-conquest.png',
+      'Image': 'views/gamemodes/images/{{Folder}}/charon-event.png',
       'Description': 'GameModeCharonEventSoloDescription',
       'RecommendedStatus': false,
       'IsLocked': false,
@@ -292,7 +293,7 @@
     'svaXmasEvent': {
       'Id': 'svaXmasEvent',
       'Name': 'GameModeXmasEventSolo',
-      'Image': 'views/gamemodes/images/{{Folder}}/solo-conquest.png',
+      'Image': 'views/gamemodes/images/{{Folder}}/xmas-event.png',
       'Description': 'GameModeXmasEventSoloDescription',
       'RecommendedStatus': false,
       'IsLocked': false,

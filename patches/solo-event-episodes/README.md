@@ -42,6 +42,15 @@ The launcher and game UI side (shipped files, not part of this pak patch):
   listed, no tile: a disabled pak never leaves a tile for a missing map. New strings are in
   `data/nsloctext.js` and `BOOTSTRAPPER_STRINGS`.
 
+Tile art (shipped in `data/images/gamemodes/legacy/`, 379x239 like the stock legacy tiles), made by
+[`make-tiles.js`](make-tiles.js) from the historical builds:
+- `xmas-event.png`: a crop of the Christmas 2017 loading screen `LoadingScreenV2_Assets/FS_ChristmasEvent`
+  (Dec 21 2017 build, ManifestID 5464824359767145256, `2.pak`).
+- `charon-event.png`: no Charon artwork exists in any downloaded build (the Oct 2017 event used the
+  normal loading screens; its news post is text only). It is the stock `legacy/solo-conquest.png`,
+  darkened and tinted, with the Charon skin logo `frontend/images/skins/usr_charon.png` (Oct 26 2017
+  build, ManifestID 1264392734226822943, `1.pak`) on top at 2x.
+
 ## Interpretation
 
 - The Christmas and Charon level scripts run in any game mode that loads the map; the events'
@@ -59,4 +68,3 @@ The launcher and game UI side (shipped files, not part of this pak patch):
 - Whether `BP_ConquestGameMode_ProvingGrounds` behaves as expected on the event maps (bots, event
   boss, win conditions) and what `LegacyScenario` does at match end (rewards, results screen)
   offline is unknown until played.
-- Tile art reuses `solo-conquest.png`.
