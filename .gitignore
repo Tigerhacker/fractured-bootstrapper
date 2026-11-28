@@ -85,3 +85,4 @@ yarn.lock
 # them in the patch zip (npm run release:zip). Text payloads in data/ stay tracked.
 data/*.exe
 data/*.pak
+data/BootstrapperPaks/

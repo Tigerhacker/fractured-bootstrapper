@@ -85,3 +85,35 @@ that, for example, a map's 732 of 733 exports are the original bytes and exactly
 capture) changed. The patch README must explain every changed or added export. Set `FS_GAME_DIR`
 to a game folder (or put the stock paks in `vanilla/spacegame/Content/Paks/`) to compare against
 the current build.
+
+## Shipping event paks (maintainer)
+
+The three patches are `testing`. To ship them together:
+
+1. Test in-game with `npm run patches:build -- --testing --out ../fs-test` (copy the exe over
+   `spacegame/Binaries/Win64/Fractured Space.exe` and `BootstrapperPaks/*.pak` into
+   `spacegame/Content/BootstrapperPaks/`), once with and once without `-NoBootstrapperPaks`.
+2. Set `"status": "shipped"` on `bootstrapper-pak-folder` and the event patches.
+3. In `views/js/patch_manifest.js` add a `dataMapping` entry per pak
+   (`src: "BootstrapperPaks/Event_Charon.pak"`, `dest: "spacegame/Content/BootstrapperPaks/Event_Charon.pak"`)
+   and `"spacegame/Content/BootstrapperPaks"` to `createDirs` (the installer creates no other folder).
+4. `npm run patches:build`, then `npm run hashes -- --update --bump`.
+
+`release-zip.js` and `check-hashes.js` handle sources in `data/BootstrapperPaks/`; that folder is
+gitignored like the other build outputs.
+
+## Launcher and mods
+
+`views/js/bootstrapper-paks.js` treats the paks listed in `dataMapping` under that folder as the
+bootstrapper's own; anything else there is a mod or a leftover. The launcher:
+
+- warns after *Install* and *Check patch* when such extra paks are enabled;
+- lists every pak in the **Extra paks** card, with an on/off toggle (a disabled pak is renamed to
+  `*.pak.disabled`: the engine searches the folder recursively, so subfolders don't disable);
+- keeps a shipped pak disabled across reinstalls if the user turned it off;
+- has a **Safe mode** checkbox that adds `-NoBootstrapperPaks` to the launch arguments, so the
+  patched exe loads only the stock pak folders.
+
+Modders should put their paks in this folder rather than in `Content/Paks/`, so a Steam verify or
+safe mode always gets back to a known state. A mod that overrides stock assets needs the usual
+`_P.pak` suffix to win over the stock paks (not verified for this game).
