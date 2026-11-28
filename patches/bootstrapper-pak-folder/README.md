@@ -1,0 +1,61 @@
+# Mount spacegame/Content/BootstrapperPaks/ (skip with -NoBootstrapperPaks)
+
+Written here (no outside source). Base: the source-built `spacegame-Win64-Shipping-30.exe`
+(`fa6288c2…`, see `patches/bases.json`).
+
+## Confirmed findings
+
+`FPakPlatformFile::GetPakFolders(const TCHAR* CmdLine, TArray<FString>& OutPakFolders)` is at
+rva **0x1AA54C0** (.pdata entry 0x1AA54C0–0x1AA5693, UNWIND_INFO at 0x325C968):
+
+- It is the only code referencing the three UTF-16 literals `"%sPaks/"` (rva 0x2CF97D8,
+  0x2CF98B8, 0x2CF9988; `lea rdx` at 0x1AA54FD, 0x1AA5586, 0x1AA560A).
+- `FPakPlatformFile::ShouldBeUsed` (0x1AAE0C0) calls it right after
+  `FParse::Param(CmdLine, TEXT("NoPak"))`; the `"NoPak"` literal (0x2CFA258) is referenced only there.
+- There is no `-pakdir=` handling (shipping build): the folders are exactly
+  `ProjectContentDir()+"Paks/"` (call 0x140792850), `ProjectSavedDir()+"Paks/"` (0x140792F50) and
+  `EngineContentDir()+"Paks/"` (0x140780FF0), each built with `FString::Printf` (0x1406C83E0) into
+  `[rbp-0x20]` and moved into the array inline (grow: 0x141709710, free: 0x1406E3A70).
+- `FParse::Param` = 0x1407904F0 (the `NoPak` call). `FCommandLine::Get` = 0x14075EB10: the call
+  whose result is passed straight to `FParse::Param` as `rcx` at 282 sites.
+
+## What the patch does
+
+One 5-byte edit and a 0x13C-byte code claim (source `src/stub.S`, build `build.sh`, listing
+`stub.lst`; rebuilt output matches the pinned sha256 with GNU binutils 2.42):
+
+| rva | was | now |
+|---|---|---|
+| 0x1AA5679 | `mov rbx,[rsp+0x60]` (first instruction of the epilogue) | `jmp 0x3E08020` |
+
+The stub (claim 0x3E08000–0x3E0813C in `.fspcode`) runs after the three stock folders are added:
+
+1. `if (FParse::Param(FCommandLine::Get(), TEXT("NoBootstrapperPaks")))` skip to 3.
+2. `OutPakFolders.Add(FString::Printf(TEXT("%sBootstrapperPaks/"), *FPaths::ProjectContentDir()))`,
+   i.e. `../../../spacegame/Content/BootstrapperPaks/`, using the same instruction sequence as
+   the original's three adds, then frees both temporaries the way the original does.
+3. Runs the displaced `mov rbx,[rsp+0x60]` and jumps back to 0x1AA567E.
+
+It never touches `rsp`, so its unwind entry (0x3E08000–0x3E080D1) points at a byte copy of
+GetPakFolders' own UNWIND_INFO (24 bytes, at 0x3E080D4). The first 0x20 bytes are `int3` padding
+so no executed address is inside the copied prolog size (0x1C).
+
+**Safe mode:** start the game with `-NoBootstrapperPaks` to load only the stock folders. The
+launcher can pass it (see `views/js/bootstrapper-paks.js`).
+
+## Interpretation
+
+- Steam *Verify integrity* restores the stock exe, which has no such folder, so every pak in
+  `BootstrapperPaks/` is ignored again without deleting anything.
+- A pak's priority comes from its path: under `ProjectContentDir` it ranks with the stock paks
+  in `Content/Paks/`. A mod that must override stock assets should use the usual UE4 `_P.pak`
+  suffix. Not tested here.
+- UE4 searches pak folders recursively, so moving a pak into a subfolder does not disable it;
+  the launcher disables a pak by renaming it to `*.pak.disabled`.
+
+## Not established / limitations
+
+- Not run in-game yet. Verified statically: the build's output disassembles to the listing at
+  the hook site and claim (objdump), `.pdata2` = base table + this one entry, and the patch builds
+  together with every other exe patch.
+- `FCommandLine::Get` is identified by its call pattern, not by symbols.

@@ -1,0 +1,30 @@
+{
+  "id": "bootstrapper-pak-folder",
+  "title": "Mount spacegame/Content/BootstrapperPaks/ (skip with -NoBootstrapperPaks)",
+  "status": "testing",
+  "requires": [],
+  "target": "spacegame/Binaries/Win64/Fractured Space.exe",
+  "edits": [
+    {
+      "offset": "0x1AA4C79",
+      "rva": "0x1AA5679",
+      "original": "48 8B 5C 24 60",
+      "patched": "E9 A2 29 36 02",
+      "note": "FPakPlatformFile::GetPakFolders epilogue: `mov rbx,[rsp+0x60]` -> `jmp 0x3E08020` (stub). The stub runs the displaced mov and jumps back to 0x1AA567E."
+    }
+  ],
+  "section": {
+    "code": [
+      {
+        "rva": "0x3E08000",
+        "size": "0x13C",
+        "file": "files/stub.bin",
+        "sha256": "aeccb500a01b76beb76e631ad4131e45807152694239ae4e6201e62eb7f2463a",
+        "note": "src/stub.S (build.sh, listing stub.lst): 0x20 bytes int3 padding, code 0x3E08020-0x3E080D1, copy of GetPakFolders' UNWIND_INFO at 0x3E080D4, UTF-16 strings \"NoBootstrapperPaks\", \"%sBootstrapperPaks/\" and \"\""
+      }
+    ],
+    "unwind": [
+      { "begin": "0x3E08000", "end": "0x3E080D1", "unwind": "0x3E080D4" }
+    ]
+  }
+}
