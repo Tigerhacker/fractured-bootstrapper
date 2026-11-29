@@ -16,7 +16,8 @@
   const EVENT_LAUNCH_TIMEOUT_MS = 15000;
   const EVENT_EPISODES = {
     'svaCharonEvent': 'charon',
-    'svaXmasEvent': 'xmas'
+    'svaXmasEvent': 'xmas',
+    'svaFogEvent': 'fog'
   };
   
   var panels = {
@@ -302,6 +303,17 @@
       'IsNew': true,
       'IsLegacy': true
     },
+    'svaFogEvent': {
+      'Id': 'svaFogEvent',
+      'Name': 'GameModeFogEventSolo',
+      'Image': 'views/gamemodes/images/{{Folder}}/fog-event.png',
+      'Description': 'GameModeFogEventSoloDescription',
+      'RecommendedStatus': false,
+      'IsLocked': false,
+      'IsBeta': false,
+      'IsNew': true,
+      'IsLegacy': true
+    },
     // Solo vs AI Frontline (from ThaumicTheory's PR #2). The stock gamemodes-script.js
     // already handles Config.GAME_MODE_IDS.SOLO_VS_AI_FRONTLINE in modeSelect by calling
     // engine.call('LaunchProvingGroundsFrontline'); the game just never listed a panel for it.
@@ -335,7 +347,8 @@
   // whenever the engine only echoed the key (a real translation is left alone).
   const BOOTSTRAPPER_STRINGS = ['GameModeOnlineUnavailableOffline',
     'GameModeCharonEventSolo', 'GameModeCharonEventSoloDescription',
-    'GameModeXmasEventSolo', 'GameModeXmasEventSoloDescription'];
+    'GameModeXmasEventSolo', 'GameModeXmasEventSoloDescription',
+    'GameModeFogEventSolo', 'GameModeFogEventSoloDescription'];
 
   function restoreBootstrapperStrings() {
     var l10n = window.utils && utils.l10n;

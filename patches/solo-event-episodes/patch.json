@@ -13,13 +13,13 @@
       "path": "BP_TutorialDatabase.uasset",
       "replace": "files/BP_TutorialDatabase.uasset",
       "baseSha256": "f256d1fb71472e3d12277e068361782e53e4aa59cbda17c471e04154100a0e85",
-      "sha256": "fe31398f663ff359012e3951c7626ae38f112302ea79c6e1509fb7f331b2ef83"
+      "sha256": "d273aadf95d7c67eb2e0fa53d1d1f2e8f77c3f39f97ff80c8a9201e4aa5de767"
     },
     {
       "path": "BP_TutorialDatabase.uexp",
       "replace": "files/BP_TutorialDatabase.uexp",
       "baseSha256": "a656a2b422c85be7c208bb497f21e13f4500fbb55f6f5ce69df7a7e17c2fb892",
-      "sha256": "0e31361c38ab4108bbe9060c91364ea474f8aae9b0fddfd8897541aa3cdf3395"
+      "sha256": "7f328a3def8fa9bcce3e229763c206a6cd7df2be9d1678ed557011e7e1ec1a5f"
     },
     {
       "path": "Tutorials/CharonEventSinglePlayer.uasset",
@@ -44,6 +44,18 @@
       "replace": "files/Tutorials/XmasEventSinglePlayer.uexp",
       "baseSha256": null,
       "sha256": "bf576cc7960886c7833ef492e97693594fb32e5935a18b56bb72a0ab2967155f"
+    },
+    {
+      "path": "Tutorials/FogEventSinglePlayer.uasset",
+      "replace": "files/Tutorials/FogEventSinglePlayer.uasset",
+      "baseSha256": null,
+      "sha256": "510adb5f4d57973d8065b3ea4c614515ab5dffebca146fb884a19af3b67a58ae"
+    },
+    {
+      "path": "Tutorials/FogEventSinglePlayer.uexp",
+      "replace": "files/Tutorials/FogEventSinglePlayer.uexp",
+      "baseSha256": null,
+      "sha256": "212fc01a70da61a0bbe8aad89d3e670d1cb8dc6e3e6fe19ecbddef3cc2454d3f"
     }
   ]
 }

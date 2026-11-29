@@ -107,13 +107,17 @@ function isInFolder(dest) {
 // tile when the launcher says its pak is installed and enabled (bootstrapper-launch.json
 // "events"), so a disabled or missing pak never leaves a tile that loads a map that isn't there.
 const EVENT_EPISODES = { 'event_charon.pak': 'charon', 'event_christmas.pak': 'xmas' };
+// Episodes that use only stock content (the space fog game mode), so they need no event pak and
+// are offered whenever the solo episodes are installed, safe mode included.
+const STOCK_EPISODES = ['fog'];
 
 // Episode IDs whose event pak is enabled. Empty in safe mode (the exe then skips the folder).
 function eventEpisodes(gameDir, safeMode) {
-    if (!gameDir || safeMode) return [];
+    if (!gameDir) return [];
+    if (safeMode) return STOCK_EPISODES.slice();
     let paks;
     try { paks = list(gameDir); } catch (e) { return []; }
-    const ids = new Set();
+    const ids = new Set(STOCK_EPISODES);
     for (const p of paks) {
         const id = EVENT_EPISODES[p.name.toLowerCase()];
         if (id && p.enabled && !p.duplicate) ids.add(id);

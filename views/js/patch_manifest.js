@@ -28,8 +28,8 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "d9c1741d4bb2d5c829628b263be6591c",
-        sha256: "1db03809fcb272bddaf4a19a9fc1ae990691a9de1238f24f4c92bd0eb61d7a22",
+        md5: "7090d87f01a6e90a2eb7f5a3dd8fefb8",
+        sha256: "27efba563442b5ad6f70669f817f65b3c7c153022c1772aab7bfc4aa01ee035d",
     },
     {
         src: "gamemodes-styles.css",
@@ -40,8 +40,8 @@ const dataMapping = [
     {
         src: "nsloctext.js",
         dest: "spacegame/Content/UIResources/frontend/data/translations/nsloctext.js",
-        md5: "8358adc1d01b360d775b0a11f2f06df4",
-        sha256: "8a79cb67578199d5d24f32b0c964ccb8b776f1ae2ce374b1e238b1e380c6e810",
+        md5: "d81b56572e055a8cde46edccd63ecacd",
+        sha256: "50ee13f86f53782c1c4376f1a19d6dc2dc5831836a2a671c5b4215197f6c4ffc",
     },
     {
         src: "BP.pak",
@@ -78,6 +78,12 @@ const dataMapping = [
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/xmas-event.png",
         md5: "8ca8a934bc4555c76223cc623171aa55",
         sha256: "d030283c97c009d8f1e1bf0db45cfa83c4840681a840ea45779309cc8644dcbf",
+    },
+    {
+        src: "images/gamemodes/legacy/fog-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/fog-event.png",
+        md5: "db2fa4aab0cbb9bf63838ae17b4e516d",
+        sha256: "35a7d0ed7d41d2b301b5fee54e6b81504e21e340452d85fba0a463a9cbe05a98",
     }
 ];
 

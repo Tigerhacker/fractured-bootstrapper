@@ -32,7 +32,15 @@ const EPISODES = [
         pkg: 'XmasEventSinglePlayer', id: 'xmas', guidSeed: 'fractured-bootstrapper/christmas-event-solo',
         map: 'ActionConquest/Map_ActionConquest_A1_B2_XmasEvent',
     },
+    {
+        // Space fog: the stock fog game mode (spawns the Alpha/Beta/Gamma fog controllers, which fog
+        // one sector at a time on a fixed schedule) on the 30 stock Conquest maps solo Conquest uses.
+        // Needs no restored content: every asset is in the current BP.pak.
+        pkg: 'FogEventSinglePlayer', id: 'fog', guidSeed: 'fractured-bootstrapper/space-fog-solo',
+        mapsFrom: 'Tutorials/ProvingGroundsConquestTutorialData', gameMode: 'BP_ActionConquestGameMode_Fog',
+    },
 ];
+const DEFAULT_GAME_MODE = 'BP_ConquestGameMode_ProvingGrounds';
 const TEMPLATE = 'Tutorials/CatalystSinglePlayer';
 const DATABASE = 'BP_TutorialDatabase';
 const PAK_DIR = '/Game/Blueprints/'; // BP.pak mounts at spacegame/Content/Blueprints/
@@ -238,13 +246,39 @@ function makeEpisode(pak, ep) {
     const set = (t, v) => edits.push({ at: t.valueAt, len: t.size, data: str(v) });
     set(expect(findTag(t0, 'ID'), 'payload'), ep.id);
     edits.push({ at: findTag(t0, 'TutorialGUID').valueAt, len: 16, data: guidFrom(ep.guidSeed + '/tutorial') });
-    set(expect(findTag(t0, 'MapName'), 'Payload/Map_Payload'), ep.map);
-    set(expect(findTag(t0, 'GameMode', inMaps), 'catalyst'), 'Conquest');
-    set(expect(findTag(t0, 'GameMode', (t) => !inMaps(t)), 'BP_PayloadGameMode'), 'BP_ConquestGameMode_ProvingGrounds');
+    if (ep.mapsFrom) {
+        // Replace the whole Maps array with the source tutorial's map list (rebuilt with this
+        // package's name indices), every map with the Conquest alias.
+        const maps = findTag(t0, 'Maps'), inner = findTag(t0, 'Maps.inner');
+        const buf = pkg.exportData[cdo];
+        expect(findTag(t0, 'MapName'), 'Payload/Map_Payload');
+        const fname = (n) => { const b = Buffer.alloc(8); b.writeInt32LE(nameIndex(pkg, n), 0); return b; };
+        const strTag = (name, v) => { const val = str(v); const t = Buffer.alloc(9); t.writeInt32LE(val.length, 0); return Buffer.concat([fname(name), fname('StrProperty'), t, val]); };
+        const elems = Buffer.concat(mapListFrom(pak, ep.mapsFrom).map((m) => Buffer.concat([strTag('MapName', m), strTag('GameMode', 'Conquest'), fname('None')])));
+        const head = Buffer.from(buf.subarray(maps.valueAt, inner.valueAt)); // count + inner tag header
+        head.writeInt32LE(mapListFrom(pak, ep.mapsFrom).length, 0);
+        head.writeInt32LE(elems.length, inner.sizeAt - maps.valueAt);
+        edits.push({ at: maps.valueAt, len: maps.size, data: Buffer.concat([head, elems]) });
+    } else {
+        set(expect(findTag(t0, 'MapName'), 'Payload/Map_Payload'), ep.map);
+        set(expect(findTag(t0, 'GameMode', inMaps), 'catalyst'), 'Conquest');
+    }
+    set(expect(findTag(t0, 'GameMode', (t) => !inMaps(t)), 'BP_PayloadGameMode'), ep.gameMode || DEFAULT_GAME_MODE);
     set(expect(findTag(t0, 'ModeName'), 'payload'), 'conquest');
     edits.sort((a, b) => b.at - a.at);
     for (const e of edits) splice(pkg, cdo, tags(), e.at, e.len, e.data);
     return writePkg(pkg);
+}
+
+// The MapName list of a stock tutorial's ServerConfig (e.g. the 30 Conquest maps of solo Conquest).
+function mapListFrom(pak, name) {
+    const pkg = loadPkg(pak, name);
+    const cdo = pkg.exportData.length - 1;
+    const tags = readTags(pkg.exportData[cdo], 0, pkg.exportData[cdo].length, pkg.names);
+    const b = pkg.exportData[cdo];
+    const list = tags.filter((t) => t.name === 'MapName').map((t) => b.toString('latin1', t.valueAt + 4, t.valueAt + 3 + b.readInt32LE(t.valueAt)));
+    if (!list.length) throw new Error(`${name}: no maps`);
+    return list;
 }
 
 function makeDatabase(pak) {

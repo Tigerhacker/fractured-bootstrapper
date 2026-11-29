@@ -11,6 +11,9 @@
 //     darkened and tinted towards the Charon logo's green, with that logo
 //     (UIResources/frontend/images/skins/usr_charon.png from 1.pak of the Oct 26 2017 build,
 //     ManifestID 1264392734226822943) on top at 2x.
+//   data/images/gamemodes/legacy/fog-event.png
+//     The space fog episode uses only stock content and no event art exists for it: the stock
+//     legacy/solo-conquest.png under a drifting blue-grey haze.
 //
 //   node patches/solo-event-episodes/make-tiles.js [--game <Steam Space folder>]
 //
@@ -168,11 +171,24 @@ function charonTile(gameDir) {
     return base;
 }
 
+function fogTile(gameDir) {
+    const base = decodePng(fs.readFileSync(path.join(gameDir, 'spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/solo-conquest.png')));
+    const haze = [0.62, 0.68, 0.74];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        // Bands of fog drifting diagonally, thicker towards the bottom
+        const band = 0.5 + 0.5 * Math.sin((x * 0.9 + y * 1.7) / 38) * Math.sin((x - y * 0.6) / 61);
+        const a = Math.min(0.85, 0.35 + 0.35 * band + 0.2 * (y / H));
+        const i = (y * W + x) * 4;
+        for (let k = 0; k < 3; k++) base.px[i + k] = base.px[i + k] * (1 - a) + haze[k] * a * 0.8;
+    }
+    return base;
+}
+
 function main() {
     const gi = process.argv.indexOf('--game');
     const gameDir = gi > 0 ? process.argv[gi + 1] : process.env.FS_GAME_ROOT || 'C:/Program Files (x86)/Steam/steamapps/common/Space';
     fs.mkdirSync(OUT, { recursive: true });
-    for (const [name, img] of [['xmas-event.png', xmasTile()], ['charon-event.png', charonTile(gameDir)]]) {
+    for (const [name, img] of [['xmas-event.png', xmasTile()], ['charon-event.png', charonTile(gameDir)], ['fog-event.png', fogTile(gameDir)]]) {
         fs.writeFileSync(path.join(OUT, name), encodePng(img));
         console.log('wrote', path.relative(ROOT, path.join(OUT, name)), `${img.w}x${img.h}`);
     }

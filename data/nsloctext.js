@@ -1959,5 +1959,7 @@ Config.l10n = {
     "GameModeCharonEventSoloDescription": "The Halloween 2017 Charon event map, solo against A.I.",
     "GameModeXmasEventSolo": "Christmas Event - Legacy",
     "GameModeXmasEventSoloDescription": "The Christmas 2017 Omega event map with Ru-T0lf, solo against A.I.",
+    "GameModeFogEventSolo": "Space Fog - Legacy",
+    "GameModeFogEventSoloDescription": "Conquest in drifting fog: each sector loses visibility in turn, solo against A.I.",
   }
 }

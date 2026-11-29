@@ -194,6 +194,8 @@ Added sections (RVA ranges claimed in `.fspcode` / `.fspdata`):
 | `Systems/Subsystems/TestProjectedShield_Centurion.uexp` | [recook-churn](recook-churn/README.md) (1 edit, shipped) |
 | `Tutorials/CharonEventSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/CharonEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
+| `Tutorials/FogEventSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
+| `Tutorials/FogEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/W_ACDMY_PilotFacing.uexp` | [recook-churn](recook-churn/README.md) (2 edits, shipped) |
 | `Tutorials/XmasEventSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/XmasEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
