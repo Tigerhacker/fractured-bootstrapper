@@ -133,6 +133,8 @@ Added sections (RVA ranges claimed in `.fspcode` / `.fspdata`):
 | `GameModes/BP_SpaceMenuGameMode.uexp` | [disable-automation-tests](disable-automation-tests/README.md) (replace, shipped) |
 | `HUD/SpaceGameHUDBlueprint.uasset` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
 | `HUD/SpaceGameHUDBlueprint.uexp` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
+| `HUD/T_MinimapFogStripes.uasset` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
+| `HUD/T_MinimapFogStripes.uexp` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
 | `HUD/W_ArkainEyeHUD.uexp` | [recook-churn](recook-churn/README.md) (8 edits, shipped) |
 | `HUD/W_ArmorStatus01.uexp` | [recook-churn](recook-churn/README.md) (30 edits, shipped) |
 | `HUD/W_ArmourDamagePulse_01.uexp` | [recook-churn](recook-churn/README.md) (10 edits, shipped) |

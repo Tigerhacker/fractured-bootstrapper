@@ -19,7 +19,7 @@
 //   MainHUDWidgetReference.W_Minimap.GetSectorById(id, out Sector);
 //   if (!IsValid(Sector)) return;
 //   if (active) {
-//       Brush = { ResourceObject: hazard texture, DrawAs: Image, Tiling: Both, ImageSize, TintColor };
+//       Brush = { ResourceObject: T_MinimapFogStripes, DrawAs: Image, Tiling: Both, ImageSize, TintColor };
 //       Sector.Image_74.SetBrush(Brush);
 //       Sector.Image_74.SetVisibility(HitTestInvisible);
 //   } else {
@@ -30,6 +30,11 @@
 // stock brush is M_SectorBackground; nothing references it), so W_MinimapSector itself is not
 // changed. The two unused debug-string locals of the function become the Sector and Brush locals
 // (renamed, retyped); everything else in the package is copied byte for byte.
+//
+// The stripes are a new texture, HUD/T_MinimapFogStripes, made from stripes.png (drawn from the
+// 2017 CSS by make-stripes.js). Its package is the stock HUD/T_HealthSegment_02 (a cooked UI
+// texture, uncompressed B8G8R8A8, pixels inline in the .uexp) with the names, size, pixels and
+// GUIDs replaced.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -43,12 +48,16 @@ const { A } = K;
 const BASE = path.join(ROOT, 'vanilla/spacegame/Content/Paks/BP.pak');
 const OUT = path.join(__dirname, 'files');
 const ASSET = 'HUD/SpaceGameHUDBlueprint';
+const TEXTURE = 'HUD/T_MinimapFogStripes';
+const TEXTURE_TEMPLATE = 'HUD/T_HealthSegment_02';
+const PNG = path.join(__dirname, 'stripes.png');
+const png = require(path.join(ROOT, 'scripts/lib/png'));
+const { TILE_W, TILE_H } = require('./make-stripes');
 
-// The look of the 2017 HTML minimap's fog state: stripes of rgb(198,78,59) at 20% opacity, 25deg,
-// about 1.5em apart. /Game/Textures/UI/Minimap/hazard is the UMG HUD's own minimap hazard stripe
-// (107x60, rgb(208,80,64) stripes on transparent, ~43 px apart); tiled at 40x22.4 the stripes are
-// ~16 px apart. The tint keeps the texture's colour and applies the original 20% opacity.
-const BRUSH = { imageSize: [40, 22.4], tint: [1, 1, 1, 0.2] };
+// The texture already carries the 2017 colour and 20% opacity; drawn at its tile size (HUD units,
+// see make-stripes.js) the stripes are 24 units apart at 25deg, like the 1.5em stripes of the HTML
+// HUD, and tile seamlessly.
+const BRUSH = { imageSize: [TILE_W, TILE_H], tint: [1, 1, 1, 1] };
 const DRAW_AS_IMAGE = 3; // ESlateBrushDrawType::Image
 const TILE_BOTH = 3; // ESlateBrushTileType::Both
 const NO_MIRROR = 0; // ESlateBrushMirrorType::NoMirror
@@ -58,6 +67,55 @@ const CPF_INSTANCED_REFERENCE = 0x80000n;
 
 // Export table entry fields (UE4 516): class, super, template, outer, object name.
 const EXF = { cls: 0, template: 8, outer: 12, name: 16 };
+
+// ---- the stripe texture ---------------------------------------------------------------------
+// T_HealthSegment_02's single export (Texture2D, flags public|standalone|transactional):
+//   tags: ImportedSize (IntPoint, value at 49), LightingGuid (Guid, value at 106), LODGroup
+//   TEXTUREGROUP_UI, CompressionSettings TC_EditorIcon, None
+//   UObject has-GUID (4, 0), UTexture and UTexture2D strip flags (2 + 2), bCooked (4)
+//   PixelFormatName FName PF_B8G8R8A8, SkipOffset int32 (absolute offset of the next format name)
+//   FTexturePlatformData: SizeX, SizeY, NumSlices, PixelFormat FString, FirstMip, NumMips,
+//     per mip: bCooked, bulk data (flags 0x48 = ForceInlinePayload|SingleUse, element count,
+//     size on disk, absolute offset in file (int64), payload), SizeX, SizeY
+//   PixelFormatName None
+function makeTexture(pak) {
+    const pkg = E.loadPkg(pak, TEXTURE_TEMPLATE);
+    const oldName = path.basename(TEXTURE_TEMPLATE), newName = path.basename(TEXTURE);
+    pkg.names[E.nameIndex(pkg, `/Game/Blueprints/${TEXTURE_TEMPLATE}`)] = `/Game/Blueprints/${TEXTURE}`;
+    pkg.names[E.nameIndex(pkg, oldName)] = newName;
+    const guid = (what) => crypto.createHash('sha256').update(`fractured-bootstrapper/minimap-fog-indicator/${what}`).digest().subarray(0, 16);
+    pkg.guid = guid('package');
+
+    const img = png.decode(fs.readFileSync(PNG));
+    const old = pkg.exportData[0];
+    const pf = E.nameIndex(pkg, 'PF_B8G8R8A8');
+    const key = Buffer.alloc(8); key.writeInt32LE(pf, 0);
+    const at = old.indexOf(key);
+    if (at !== 224) throw new Error('template texture layout changed');
+    if (old.readInt32LE(0) !== E.nameIndex(pkg, 'ImportedSize') || old.readInt32LE(57) !== E.nameIndex(pkg, 'LightingGuid')) throw new Error('template tags changed');
+    const head = Buffer.from(old.subarray(0, at + 8)); // tags, strip flags, bCooked, PixelFormatName
+    head.writeInt32LE(img.width, 49); head.writeInt32LE(img.height, 53);
+    guid('lighting').copy(head, 106);
+    const i32 = E.i32;
+    const fmt = E.fstr('PF_B8G8R8A8');
+    const bgra = Buffer.alloc(img.data.length);
+    for (let i = 0; i < img.data.length; i += 4) { bgra[i] = img.data[i + 2]; bgra[i + 1] = img.data[i + 1]; bgra[i + 2] = img.data[i]; bgra[i + 3] = img.data[i + 3]; }
+    const build = (headerSize) => {
+        const pre = Buffer.concat([i32(img.width), i32(img.height), i32(1), fmt, i32(0), i32(1), i32(1), i32(0x48), i32(bgra.length), i32(bgra.length)]);
+        const dataAt = head.length + 4 + pre.length + 8; // after SkipOffset, the platform data so far and the int64 offset
+        const off = Buffer.alloc(8); off.writeBigInt64LE(BigInt(headerSize + dataAt), 0);
+        const body = Buffer.concat([pre, off, bgra, i32(img.width), i32(img.height)]);
+        const none = Buffer.alloc(8); none.writeInt32LE(E.nameIndex(pkg, 'None'), 0);
+        const skip = i32(headerSize + head.length + 4 + body.length); // where the closing None starts
+        return Buffer.concat([head, skip, body, none]);
+    };
+    pkg.exportData[0] = build(0);
+    const headerSize = E.writePkg(pkg).header.length; // the header's size doesn't depend on export data
+    pkg.exportData[0] = build(headerSize);
+    const out = E.writePkg(pkg);
+    if (out.header.length !== headerSize) throw new Error('texture header size changed');
+    return out;
+}
 
 function make(pak) {
     const pkg = E.loadPkg(pak, ASSET);
@@ -111,8 +169,8 @@ function make(pak) {
     // and the unresolved property crashed the first fog event.
     imp('/Game/Blueprints/HUD/W_MinimapSector.Default__W_MinimapSector_C', '/Game/Blueprints/HUD/W_MinimapSector', 'W_MinimapSector_C');
     const image74 = prop('/Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C.Image_74', 'ObjectProperty');
-    imp('/Game/Textures/UI/Minimap/hazard', '/Script/CoreUObject', 'Package');
-    const hazard = imp('/Game/Textures/UI/Minimap/hazard.hazard', '/Script/Engine', 'Texture2D');
+    imp(`/Game/Blueprints/${TEXTURE}`, '/Script/CoreUObject', 'Package');
+    const stripes = imp(`/Game/Blueprints/${TEXTURE}.${path.basename(TEXTURE)}`, '/Script/Engine', 'Texture2D');
     imp('/Script/UMG', '/Script/CoreUObject', 'Package');
     const imageClass = cls('/Script/UMG.Image');
     const setBrush = fn('/Script/UMG.Image.SetBrush');
@@ -172,7 +230,7 @@ function make(pak) {
         A.let(m.imageSize, A.member(m.imageSize, brush), A.struct(vector2D, 8, ...BRUSH.imageSize.map(A.float))),
         A.let(m.margin, A.member(m.margin, brush), A.struct(margin, 16, A.float(0), A.float(0), A.float(0), A.float(0))),
         A.let(m.tintColor, A.member(m.tintColor, brush), A.struct(slateColor, 40, A.struct(linearColor, 16, ...BRUSH.tint.map(A.float)), A.byte(0))),
-        A.letObj(A.member(m.resourceObject, brush), A.object(hazard)),
+        A.letObj(A.member(m.resourceObject, brush), A.object(stripes)),
         A.let(m.drawAs, A.member(m.drawAs, brush), A.byte(DRAW_AS_IMAGE)),
         A.let(m.tiling, A.member(m.tiling, brush), A.byte(TILE_BOTH)),
         A.let(m.mirroring, A.member(m.mirroring, brush), A.byte(NO_MIRROR)),
@@ -199,12 +257,13 @@ function make(pak) {
     // The function's own dependencies: everything its script references is created before the
     // function is serialized (the stock list keeps the debug-print imports; they stay valid).
     const deps = E.getDeps(pkg, func - 1);
-    const add = [systemLib, isValid, mainHudClass, minimapProp, sectorClass, image74, imageClass, setBrush, hazard,
+    const add = [systemLib, isValid, mainHudClass, minimapProp, sectorClass, image74, imageClass, setBrush, stripes,
         slateBrush, vector2D, margin, slateColor, linearColor, ...Object.values(m)].filter((i) => !deps.cBs.includes(i));
     E.setDeps(pkg, func - 1, { ...deps, cBs: [...deps.cBs, ...add] });
 
     const nameAt = (b, at) => { const n = b.readInt32LE(at + 4); return pkg.names[b.readInt32LE(at)] + (n ? `_${n - 1}` : ''); };
-    checkImports(pak, pkg, P.imports.length, nameAt);
+    const texture = makeTexture(pak);
+    checkImports(pak, pkg, P.imports.length, nameAt, { [TEXTURE]: texture });
 
     const listing = (data) => {
         const impPath = (i) => { const b = pkg.imports[-i - 1]; const o = b.readInt32LE(16), n = nameAt(b, 20); return o ? `${impPath(o)}.${n}` : n; };
@@ -215,20 +274,21 @@ function make(pak) {
         if (d.memSize !== f.memSize) throw new Error(`BytecodeBufferSize ${f.memSize} != disassembled ${d.memSize}`);
         return d.statements.map((s) => `${String(s.mem).padStart(5)}  ${s.text}`).join('\n');
     };
-    return { files: E.writePkg(pkg), before: listing(before), after: listing(pkg.exportData[func - 1]) };
+    return { files: { [ASSET]: E.writePkg(pkg), [TEXTURE]: texture }, before: listing(before), after: listing(pkg.exportData[func - 1]) };
 }
 
 // Every new import of a /Game/Blueprints object must name an export of the package that ships it,
 // exactly as the loader matches it: name and number, class, and outer chain. Checked against the
 // stock package and against any patch in patches/ that replaces it (e.g. minimap-jamming-display's
-// W_MinimapSector). Other /Game imports (the hazard texture) live in paks outside vanilla/.
-function checkImports(pak, pkg, stockCount, nameAt) {
+// W_MinimapSector), and the packages this patch itself adds (`extra`: rel -> {header, uexp}).
+function checkImports(pak, pkg, stockCount, nameAt, extra = {}) {
     const ua = require(path.join(ROOT, 'scripts/lib/uasset'));
     // Names compare as stored (string#number), the way the loader compares FNames.
     const imp = (i) => { const b = pkg.imports[-i - 1]; return { cls: nameAt(b, 8), outer: b.readInt32LE(16), name: nameAt(b, 20), key: `${pkg.names[b.readInt32LE(20)]}#${b.readInt32LE(24)}` }; };
     const chain = (i) => { const out = []; for (let k = i; k; k = imp(k).outer) out.unshift(imp(k)); return out; };
     const variants = (rel) => {
         const out = [];
+        if (extra[rel]) out.push({ src: 'this patch', h: extra[rel].header, u: extra[rel].uexp });
         const base = pak.entries.find((e) => e.name === rel + '.uasset');
         if (base) out.push({ src: 'BP.pak', h: readEntry(pak, base), u: readEntry(pak, pak.entries.find((e) => e.name === rel + '.uexp')) });
         for (const dir of fs.readdirSync(path.join(ROOT, 'patches'))) {
@@ -265,11 +325,11 @@ function main() {
     const check = args.includes('--check');
     const assets = [];
     let stale = false;
-    for (const [ext, data] of [['.uasset', files.header], ['.uexp', files.uexp]]) {
-        const rel = ASSET + ext, file = path.join(OUT, rel);
+    for (const [name, pkgFiles] of Object.entries(files)) for (const [ext, data] of [['.uasset', pkgFiles.header], ['.uexp', pkgFiles.uexp]]) {
+        const rel = name + ext, file = path.join(OUT, rel);
         const base = pak.entries.find((e) => e.name === rel);
         const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-        assets.push({ path: rel, replace: 'files/' + rel, baseSha256: sha(readEntry(pak, base)), sha256: sha(data) });
+        assets.push({ path: rel, replace: 'files/' + rel, baseSha256: base ? sha(readEntry(pak, base)) : null, sha256: sha(data) });
         if (check) { if (!fs.existsSync(file) || !fs.readFileSync(file).equals(data)) { console.error(`stale: ${rel}`); stale = true; } continue; }
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, data);
