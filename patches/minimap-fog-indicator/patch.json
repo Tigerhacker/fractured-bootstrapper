@@ -8,13 +8,13 @@
       "path": "HUD/SpaceGameHUDBlueprint.uasset",
       "replace": "files/HUD/SpaceGameHUDBlueprint.uasset",
       "baseSha256": "f5fa6be6ad275e404a530efda06ce6b8b154aff1c26e8270c7412d2bcadf4ea3",
-      "sha256": "daeb0c3123f76a9bfa9013ac74b9142fdda80c0b1ffa4f36b8376a3f3dd66f97"
+      "sha256": "d38542f730092911e5c43a085687bba1e6a126968e147dcd3f70d707671ca458"
     },
     {
       "path": "HUD/SpaceGameHUDBlueprint.uexp",
       "replace": "files/HUD/SpaceGameHUDBlueprint.uexp",
       "baseSha256": "fda802e14fa19c853bf234fe49c180ff824b5f3a8849f5cbdcce58e4845825c4",
-      "sha256": "989a2e3392a5733a40c9a800d2ebc94f244456b9712a602ec021c126afd5ac8a"
+      "sha256": "2461acc251948fa4a25f62cd7bcf2a7d2c7cadd2e5046c5d375f1e6bd71360aa"
     }
   ]
 }

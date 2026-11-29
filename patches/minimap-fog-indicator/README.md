@@ -66,10 +66,15 @@ Package changes, all in `SpaceGameHUDBlueprint`:
   (StrProperty) → `FogSector` (ObjectProperty, `W_MinimapSector_C`) and
   `CallFunc_Conv_BoolToString_ReturnValue` (StrProperty) → `FogBrush` (StructProperty,
   `SlateCore.SlateBrush`). Same exports, renamed and retyped; the other four debug locals stay unused.
-- 20 imports added (the `UMG` and `SlateCore` packages, `Image`/`SetBrush`, `SlateBrush` and the
-  members set, `Vector2D`/`Margin`/`SlateColor`, `W_MinimapSector_C` and its `Image_74`, the hazard
-  texture) and 22 names (`GetSectorById`, `SetVisibility`, `FogSector`, `FogBrush`, and the import
-  names).
+- `BP_FogStateChange` gets `FUNC_HasDefaults` (`0x00800000`, flags `0x4c020800` → `0x4c820800`), and
+  `FogSector` gets `CPF_InstancedReference` (`0x80000`); see "Crash in the first version".
+- 21 imports added (the `UMG` and `SlateCore` packages, `Image`/`SetBrush`, `SlateBrush` and the
+  members set, `Vector2D`/`Margin`/`SlateColor`, `W_MinimapSector_C` with its CDO and its
+  `Image_74`, the hazard texture) and their names, plus `GetSectorById`, `SetVisibility`,
+  `FogSector` and `FogBrush`. Names are stored split the way the cooker stores them (`Image_74` is
+  `Image` number 75). `make.js` checks that every new `/Game/Blueprints` import names an existing
+  export (name, number, class, outer chain) in both the stock and the `minimap-jamming-display`
+  `W_MinimapSector`.
 - Preload dependencies: the function's create-before-serialization list gains every object its new
   script references; `FogSector` depends on `W_MinimapSector_C` and `FogBrush` on `SlateBrush`, like
   the cooker writes for such locals.
@@ -77,9 +82,30 @@ Package changes, all in `SpaceGameHUDBlueprint`:
 Nothing else changes: the other exports are copied byte for byte. `W_MinimapSector` is not
 modified, so this works with `minimap-jamming-display`.
 
+## Crash in the first version
+
+The first build (commit `8fa0afb`) crashed the client at the first storm of a solo Space Fog match
+(`EXCEPTION_ACCESS_VIOLATION reading address 0x0`, about 1:37 in; Alpha fogs at 1:30). At load,
+client and `spserver` both logged `Could not find import None.Image_74 in package
+/Game/Blueprints/HUD/W_MinimapSector`. Three differences from what the cooker writes, all fixed:
+
+- **Unsplit FName (the load warning).** The import's object name was written as `"Image_74"`
+  number 0. The export is `"Image"` number 75, and FNames compare by both, so the import never
+  resolved and the script's `Image_74` property reference was null. BP.pak has 11372 imports and
+  45173 exports using the number field and none with an unsplit `_<n>`.
+- **Missing `FUNC_HasDefaults`.** All 665 BP.pak functions with a non-parameter struct local have it. Without it,
+  `UFunction::InitializeDerivedMembers` sets no `FirstPropertyToInit`, so `FogBrush` (an
+  `FSlateBrush`, which has a virtual destructor) stays zeroed but is still destroyed when the
+  function returns: a call through a null vtable, on every call.
+- **Missing CDO import.** Every one of the 5735 Blueprint class imports in BP.pak comes with its
+  `Default__<class>` import; `Default__W_MinimapSector_C` is now added.
+
+Which of the first two raised that exact access violation was not determined (no symbols); either
+one would crash the first fog event.
+
 ## Not established / limitations
 
-- Not yet seen in game. The `id` → `GetSectorById` match rests on the native function reading the
+- The fixed build has not been seen in game yet. The `id` → `GetSectorById` match rests on the native function reading the
   same field the minimap uses (`DetectionAreaId`); the offset was not cross-checked against the
   reflection data.
 - The 2017 stripes scrolled. The texture brush doesn't (`M_HazardScroll` scrolls, but a UI material

@@ -53,6 +53,8 @@ const DRAW_AS_IMAGE = 3; // ESlateBrushDrawType::Image
 const TILE_BOTH = 3; // ESlateBrushTileType::Both
 const NO_MIRROR = 0; // ESlateBrushMirrorType::NoMirror
 const VIS_HIDDEN = 2, VIS_HIT_TEST_INVISIBLE = 3; // ESlateVisibility
+const FUNC_HAS_DEFAULTS = 0x00800000;
+const CPF_INSTANCED_REFERENCE = 0x80000n;
 
 // Export table entry fields (UE4 516): class, super, template, outer, object name.
 const EXF = { cls: 0, template: 8, outer: 12, name: 16 };
@@ -103,6 +105,11 @@ function make(pak) {
 
     imp('/Game/Blueprints/HUD/W_MinimapSector', '/Script/CoreUObject', 'Package');
     const sectorClass = imp('/Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C', '/Script/UMG', 'WidgetBlueprintGeneratedClass');
+    // The cooker imports a Blueprint class's CDO with every Blueprint class it imports (all 5735
+    // such imports in BP.pak). Without it the event-driven loader can't resolve the class's
+    // members while W_MinimapSector is still loading ("Could not find import None.Image_74"),
+    // and the unresolved property crashed the first fog event.
+    imp('/Game/Blueprints/HUD/W_MinimapSector.Default__W_MinimapSector_C', '/Game/Blueprints/HUD/W_MinimapSector', 'W_MinimapSector_C');
     const image74 = prop('/Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C.Image_74', 'ObjectProperty');
     imp('/Game/Textures/UI/Minimap/hazard', '/Script/CoreUObject', 'Package');
     const hazard = imp('/Game/Textures/UI/Minimap/hazard.hazard', '/Script/Engine', 'Texture2D');
@@ -123,8 +130,8 @@ function make(pak) {
         tiling: prop('/Script/SlateCore.SlateBrush.Tiling', 'ByteProperty'),
         mirroring: prop('/Script/SlateCore.SlateBrush.Mirroring', 'ByteProperty'),
     };
-    const getSectorById = [E.addName(pkg, 'GetSectorById'), 0];
-    const setVisibility = [E.addName(pkg, 'SetVisibility'), 0];
+    const getSectorById = E.fname(pkg, 'GetSectorById');
+    const setVisibility = E.fname(pkg, 'SetVisibility');
 
     // ---- the two locals: CallFunc_Conv_IntToString_ReturnValue (StrProperty) becomes
     // FogSector (ObjectProperty, W_MinimapSector_C), CallFunc_Conv_BoolToString_ReturnValue
@@ -135,11 +142,15 @@ function make(pak) {
         if (P.resolve(ex.readInt32LE(EXF.cls)) !== '/Script/CoreUObject.StrProperty') throw new Error(`export ${index} is not a StrProperty`);
         ex.writeInt32LE(imp(`/Script/CoreUObject.${className}`), EXF.cls);
         ex.writeInt32LE(imp(`/Script/CoreUObject.Default__${className}`), EXF.template);
-        ex.writeInt32LE(E.addName(pkg, newName), EXF.name); ex.writeInt32LE(0, EXF.name + 4);
+        E.writeFName(pkg, ex, EXF.name, newName);
         if (pkg.exportData[index - 1].length !== 32) throw new Error(`export ${index}: unexpected property data`);
         pkg.exportData[index - 1] = Buffer.concat([pkg.exportData[index - 1], E.i32(extra)]);
     };
     retype(sectorLocal, 'FogSector', 'ObjectProperty', sectorClass);
+    // CPF_InstancedReference, which the compiler gives every widget-typed local (all 232 such
+    // ObjectProperty locals in BP.pak). PropertyFlags are the uint64 at offset 16.
+    const sectorData = pkg.exportData[sectorLocal - 1];
+    sectorData.writeBigUInt64LE(sectorData.readBigUInt64LE(16) | CPF_INSTANCED_REFERENCE, 16);
     retype(brushLocal, 'FogBrush', 'StructProperty', slateBrush);
     // Preload dependencies as the cooker writes them for such locals: the BP class an object
     // property points to is created before it is serialized; a struct is serialized first.
@@ -177,6 +188,13 @@ function make(pak) {
     const { script, memSize } = K.assemble(program);
     const before = pkg.exportData[func - 1];
     pkg.exportData[func - 1] = K.replaceScript(before, script, memSize);
+    // FUNC_HasDefaults: with it, UFunction::InitializeDerivedMembers sets FirstPropertyToInit to the
+    // first local that isn't zero-constructible (FogBrush), so the VM runs FSlateBrush's
+    // constructor on each call. Without it the local stays zeroed but is still destroyed on return
+    // (FSlateBrush has a virtual destructor): a null vtable call. All 665 BP.pak functions with a
+    // non-parameter struct local have this flag.
+    const fd = pkg.exportData[func - 1], pf = K.parseFunction(fd);
+    fd.writeUInt32LE((pf.flags | FUNC_HAS_DEFAULTS) >>> 0, pf.scriptAt + pf.diskSize);
 
     // The function's own dependencies: everything its script references is created before the
     // function is serialized (the stock list keeps the debug-print imports; they stay valid).
@@ -185,9 +203,12 @@ function make(pak) {
         slateBrush, vector2D, margin, slateColor, linearColor, ...Object.values(m)].filter((i) => !deps.cBs.includes(i));
     E.setDeps(pkg, func - 1, { ...deps, cBs: [...deps.cBs, ...add] });
 
+    const nameAt = (b, at) => { const n = b.readInt32LE(at + 4); return pkg.names[b.readInt32LE(at)] + (n ? `_${n - 1}` : ''); };
+    checkImports(pak, pkg, P.imports.length, nameAt);
+
     const listing = (data) => {
-        const impPath = (i) => { const b = pkg.imports[-i - 1]; const o = b.readInt32LE(16), n = pkg.names[b.readInt32LE(20)]; return o ? `${impPath(o)}.${n}` : n; };
-        const ref = (i) => i === 0 ? 'null' : (i < 0 ? impPath(i) : pkg.names[pkg.exportsRaw[i - 1].readInt32LE(EXF.name)])
+        const impPath = (i) => { const b = pkg.imports[-i - 1]; const o = b.readInt32LE(16), n = nameAt(b, 20); return o ? `${impPath(o)}.${n}` : n; };
+        const ref = (i) => i === 0 ? 'null' : (i < 0 ? impPath(i) : nameAt(pkg.exportsRaw[i - 1], EXF.name))
             .replace(/^\/Script\/|^\/Game\/Blueprints\//, '').replace(/^.*\.BP_FogStateChange\./, '').replace(/^CallFunc_Conv_IntToString_ReturnValue$/, 'FogSector').replace(/^CallFunc_Conv_BoolToString_ReturnValue$/, 'FogBrush');
         const f = K.parseFunction(data);
         const d = K.disassemble(f.script, { ref, name: (i) => pkg.names[i] });
@@ -195,6 +216,45 @@ function make(pak) {
         return d.statements.map((s) => `${String(s.mem).padStart(5)}  ${s.text}`).join('\n');
     };
     return { files: E.writePkg(pkg), before: listing(before), after: listing(pkg.exportData[func - 1]) };
+}
+
+// Every new import of a /Game/Blueprints object must name an export of the package that ships it,
+// exactly as the loader matches it: name and number, class, and outer chain. Checked against the
+// stock package and against any patch in patches/ that replaces it (e.g. minimap-jamming-display's
+// W_MinimapSector). Other /Game imports (the hazard texture) live in paks outside vanilla/.
+function checkImports(pak, pkg, stockCount, nameAt) {
+    const ua = require(path.join(ROOT, 'scripts/lib/uasset'));
+    // Names compare as stored (string#number), the way the loader compares FNames.
+    const imp = (i) => { const b = pkg.imports[-i - 1]; return { cls: nameAt(b, 8), outer: b.readInt32LE(16), name: nameAt(b, 20), key: `${pkg.names[b.readInt32LE(20)]}#${b.readInt32LE(24)}` }; };
+    const chain = (i) => { const out = []; for (let k = i; k; k = imp(k).outer) out.unshift(imp(k)); return out; };
+    const variants = (rel) => {
+        const out = [];
+        const base = pak.entries.find((e) => e.name === rel + '.uasset');
+        if (base) out.push({ src: 'BP.pak', h: readEntry(pak, base), u: readEntry(pak, pak.entries.find((e) => e.name === rel + '.uexp')) });
+        for (const dir of fs.readdirSync(path.join(ROOT, 'patches'))) {
+            const f = path.join(ROOT, 'patches', dir, 'files', rel);
+            if (dir !== path.basename(__dirname) && fs.existsSync(f + '.uasset')) out.push({ src: dir, h: fs.readFileSync(f + '.uasset'), u: fs.readFileSync(f + '.uexp') });
+        }
+        return out;
+    };
+    for (let i = -(stockCount + 1); -i <= pkg.imports.length; i--) {
+        const c = chain(i);
+        if (c.length < 2 || !c[0].name.startsWith('/Game/Blueprints/')) continue;
+        const rel = c[0].name.slice('/Game/Blueprints/'.length);
+        const vs = variants(rel);
+        if (!vs.length) throw new Error(`import ${c.map((x) => x.name).join('.')}: no ${rel} in BP.pak`);
+        for (const v of vs) {
+            const p = ua.parse(v.h, v.u, { assumeVersion: 516 });
+            const raw = (e) => { const s = p.summary; const k = p.exports.indexOf(e); return v.h.subarray(s.exportOffset + k * ((s.dependsOffset - s.exportOffset) / s.exportCount)); };
+            const ename = (e) => { const b = raw(e); const n = b.readInt32LE(EXF.name + 4); const nm = p.names[b.readInt32LE(EXF.name)]; return `${nm.name || nm}#${n}`; };
+            let outer = 0;
+            for (const link of c.slice(1)) {
+                const hit = p.exports.findIndex((e) => e.outerIndex === outer && ename(e) === link.key && p.resolve(e.classIndex).split('.').pop() === link.cls);
+                if (hit < 0) throw new Error(`import ${c.map((x) => x.name).join('.')}: ${link.name} (${link.cls}) not found in ${rel} from ${v.src}`);
+                outer = hit + 1;
+            }
+        }
+    }
 }
 
 function main() {

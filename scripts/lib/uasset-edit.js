@@ -74,10 +74,21 @@ function loadPkg(pak, name, version = 516) {
 
 function nameIndex(pkg, s) { const i = pkg.names.indexOf(s); if (i < 0) throw new Error(`${pkg.name}: no name ${s}`); return i; }
 function addName(pkg, s) { let i = pkg.names.indexOf(s); if (i < 0) { i = pkg.names.length; pkg.names.push(s); } return i; }
+// An FName as the engine stores it: a trailing "_<n>" (no leading zero unless n is 0) is split
+// off into the number field as n + 1, so "Image_74" is ("Image", 75). Every cooked name is
+// stored split; an unsplit "Image_74" never matches the export it names.
+function splitName(s) {
+    const m = /^(.+)_(0|[1-9][0-9]{0,8})$/.exec(s);
+    return m ? [m[1], Number(m[2]) + 1] : [s, 0];
+}
+// [name index, number] for s, adding the base name if needed.
+function fname(pkg, s) { const [base, n] = splitName(s); return [addName(pkg, base), n]; }
+function writeFName(pkg, buf, at, s) { const [i, n] = fname(pkg, s); buf.writeInt32LE(i, at); buf.writeInt32LE(n, at + 4); }
+
 function importEntry(pkg, classPackage, className, outer, objectName) {
     const b = Buffer.alloc(28);
-    b.writeInt32LE(addName(pkg, classPackage), 0); b.writeInt32LE(addName(pkg, className), 8);
-    b.writeInt32LE(outer, 16); b.writeInt32LE(addName(pkg, objectName), 20);
+    writeFName(pkg, b, 0, classPackage); writeFName(pkg, b, 8, className);
+    b.writeInt32LE(outer, 16); writeFName(pkg, b, 20, objectName);
     pkg.imports.push(b);
     return -pkg.imports.length;
 }
@@ -209,6 +220,6 @@ function getDeps(pkg, i) {
 }
 
 module.exports = {
-    nameHashes, fstr, i32, loadPkg, writePkg, nameIndex, addName, importEntry, EX,
+    nameHashes, fstr, i32, loadPkg, writePkg, nameIndex, addName, splitName, fname, writeFName, importEntry, EX,
     readTags, splice, findTag, setDeps, getDeps,
 };
