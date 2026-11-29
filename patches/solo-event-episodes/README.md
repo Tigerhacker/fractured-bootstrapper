@@ -77,7 +77,9 @@ dedicated server). Two mechanisms exist:
 
 Fog work shipped between the Oct 26 and Dec 21 2017 builds (the Dec build adds the fog ambience
 sounds and `BP_Fog_Omega`). Which mechanism the live event used, and its exact dates, is not
-established.
+established. In game it was called the Nebula Storm: the fog controllers announce each storm in
+chat ("ALPHA SECTOR: NEBULA STORM INCOMING"), and the 2017 HTML minimap striped the fogged sector.
+The UMG minimap lost that; [`minimap-fog-indicator`](../minimap-fog-indicator/README.md) restores it.
 
 ## Interpretation
 
