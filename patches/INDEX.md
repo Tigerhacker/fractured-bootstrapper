@@ -131,6 +131,8 @@ Added sections (RVA ranges claimed in `.fspcode` / `.fspdata`):
 | `FX_Weapons/BP_VFX_Impact_Projectile_Destroyer_ShellBlueBook.uexp` | [destroyer-bluebook-shell-impact-vfx](destroyer-bluebook-shell-impact-vfx/README.md) (replace, shipped) |
 | `GameModes/BP_SpaceMenuGameMode.uasset` | [disable-automation-tests](disable-automation-tests/README.md) (replace, shipped) |
 | `GameModes/BP_SpaceMenuGameMode.uexp` | [disable-automation-tests](disable-automation-tests/README.md) (replace, shipped) |
+| `HUD/M_MinimapFogStripes.uasset` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
+| `HUD/M_MinimapFogStripes.uexp` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
 | `HUD/SpaceGameHUDBlueprint.uasset` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
 | `HUD/SpaceGameHUDBlueprint.uexp` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
 | `HUD/T_MinimapFogStripes.uasset` | [minimap-fog-indicator](minimap-fog-indicator/README.md) (replace, testing) |
@@ -201,6 +203,8 @@ Added sections (RVA ranges claimed in `.fspcode` / `.fspdata`):
 | `Tutorials/CharonEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/FogEventSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/FogEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
+| `Tutorials/OldTutorialSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
+| `Tutorials/OldTutorialSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/W_ACDMY_PilotFacing.uexp` | [recook-churn](recook-churn/README.md) (2 edits, shipped) |
 | `Tutorials/XmasEventSinglePlayer.uasset` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |
 | `Tutorials/XmasEventSinglePlayer.uexp` | [solo-event-episodes](solo-event-episodes/README.md) (replace, testing) |

@@ -35,6 +35,15 @@
 // 2017 CSS by make-stripes.js). Its package is the stock HUD/T_HealthSegment_02 (a cooked UI
 // texture, uncompressed B8G8R8A8, pixels inline in the .uexp) with the names, size, pixels and
 // GUIDs replaced.
+//
+// The stripes scroll, like the 2017 ones did: the brush draws a new material, HUD/M_MinimapFogStripes,
+// a copy of the stock UI material Materials/UI/M_HazardScroll (from MAT.pak) whose one texture
+// reference (its TextureSample expression) points at T_MinimapFogStripes instead of the minimap
+// hazard texture. Its compiled Slate pixel shader (disassembled with D3DDisassemble) applies the
+// brush tiling (frac of UV x tiling), adds the view's time to U (one texture width per second),
+// takes opacity from the texture's alpha and multiplies by the vertex colour, so tint and tiling
+// work as for a texture brush. Every export is copied byte for byte; only names and the package
+// GUID change.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -46,6 +55,11 @@ const K = require(path.join(ROOT, 'scripts/lib/kismet'));
 const { A } = K;
 
 const BASE = path.join(ROOT, 'vanilla/spacegame/Content/Paks/BP.pak');
+// MAT.pak from the Steam install (copy it to vanilla/; it is gitignored like the other Steam files).
+const MAT_BASE = path.join(ROOT, 'vanilla/spacegame/Content/Paks/MAT.pak');
+const MATERIAL = 'HUD/M_MinimapFogStripes';
+const MATERIAL_TEMPLATE = { pak: 'Materials', name: 'UI/M_HazardScroll', path: '/Game/Materials/UI/M_HazardScroll',
+    sha256: { '.uasset': '646cd43c43dbf29d915229853626c51c3e961a77b33bca4c00511ede62f2a901', '.uexp': 'a487ac995e10ef8808d81ebe04dd71322a431cd2d735ead098c52e3f2a74a494' } };
 const OUT = path.join(__dirname, 'files');
 const ASSET = 'HUD/SpaceGameHUDBlueprint';
 const TEXTURE = 'HUD/T_MinimapFogStripes';
@@ -56,7 +70,9 @@ const { TILE_W, TILE_H } = require('./make-stripes');
 
 // The texture already carries the 2017 colour and 20% opacity; drawn at its tile size (HUD units,
 // see make-stripes.js) the stripes are 24 units apart at 25deg, like the 1.5em stripes of the HTML
-// HUD, and tile seamlessly.
+// HUD, and tile seamlessly. The material scrolls them left by one tile width (56.79 units) per
+// second, which for 25deg stripes looks the same as moving down at 56.79 * tan 25deg = 26.5 units/s
+// (the HTML moved them down at 10em per 5 s = 32 px/s).
 const BRUSH = { imageSize: [TILE_W, TILE_H], tint: [1, 1, 1, 1] };
 const DRAW_AS_IMAGE = 3; // ESlateBrushDrawType::Image
 const TILE_BOTH = 3; // ESlateBrushTileType::Both
@@ -78,6 +94,51 @@ const EXF = { cls: 0, template: 8, outer: 12, name: 16 };
 //     per mip: bCooked, bulk data (flags 0x48 = ForceInlinePayload|SingleUse, element count,
 //     size on disk, absolute offset in file (int64), payload), SizeX, SizeY
 //   PixelFormatName None
+// ---- the scrolling material ------------------------------------------------------------------
+function makeMaterial(matPak) {
+    const pkg = E.loadPkg(matPak, MATERIAL_TEMPLATE.name);
+    for (const [ext, want] of Object.entries(MATERIAL_TEMPLATE.sha256)) {
+        const got = crypto.createHash('sha256').update(readEntry(matPak, matPak.entries.find((e) => e.name === MATERIAL_TEMPLATE.name + ext))).digest('hex');
+        if (got !== want) throw new Error(`${MATERIAL_TEMPLATE.name}${ext} in MAT.pak is not the expected stock file (sha256 ${got})`);
+    }
+    const rename = {
+        [MATERIAL_TEMPLATE.path]: `/Game/Blueprints/${MATERIAL}`,
+        [path.basename(MATERIAL_TEMPLATE.name)]: path.basename(MATERIAL),
+        '/Game/Textures/UI/Minimap/hazard': `/Game/Blueprints/${TEXTURE}`,
+        hazard: path.basename(TEXTURE),
+    };
+    for (const [a, b] of Object.entries(rename)) pkg.names[E.nameIndex(pkg, a)] = b;
+    pkg.guid = crypto.createHash('sha256').update('fractured-bootstrapper/minimap-fog-indicator/material-package').digest().subarray(0, 16);
+    // The inline shader maps store, after each shader's type FName, an int32 EndOffset: the absolute
+    // file position (header + .uexp) after that shader (TShaderMap::SerializeInline), used to skip it. Renaming changes the
+    // header size, so every EndOffset moves by the same amount.
+    const stockHeader = pkg.p.summary.totalHeaderSize;
+    const records = shaderEndOffsets(pkg.exportData[0], stockHeader, pkg.names);
+    if (records.length !== 52) throw new Error(`expected 52 shader EndOffsets in ${MATERIAL_TEMPLATE.name}, found ${records.length}`);
+    const delta = E.writePkg(pkg).header.length - stockHeader;
+    const data = Buffer.from(pkg.exportData[0]);
+    for (const at of records) data.writeInt32LE(data.readInt32LE(at) + delta, at);
+    pkg.exportData[0] = data;
+    const files = E.writePkg(pkg);
+    if (shaderEndOffsets(data, files.header.length, pkg.names).length !== 52) throw new Error('shader EndOffsets do not chain after the fix');
+    return { pkg, files };
+}
+
+// Positions of the int32 EndOffsets in a material export: a shader or vertex-factory type FName
+// (T... or F..., not the FMaterialUniformExpression* types; number 0) followed by an int32 v with
+// headerSize < v - headerSize <= export end, i.e. a position after the record inside the export.
+// In the stock file each one lands on the next record or on the end of its shader map's list.
+function shaderEndOffsets(data, headerSize, names) {
+    const types = new Set(names.map((n, i) => [n, i]).filter(([n]) => /^[TF][A-Z]/.test(n) && !/^FMaterialUniform/.test(n)).map(([, i]) => i));
+    const out = [];
+    for (let p = 0; p + 12 <= data.length; p++) {
+        if (!types.has(data.readInt32LE(p)) || data.readInt32LE(p + 4) !== 0) continue;
+        const v = data.readInt32LE(p + 8) - headerSize;
+        if (v > p + 12 && v <= data.length) out.push(p + 8);
+    }
+    return out;
+}
+
 function makeTexture(pak) {
     const pkg = E.loadPkg(pak, TEXTURE_TEMPLATE);
     const oldName = path.basename(TEXTURE_TEMPLATE), newName = path.basename(TEXTURE);
@@ -169,8 +230,8 @@ function make(pak) {
     // and the unresolved property crashed the first fog event.
     imp('/Game/Blueprints/HUD/W_MinimapSector.Default__W_MinimapSector_C', '/Game/Blueprints/HUD/W_MinimapSector', 'W_MinimapSector_C');
     const image74 = prop('/Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C.Image_74', 'ObjectProperty');
-    imp(`/Game/Blueprints/${TEXTURE}`, '/Script/CoreUObject', 'Package');
-    const stripes = imp(`/Game/Blueprints/${TEXTURE}.${path.basename(TEXTURE)}`, '/Script/Engine', 'Texture2D');
+    imp(`/Game/Blueprints/${MATERIAL}`, '/Script/CoreUObject', 'Package');
+    const stripes = imp(`/Game/Blueprints/${MATERIAL}.${path.basename(MATERIAL)}`, '/Script/Engine', 'Material');
     imp('/Script/UMG', '/Script/CoreUObject', 'Package');
     const imageClass = cls('/Script/UMG.Image');
     const setBrush = fn('/Script/UMG.Image.SetBrush');
@@ -261,9 +322,13 @@ function make(pak) {
         slateBrush, vector2D, margin, slateColor, linearColor, ...Object.values(m)].filter((i) => !deps.cBs.includes(i));
     E.setDeps(pkg, func - 1, { ...deps, cBs: [...deps.cBs, ...add] });
 
-    const nameAt = (b, at) => { const n = b.readInt32LE(at + 4); return pkg.names[b.readInt32LE(at)] + (n ? `_${n - 1}` : ''); };
+    const nameAtIn = (q) => (b, at) => { const n = b.readInt32LE(at + 4); return q.names[b.readInt32LE(at)] + (n ? `_${n - 1}` : ''); };
+    const nameAt = nameAtIn(pkg);
     const texture = makeTexture(pak);
-    checkImports(pak, pkg, P.imports.length, nameAt, { [TEXTURE]: texture });
+    const material = makeMaterial(openPak(MAT_BASE, loadKey()));
+    const added = { [TEXTURE]: texture, [MATERIAL]: material.files };
+    checkImports(pak, pkg, P.imports.length, nameAt, added);
+    checkImports(pak, material.pkg, 0, nameAtIn(material.pkg), added);
 
     const listing = (data) => {
         const impPath = (i) => { const b = pkg.imports[-i - 1]; const o = b.readInt32LE(16), n = nameAt(b, 20); return o ? `${impPath(o)}.${n}` : n; };
@@ -274,7 +339,7 @@ function make(pak) {
         if (d.memSize !== f.memSize) throw new Error(`BytecodeBufferSize ${f.memSize} != disassembled ${d.memSize}`);
         return d.statements.map((s) => `${String(s.mem).padStart(5)}  ${s.text}`).join('\n');
     };
-    return { files: { [ASSET]: E.writePkg(pkg), [TEXTURE]: texture }, before: listing(before), after: listing(pkg.exportData[func - 1]) };
+    return { files: { [ASSET]: E.writePkg(pkg), [TEXTURE]: texture, [MATERIAL]: material.files }, before: listing(before), after: listing(pkg.exportData[func - 1]) };
 }
 
 // Every new import of a /Game/Blueprints object must name an export of the package that ships it,

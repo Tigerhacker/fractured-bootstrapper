@@ -8,7 +8,7 @@
       "path": "HUD/SpaceGameHUDBlueprint.uasset",
       "replace": "files/HUD/SpaceGameHUDBlueprint.uasset",
       "baseSha256": "f5fa6be6ad275e404a530efda06ce6b8b154aff1c26e8270c7412d2bcadf4ea3",
-      "sha256": "f621c2c72b7efdbdb5d34f22ee7f5a9edfbb05644635c9b1be7222f928831aa4"
+      "sha256": "32e13f4498d9c43ecd64f7566081053074e99a2ec12ea1aea32649349cf4fda7"
     },
     {
       "path": "HUD/SpaceGameHUDBlueprint.uexp",
@@ -27,6 +27,18 @@
       "replace": "files/HUD/T_MinimapFogStripes.uexp",
       "baseSha256": null,
       "sha256": "ea559bfdd74a24e9ec9adad30ad46983a2531489714d6c08be68433cc6afca7f"
+    },
+    {
+      "path": "HUD/M_MinimapFogStripes.uasset",
+      "replace": "files/HUD/M_MinimapFogStripes.uasset",
+      "baseSha256": null,
+      "sha256": "02e918cb2bdb69b79f6ab06ec57d2514ce59b813f807ae742aac43556588ab35"
+    },
+    {
+      "path": "HUD/M_MinimapFogStripes.uexp",
+      "replace": "files/HUD/M_MinimapFogStripes.uexp",
+      "baseSha256": null,
+      "sha256": "3c425f1ce1ecf9044ffe3ab05103118eb08e09ffbb6bb9194e2e50871cd2d379"
     }
   ]
 }
