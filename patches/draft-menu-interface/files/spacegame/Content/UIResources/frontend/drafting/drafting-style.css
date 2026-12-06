@@ -285,6 +285,16 @@ body.hidden {
 .selector .selector-sector ul li, 
 .selector .selector-mode ul li {position: relative;height: 100%;}
 
+.selector .selector-mode ul {
+  grid-template-rows: none;
+  grid-auto-rows: 112px;
+  grid-row-gap: 24px;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 8px;
+}
+
 .sector-description {
   border: 1px solid rgba(255, 255, 255, 0.6);
   background-color: transparent;

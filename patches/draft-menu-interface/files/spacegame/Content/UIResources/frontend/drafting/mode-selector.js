@@ -2,6 +2,11 @@ var ModeSelector = (function ModeSelector() {
 
   const MODES = {
     CONQUEST: 'conquest',
+    CONQUEST_CHARON: 'conquestcharon',
+    CONQUEST_XMAS: 'conquestxmas',
+    CONQUEST3V3: 'conquest3v3',
+    FRONTLINE: 'frontline',
+    HORDE: 'horde',
     DISCOVERY: 'discovery',
     RIFT: 'rift',
     PAYLOAD: 'payload',
@@ -46,9 +51,24 @@ var ModeSelector = (function ModeSelector() {
       let mode = modes[i];
       let l10n = '';
 
-      switch(mode.Name) {
+      switch(mode.Name.toLowerCase()) {
+        case MODES.CONQUEST_XMAS:
+          l10n = 'conquestxmas';
+          break;
+        case MODES.CONQUEST_CHARON:
+          l10n = 'conquestcharon';
+          break;
         case MODES.CONQUEST:
           l10n = utils.l10n.get('GameModeConquestLabel');
+          break;
+        case MODES.CONQUEST3V3:
+          l10n = utils.l10n.get('GameModeConquest3v3Label');
+          break;
+        case MODES.FRONTLINE:
+          l10n = utils.l10n.get('GameModeFrontlineLabel');
+          break;
+        case MODES.HORDE:
+          l10n = utils.l10n.get('GameModeLastStandGameMode');
           break;
         case MODES.DISCOVERY:
           l10n = utils.l10n.get('GameModeDiscoveryGameMode');
@@ -82,12 +102,18 @@ var ModeSelector = (function ModeSelector() {
   };
 
   ModeSelector.prototype.TEMPLATE_MODE = function templateBuilder(name, id, l10n, rewardBonusObj) {
+    let modeName = name.toLowerCase();
+    let imagePath = modeName === MODES.FRONTLINE
+      ? './views/gamemodes/images/medium/solo-frontline.png'
+      : modeName === MODES.HORDE
+        ? './views/gamemodes/images/medium/last-stand.png'
+        : './drafting/modes/' + ((modeName === MODES.CONQUEST3V3 || modeName === MODES.CONQUEST_CHARON || modeName === MODES.CONQUEST_XMAS) ? MODES.CONQUEST : modeName) + '.png';
     return `<li class="mode" data-id="${id}">
               <div class="mode-bonus-reward" data-bonus-active="${rewardBonusObj.active}" data-bonus-type="${rewardBonusObj.type}" data-tooltip="${rewardBonusObj.tooltip}" data-tooltip-align="above center">
                 <span>x${rewardBonusObj.bonus}</span>
                 <div class="mode-bonus-bdr"></div>
               </div>
-              <div class="mode-description" style="background-image: url(./drafting/modes/${name}.png);">
+              <div class="mode-description" style="background-image: url(${imagePath});">
                 <div class="mode-name">
                   <label>${l10n}</label>
                   <div class="votes">

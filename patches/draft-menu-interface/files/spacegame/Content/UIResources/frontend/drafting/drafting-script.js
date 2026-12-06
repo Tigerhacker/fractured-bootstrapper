@@ -431,6 +431,13 @@ function setDraftingGameModeName(gameMode) {
   window.gameMode = gameMode;
 
   switch(gameMode) {
+    case 'conquestcharon':
+    case 'conquestxmas':
+      var eventName = gameMode;
+      setHeaderGameModeName(eventName, true);
+      shipOverview.SetGameModeName(eventName);
+      AudioPlayer.playVO(AudioPlayer.DraftingConquestGameMode);
+      return;
     case Config.GAME_MODE_IDS.CONQUEST:
     case Config.GAME_MODE_IDS.CONQUEST3v3:
       setHeaderGameModeName(gameMode);
@@ -566,7 +573,7 @@ function setDraftingState(state) {
     }
   }
 
-  if (state == DRAFTING_STAGES.WaitingforUsers || state == DRAFTING_STAGES.BalancingTeams) {
+  if (state == DRAFTING_STAGES.BalancingTeams) {
     this.elReadyButton.classList.add('disabled');
   } else {
     this.elReadyButton.classList.remove('disabled');
