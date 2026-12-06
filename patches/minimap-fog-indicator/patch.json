@@ -8,7 +8,7 @@
       "path": "HUD/SpaceGameHUDBlueprint.uasset",
       "replace": "files/HUD/SpaceGameHUDBlueprint.uasset",
       "baseSha256": "f5fa6be6ad275e404a530efda06ce6b8b154aff1c26e8270c7412d2bcadf4ea3",
-      "sha256": "32e13f4498d9c43ecd64f7566081053074e99a2ec12ea1aea32649349cf4fda7"
+      "sha256": "59f614c09d8d21af25a67bdf3703f5fa655fe0e7cbc68a8eace66a7334b03a84"
     },
     {
       "path": "HUD/SpaceGameHUDBlueprint.uexp",
@@ -17,28 +17,28 @@
       "sha256": "7f5af08f524f4803f6f6b2b797b4739fda454bedeba54d6d96bd9a4b732cf15d"
     },
     {
-      "path": "HUD/T_MinimapFogStripes.uasset",
-      "replace": "files/HUD/T_MinimapFogStripes.uasset",
+      "path": "UI/T_FogBand.uasset",
+      "replace": "files/UI/T_FogBand.uasset",
       "baseSha256": null,
-      "sha256": "8888108e74dbee9af28ab5be68ac99b9a6931e4cc5322401718363a67290f8e8"
+      "sha256": "9e6cb767a9a394d96103cf57cc024100634094433b241a77ee486a62947fdf14"
     },
     {
-      "path": "HUD/T_MinimapFogStripes.uexp",
-      "replace": "files/HUD/T_MinimapFogStripes.uexp",
+      "path": "UI/T_FogBand.uexp",
+      "replace": "files/UI/T_FogBand.uexp",
       "baseSha256": null,
-      "sha256": "ea559bfdd74a24e9ec9adad30ad46983a2531489714d6c08be68433cc6afca7f"
+      "sha256": "416028b78374d90b1719ae2cfd599df4af50ddbd4d8fd3c82f0d5b1771219396"
     },
     {
-      "path": "HUD/M_MinimapFogStripes.uasset",
-      "replace": "files/HUD/M_MinimapFogStripes.uasset",
+      "path": "HUD/M_NebulaStorm.uasset",
+      "replace": "files/HUD/M_NebulaStorm.uasset",
       "baseSha256": null,
-      "sha256": "02e918cb2bdb69b79f6ab06ec57d2514ce59b813f807ae742aac43556588ab35"
+      "sha256": "b2a54c219703d4c013a111efff21f6cfc52348755e443416b89a2b89cd9a4e53"
     },
     {
-      "path": "HUD/M_MinimapFogStripes.uexp",
-      "replace": "files/HUD/M_MinimapFogStripes.uexp",
+      "path": "HUD/M_NebulaStorm.uexp",
+      "replace": "files/HUD/M_NebulaStorm.uexp",
       "baseSha256": null,
-      "sha256": "3c425f1ce1ecf9044ffe3ab05103118eb08e09ffbb6bb9194e2e50871cd2d379"
+      "sha256": "a487ac995e10ef8808d81ebe04dd71322a431cd2d735ead098c52e3f2a74a494"
     }
   ]
 }

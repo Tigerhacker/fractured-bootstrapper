@@ -19,7 +19,7 @@
 //   MainHUDWidgetReference.W_Minimap.GetSectorById(id, out Sector);
 //   if (!IsValid(Sector)) return;
 //   if (active) {
-//       Brush = { ResourceObject: T_MinimapFogStripes, DrawAs: Image, Tiling: Both, ImageSize, TintColor };
+//       Brush = { ResourceObject: T_FogBand, DrawAs: Image, Tiling: Both, ImageSize, TintColor };
 //       Sector.Image_74.SetBrush(Brush);
 //       Sector.Image_74.SetVisibility(HitTestInvisible);
 //   } else {
@@ -31,16 +31,16 @@
 // changed. The two unused debug-string locals of the function become the Sector and Brush locals
 // (renamed, retyped); everything else in the package is copied byte for byte.
 //
-// The stripes are a new texture, HUD/T_MinimapFogStripes, made from stripes.png (drawn from the
+// The stripes are a new texture, UI/T_FogBand, made from stripes.png (drawn from the
 // 2017 CSS by make-stripes.js). Its package is the stock HUD/T_HealthSegment_02 (a cooked UI
 // texture, uncompressed B8G8R8A8, pixels inline in the .uexp) with the names, size, pixels and
 // GUIDs replaced.
 //
-// The stripes scroll, like the 2017 ones did: the brush draws a new material, HUD/M_MinimapFogStripes,
+// The stripes scroll, like the 2017 ones did: the brush draws a new material, HUD/M_NebulaStorm,
 // a copy of the stock UI material Materials/UI/M_HazardScroll (from MAT.pak) whose one texture
-// reference (its TextureSample expression) points at T_MinimapFogStripes instead of the minimap
-// hazard texture. Its compiled Slate pixel shader (disassembled with D3DDisassemble) applies the
-// brush tiling (frac of UV x tiling), adds the view's time to U (one texture width per second),
+// reference (its TextureSample expression) points at T_FogBand instead of the minimap
+// hazard texture. Its compiled Slate pixel shader (disassembled with D3DDisassemble) multiplies the
+// UV by the brush tiling, adds the view's time to U (one texture width per second; the sampler wraps),
 // takes opacity from the texture's alpha and multiplies by the vertex colour, so tint and tiling
 // work as for a texture brush. Every export is copied byte for byte; only names and the package
 // GUID change.
@@ -57,12 +57,14 @@ const { A } = K;
 const BASE = path.join(ROOT, 'vanilla/spacegame/Content/Paks/BP.pak');
 // MAT.pak from the Steam install (copy it to vanilla/; it is gitignored like the other Steam files).
 const MAT_BASE = path.join(ROOT, 'vanilla/spacegame/Content/Paks/MAT.pak');
-const MATERIAL = 'HUD/M_MinimapFogStripes';
+// The material's package path and name together, and the texture's, must have the same lengths as the
+// stock names they replace (47 and 38 characters): see makeMaterial.
+const MATERIAL = 'HUD/M_NebulaStorm';
 const MATERIAL_TEMPLATE = { pak: 'Materials', name: 'UI/M_HazardScroll', path: '/Game/Materials/UI/M_HazardScroll',
     sha256: { '.uasset': '646cd43c43dbf29d915229853626c51c3e961a77b33bca4c00511ede62f2a901', '.uexp': 'a487ac995e10ef8808d81ebe04dd71322a431cd2d735ead098c52e3f2a74a494' } };
 const OUT = path.join(__dirname, 'files');
 const ASSET = 'HUD/SpaceGameHUDBlueprint';
-const TEXTURE = 'HUD/T_MinimapFogStripes';
+const TEXTURE = 'UI/T_FogBand';
 const TEXTURE_TEMPLATE = 'HUD/T_HealthSegment_02';
 const PNG = path.join(__dirname, 'stripes.png');
 const png = require(path.join(ROOT, 'scripts/lib/png'));
@@ -109,18 +111,17 @@ function makeMaterial(matPak) {
     };
     for (const [a, b] of Object.entries(rename)) pkg.names[E.nameIndex(pkg, a)] = b;
     pkg.guid = crypto.createHash('sha256').update('fractured-bootstrapper/minimap-fog-indicator/material-package').digest().subarray(0, 16);
-    // The inline shader maps store, after each shader's type FName, an int32 EndOffset: the absolute
-    // file position (header + .uexp) after that shader (TShaderMap::SerializeInline), used to skip it. Renaming changes the
-    // header size, so every EndOffset moves by the same amount.
-    const stockHeader = pkg.p.summary.totalHeaderSize;
-    const records = shaderEndOffsets(pkg.exportData[0], stockHeader, pkg.names);
-    if (records.length !== 52) throw new Error(`expected 52 shader EndOffsets in ${MATERIAL_TEMPLATE.name}, found ${records.length}`);
-    const delta = E.writePkg(pkg).header.length - stockHeader;
-    const data = Buffer.from(pkg.exportData[0]);
-    for (const at of records) data.writeInt32LE(data.readInt32LE(at) + delta, at);
-    pkg.exportData[0] = data;
+    // The material's export holds absolute file positions (header + .uexp), e.g. the int32
+    // EndOffset after each shader's type FName in the inline shader maps, which the loader seeks to
+    // after every shader. Shifting those 52 by the header growth was not enough (the game still
+    // misread the shader maps: "Bad name index ...", then "shaders were not cooked into this
+    // material"), so the header is kept at exactly the stock size instead: the new names have the
+    // same total length as the old ones and every stored position stays valid unchanged.
     const files = E.writePkg(pkg);
-    if (shaderEndOffsets(data, files.header.length, pkg.names).length !== 52) throw new Error('shader EndOffsets do not chain after the fix');
+    const stockHeader = pkg.p.summary.totalHeaderSize;
+    if (files.header.length !== stockHeader) throw new Error(`${MATERIAL} header is ${files.header.length} bytes, the stock one ${stockHeader}: keep the renamed names' total length`);
+    if (!files.uexp.equals(readEntry(matPak, matPak.entries.find((e) => e.name === MATERIAL_TEMPLATE.name + '.uexp')))) throw new Error('material .uexp changed');
+    if (shaderEndOffsets(pkg.exportData[0], stockHeader, pkg.names).length !== 52) throw new Error(`expected 52 shader EndOffsets in ${MATERIAL_TEMPLATE.name}`);
     return { pkg, files };
 }
 
