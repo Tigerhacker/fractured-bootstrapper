@@ -82,8 +82,8 @@ const dataMapping = [
     {
         src: "images/gamemodes/legacy/fog-event.png",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/fog-event.png",
-        md5: "db2fa4aab0cbb9bf63838ae17b4e516d",
-        sha256: "35a7d0ed7d41d2b301b5fee54e6b81504e21e340452d85fba0a463a9cbe05a98",
+        md5: "6666818daff4ff9d99000333c7dcfc77",
+        sha256: "4e05dc1edc0cc3fff0837ecd0f9582989488045e63be0e71a218432e7b04ae05",
     }
 ];
 
