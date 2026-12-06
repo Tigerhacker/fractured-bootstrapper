@@ -150,9 +150,10 @@ one would crash the first fog event.
 
 ## Not established / limitations
 
-- The fixed build has not been seen in game yet. The `id` → `GetSectorById` match rests on the native function reading the
-  same field the minimap uses (`DetectionAreaId`); the offset was not cross-checked against the
-  reflection data.
+- Seen in game (solo Nebula Storm Event episode, 2026-12-06, build `e0eda40`): fogged sectors show
+  the stripes, animated, on the right sectors (Alpha and Beta fogged, Gamma clear), so the `id` →
+  `GetSectorById` match holds. Not yet checked: a full storm cycle clearing the stripes, other
+  resolutions, a multiplayer client, and the backend-driven fog events.
 - The stripes move at about 83% of the 2017 speed (26.5 against 32 px/s); see above.
 - The stripe spacing assumes 1 UMG unit ≈ 1 HTML pixel (both minimaps are about the same size at
   1080p).
