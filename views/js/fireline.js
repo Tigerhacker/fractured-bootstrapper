@@ -41,7 +41,16 @@ function recordedPath(url) {
 
 // Builds the lookup table. Same file format as refireline's responses.json
 // (list of {request:{method,url}, response:{status_code,content}}), so captures made with its
-// util/mitm-extractor.py can be dropped in unchanged.
+// util/mitm-extractor.py can be dropped in unchanged. content is either the raw body string (as
+// captured) or, as in the bundled file, the decoded JSON value, so the recordings stay readable
+// and diffable; that is re-serialized compactly with non-ASCII escaped, as Fireline sent it.
+function responseBody(content) {
+    if (content == null) return '';
+    if (typeof content === 'string') return content;
+    return JSON.stringify(content).replace(/[\u007f-￿]/g,
+        (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+
 function loadResponses(file) {
     const entries = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!Array.isArray(entries)) throw new Error('responses file must be a JSON array');
@@ -55,7 +64,7 @@ function loadResponses(file) {
         const pathOnly = full.split('?', 1)[0];
         const response = {
             status: Number(entry.response.status_code) || 200,
-            body: Buffer.from(String(entry.response.content == null ? '' : entry.response.content), 'utf8'),
+            body: Buffer.from(responseBody(entry.response.content), 'utf8'),
         };
         exact.set(method + ' ' + full, response);
         byPath.set(method + ' ' + pathOnly, response);
