@@ -17,7 +17,9 @@
   const EVENT_EPISODES = {
     'svaCharonEvent': 'charon',
     'svaXmasEvent': 'xmas',
-    'svaFogEvent': 'fog'
+    'svaFogEvent': 'fog',
+    'svaOldTutorial': 'oldtutorial',
+    'svaConquest3v3': 'solo3v3'
   };
   
   var panels = {
@@ -228,7 +230,7 @@
     },
     'svaHorde': {
       'Id': 'svaHorde',
-      'Name': 'GameModeLastStandGameModeSolo',
+      'Name': 'GameModeLegacyLastStandTitle',
       'Image': 'views/gamemodes/images/{{Folder}}/last-stand.png',
       'Description': 'GameModeLegacyLastStandBadgeDescription',
       'RecommendedStatus': false,
@@ -239,7 +241,7 @@
     },
     'svaDiscovery': {
       'Id': 'svaDiscovery',
-      'Name': 'GameModeDiscoveryGameModeSolo',
+      'Name': 'GameModeLegacyDiscoveryTitle',
       'Image': 'views/gamemodes/images/{{Folder}}/discovery.png',
       'Description': 'GameModeDiscoveryBadgeDescription',
       'RecommendedStatus': false,
@@ -250,7 +252,7 @@
     },
     'svaRift': {
       'Id': 'svaRift',
-      'Name': 'GameModeVIPGameModeSolo',
+      'Name': 'GameModeLegacyRiftTitle',
       'Image': 'views/gamemodes/images/{{Folder}}/vip.png',
       'Description': 'GameModeVIPDescription',
       'RecommendedStatus': false,
@@ -261,7 +263,7 @@
     },
     'svaPayload': {
       'Id': 'svaPayload',
-      'Name': 'GameModePayloadGameModeSolo',
+      'Name': 'GameModeLegacyCatalystTitle',
       'Image': 'views/gamemodes/images/{{Folder}}/payload.png',
       'Description': 'GameModePayloadDescription',
       'RecommendedStatus': false,
@@ -272,7 +274,7 @@
     },
     'svaArkain': {
       'Id': 'svaArkain',
-      'Name': 'GameModeArkainGameModeSolo',
+      'Name': 'GameModeLegacyAwakeningTitle',
       'Image': 'views/gamemodes/images/{{Folder}}/arkain.png',
       'Description': 'GameModeArkainDescription',
       'RecommendedStatus': false,
@@ -314,6 +316,30 @@
       'IsNew': true,
       'IsLegacy': true
     },
+    // The pre-Whizbang Conquest tutorial, with the stock tutorial tile art
+    'svaOldTutorial': {
+      'Id': 'svaOldTutorial',
+      'Name': 'GameModeOldTutorialSolo',
+      'Image': 'views/gamemodes/images/{{Folder}}/tutorial.png',
+      'Description': 'GameModeOldTutorialSoloDescription',
+      'RecommendedStatus': false,
+      'IsLocked': false,
+      'IsBeta': false,
+      'IsNew': true,
+      'IsLegacy': true
+    },
+    // Single-lane Conquest 3v3 against bots, with the stock solo Conquest tile art
+    'svaConquest3v3': {
+      'Id': 'svaConquest3v3',
+      'Name': 'GameModeConquest3v3Solo',
+      'Image': 'views/gamemodes/images/{{Folder}}/solo-conquest.png',
+      'Description': 'GameModeConquest3v3SoloDescription',
+      'RecommendedStatus': false,
+      'IsLocked': false,
+      'IsBeta': false,
+      'IsNew': true,
+      'IsLegacy': true
+    },
     // Solo vs AI Frontline (from ThaumicTheory's PR #2). The stock gamemodes-script.js
     // already handles Config.GAME_MODE_IDS.SOLO_VS_AI_FRONTLINE in modeSelect by calling
     // engine.call('LaunchProvingGroundsFrontline'); the game just never listed a panel for it.
@@ -348,7 +374,12 @@
   const BOOTSTRAPPER_STRINGS = ['GameModeOnlineUnavailableOffline',
     'GameModeCharonEventSolo', 'GameModeCharonEventSoloDescription',
     'GameModeXmasEventSolo', 'GameModeXmasEventSoloDescription',
-    'GameModeFogEventSolo', 'GameModeFogEventSoloDescription'];
+    'GameModeFogEventSolo', 'GameModeFogEventSoloDescription',
+    'GameModeOldTutorialSolo', 'GameModeOldTutorialSoloDescription',
+    'GameModeConquest3v3Solo', 'GameModeConquest3v3SoloDescription',
+    // Stock legacy tile titles without the game's " - Legacy" suffix (redundant on that page)
+    'GameModeLegacyDiscoveryTitle', 'GameModeLegacyRiftTitle', 'GameModeLegacyCatalystTitle',
+    'GameModeLegacyAwakeningTitle', 'GameModeLegacyLastStandTitle'];
 
   function restoreBootstrapperStrings() {
     var l10n = window.utils && utils.l10n;

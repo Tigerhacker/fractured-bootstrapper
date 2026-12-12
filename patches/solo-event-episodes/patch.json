@@ -13,13 +13,13 @@
       "path": "BP_TutorialDatabase.uasset",
       "replace": "files/BP_TutorialDatabase.uasset",
       "baseSha256": "f256d1fb71472e3d12277e068361782e53e4aa59cbda17c471e04154100a0e85",
-      "sha256": "d273aadf95d7c67eb2e0fa53d1d1f2e8f77c3f39f97ff80c8a9201e4aa5de767"
+      "sha256": "0a05ce8b76b1e3ceeb7e1db6bc9841a854fb55deac7391ae2b787d2b2987d909"
     },
     {
       "path": "BP_TutorialDatabase.uexp",
       "replace": "files/BP_TutorialDatabase.uexp",
       "baseSha256": "a656a2b422c85be7c208bb497f21e13f4500fbb55f6f5ce69df7a7e17c2fb892",
-      "sha256": "7f328a3def8fa9bcce3e229763c206a6cd7df2be9d1678ed557011e7e1ec1a5f"
+      "sha256": "57a96c51bc8ce8953c126d49da8c70bcae7e402aa67f2e580e453e8270922cb1"
     },
     {
       "path": "Tutorials/CharonEventSinglePlayer.uasset",
@@ -56,6 +56,30 @@
       "replace": "files/Tutorials/FogEventSinglePlayer.uexp",
       "baseSha256": null,
       "sha256": "212fc01a70da61a0bbe8aad89d3e670d1cb8dc6e3e6fe19ecbddef3cc2454d3f"
+    },
+    {
+      "path": "Tutorials/Conquest3v3SinglePlayer.uasset",
+      "replace": "files/Tutorials/Conquest3v3SinglePlayer.uasset",
+      "baseSha256": null,
+      "sha256": "dc65014870a90f9d7563f99b061612d736860b0bfe6850d44f2eb4736c9e894e"
+    },
+    {
+      "path": "Tutorials/Conquest3v3SinglePlayer.uexp",
+      "replace": "files/Tutorials/Conquest3v3SinglePlayer.uexp",
+      "baseSha256": null,
+      "sha256": "6abe08a65cd535649251c3b2db79c00defdeab053f37b4fe2c2e917b88d0a80f"
+    },
+    {
+      "path": "Tutorials/OldTutorialSinglePlayer.uasset",
+      "replace": "files/Tutorials/OldTutorialSinglePlayer.uasset",
+      "baseSha256": null,
+      "sha256": "3342a3b6c4012b3edbd25e3966524669c19cb21981c0031ee1a5714cfe4347b4"
+    },
+    {
+      "path": "Tutorials/OldTutorialSinglePlayer.uexp",
+      "replace": "files/Tutorials/OldTutorialSinglePlayer.uexp",
+      "baseSha256": null,
+      "sha256": "d08d2de2813df366a29c24339011c7a5be35e815495f1370aaaaf7c4e5c6adfc"
     }
   ]
 }

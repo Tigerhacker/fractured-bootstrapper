@@ -28,20 +28,20 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "7090d87f01a6e90a2eb7f5a3dd8fefb8",
-        sha256: "27efba563442b5ad6f70669f817f65b3c7c153022c1772aab7bfc4aa01ee035d",
+        md5: "a41e869f83b0f1a668934f6f5031650d",
+        sha256: "780991ec9a9da6a8a747e13db68c6187e05a171fd2d0e67fd11f630f7bd54576",
     },
     {
         src: "gamemodes-styles.css",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-styles.css",
-        md5: "986196a1b298b7c78ef5e703a2c2c5a5",
-        sha256: "78ce877b65d96e9161a8d1dffed055535367b2b386fdef0495c4924988c6bdf6",
+        md5: "2c1d43e5f093c3352d9dd473c4bf06fa",
+        sha256: "745ef4828c7c7165b161105767f1baf8a4952f20de2da1ef359d3ecdb3630b73",
     },
     {
         src: "nsloctext.js",
         dest: "spacegame/Content/UIResources/frontend/data/translations/nsloctext.js",
-        md5: "d81b56572e055a8cde46edccd63ecacd",
-        sha256: "50ee13f86f53782c1c4376f1a19d6dc2dc5831836a2a671c5b4215197f6c4ffc",
+        md5: "724d2ebd184a275f2c5bd7f5e0a53975",
+        sha256: "0af5b738f6b2188c9ed82298ddc57b43cce30ce67eada31d305a21cf2e650684",
     },
     {
         src: "BP.pak",
