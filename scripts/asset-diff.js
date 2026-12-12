@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+// Diffs each restored package in a patch against the historical Steam package it records in
+// "historical" provenance: summary fields, name map, imports, and every export (class, size and
+// whether its serialized bytes are unchanged). See docs/historical-paks.md.
+//
+//   node scripts/asset-diff.js <patch-id> [--json out.json] [--pkg <substring>]
+//
+// Export bytes are compared after mapping FName references: a changed name-map index alone does
+// not count as a change (cooked FNames in export data are serialized as int32 index + int32 number).
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { loadPatches } = require('./lib/patchfmt');
+const { historicalEntry } = require('./lib/historical');
+const { parse, importKey } = require('./lib/uasset');
+
+const args = process.argv.slice(2);
+const id = args[0];
+const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
+const pkgFilter = args.includes('--pkg') ? args[args.indexOf('--pkg') + 1] : null;
+const patch = loadPatches().find((p) => p.id === id);
+if (!patch) { console.error('usage: asset-diff.js <patch-id> [--json out] [--pkg substr]'); process.exit(2); }
+
+const pkgOf = (p) => p.replace(/\.(uasset|umap|uexp|ubulk)$/i, '');
+const assets = patch.targets.flatMap((t) => t.assets || []);
+const groups = new Map();
+for (const a of assets) {
+    const k = pkgOf(a.path);
+    if (!groups.has(k)) groups.set(k, {});
+    groups.get(k)[path.extname(a.path).toLowerCase()] = a;
+}
+
+function loadMine(g) {
+    const read = (a) => a && fs.readFileSync(path.join(patch.dir, a.replace));
+    const head = g['.uasset'] || g['.umap'];
+    return { header: read(head), uexp: read(g['.uexp']), name: head.path };
+}
+function loadOld(g) {
+    const head = g['.uasset'] || g['.umap'];
+    const h = head.historical;
+    if (!h || h.relation === 'new' || !h.manifest) return null;
+    const header = historicalEntry(h.manifest, h.pak, h.path);
+    const uexp = historicalEntry(h.manifest, h.pak, pkgOf(h.path) + '.uexp');
+    return { header, uexp, name: h.path, build: h.build };
+}
+
+// Rewrite every 8-byte (index, number) pair that is a valid FName index in `from` into a
+// canonical string id, so exports can be compared across different name maps. This is a
+// heuristic (any int32 below the name count is treated as an FName), applied identically to
+// both sides, so it can hide a change only if a value equals a name index on both sides.
+function nameNormalized(buf, names) {
+    const out = [];
+    for (let i = 0; i < buf.length;) {
+        if (i + 8 <= buf.length) {
+            const idx = buf.readInt32LE(i), num = buf.readInt32LE(i + 4);
+            if (idx >= 0 && idx < names.length && num >= 0 && num < 1024 && names[idx].length > 1) {
+                out.push(`N:${names[idx]}:${num}`); i += 8; continue;
+            }
+        }
+        out.push(buf[i]); i++;
+    }
+    return out;
+}
+// Unversioned on both sides (e.g. adapted from the current game): find the FileVersionUE4 whose
+// tables parse consistently (export data inside the file, sane names).
+function parseAuto(header, uexp, hint) {
+    const whole = header.length + (uexp ? uexp.length : 0);
+    for (const v of [hint, 516, 517, 515, 514, 513, 512, 511, 510, 509, 508, 507, 506, 505, 504].filter(Boolean)) {
+        try {
+            const p = parse(header, uexp, { assumeVersion: v });
+            const ok = p.exports.every((e) => e.serialOffset >= 0 && e.serialOffset + e.serialSize <= whole && e.serialSize >= 0)
+                && p.names.every((n) => typeof n === 'string' && !/[\x00-\x08]/.test(n));
+            if (ok) { p.summary.assumedVersion = v; return p; }
+        } catch (e) { /* try next */ }
+    }
+    throw new Error('could not determine the package version');
+}
+const sameSeq = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+function diffPackage(key, g) {
+    const mine = loadMine(g), old = loadOld(g);
+    const res = { package: key, historical: old && `${old.build} ${old.name}`, summary: {}, names: {}, imports: {}, exports: [] };
+    const A = parseAuto(mine.header, mine.uexp);
+    if (!old) { res.note = 'new package, no historical counterpart'; res.exportCount = A.exports.length; return res; }
+    // Historical cooks are unversioned; read them with the version the restored header declares.
+    const B = parseAuto(old.header, old.uexp, A.summary.fileVersionUE4 || A.summary.assumedVersion);
+    const sA = A.summary, sB = B.summary;
+    for (const k of ['unversioned', 'legacyFileVersion', 'legacyUE3Version', 'fileVersionUE4', 'fileVersionLicenseeUE4', 'packageFlags', 'folderName']) {
+        if (JSON.stringify(sA[k]) !== JSON.stringify(sB[k])) res.summary[k] = { historical: sB[k], restored: sA[k] };
+    }
+    const cv = (s) => s.customVersions.map((c) => `${c.key || c.tag}=${c.version}`).sort().join(',');
+    if (cv(sA) !== cv(sB)) {
+        const a = new Set(sA.customVersions.map((c) => `${c.key || c.tag}=${c.version}`)), b = new Set(sB.customVersions.map((c) => `${c.key || c.tag}=${c.version}`));
+        res.summary.customVersions = { added: [...a].filter((x) => !b.has(x)), removed: [...b].filter((x) => !a.has(x)) };
+    }
+    const ev = (e) => e && `${e.major}.${e.minor}.${e.patch}-${e.changelist}+${e.branch}`;
+    if (ev(sA.savedByEngineVersion) !== ev(sB.savedByEngineVersion)) res.summary.savedByEngineVersion = { historical: ev(sB.savedByEngineVersion), restored: ev(sA.savedByEngineVersion) };
+
+    const nA = new Set(A.names), nB = new Set(B.names);
+    res.names = { added: A.names.filter((n) => !nB.has(n)), removed: B.names.filter((n) => !nA.has(n)) };
+    const iA = A.imports.map((im) => importKey(A, im)), iB = B.imports.map((im) => importKey(B, im));
+    const siA = new Set(iA), siB = new Set(iB);
+    res.imports = { added: iA.filter((x) => !siB.has(x)), removed: iB.filter((x) => !siA.has(x)), retargeted: [] };
+    // Exports refer to imports by index, so a slot that now names something else matters even
+    // when the set of imports looks unchanged.
+    for (let i = 0; i < Math.min(iA.length, iB.length); i++) {
+        if (iA[i] !== iB[i]) res.imports.retargeted.push(`#${i + 1}: ${iB[i]} -> ${iA[i]}`);
+    }
+
+    const byPathB = new Map(B.exports.map((e) => [e.path, e]));
+    const seen = new Set();
+    for (const e of A.exports) {
+        const o = byPathB.get(e.path);
+        const cls = A.resolve(e.classIndex);
+        if (!o) { res.exports.push({ path: e.path, class: cls, status: 'added', size: e.serialSize }); continue; }
+        seen.add(e.path);
+        const oldCls = B.resolve(o.classIndex);
+        let status;
+        if (e.data.equals(o.data)) status = 'identical';
+        else if (sameSeq(nameNormalized(e.data, A.names), nameNormalized(o.data, B.names))) status = 'identical-after-name-remap';
+        else status = 'changed';
+        // Export-table fields: flags decide whether (and where) the object loads at all.
+        const flags = [];
+        for (const k of ['objectFlags', 'forcedExport', 'notForClient', 'notForServer', 'packageFlags', 'notAlwaysLoadedForEditorGame', 'isAsset']) {
+            if (e[k] !== undefined && o[k] !== undefined && e[k] !== o[k]) flags.push(`${k} ${o[k]}->${e[k]}`);
+        }
+        if (A.resolve(e.superIndex) !== B.resolve(o.superIndex)) flags.push(`super ${B.resolve(o.superIndex)}->${A.resolve(e.superIndex)}`);
+        // Historical cooks leave TemplateIndex null; the current loader needs each export's archetype
+        // (a Default__ object or a *_GEN_VARIABLE component template). Setting one where there was
+        // none is counted as templateSet; any other template change is a flag change.
+        const tA = e.templateIndex !== undefined ? A.resolve(e.templateIndex) : '', tB = o.templateIndex !== undefined ? B.resolve(o.templateIndex) : '';
+        let templateSet = null;
+        if (tA !== tB) { if (tB === '' && tA) templateSet = tA; else flags.push(`template ${tB || '(none)'}->${tA || '(none)'}`); }
+        if (flags.length && status.startsWith('identical')) status = 'flags-changed';
+        const row = { path: e.path, class: cls, status, size: e.serialSize, oldSize: o.serialSize };
+        if (flags.length) row.flags = flags;
+        if (templateSet) row.templateSet = templateSet;
+        if (cls !== oldCls) row.classChanged = oldCls;
+        if (A.resolve(e.outerIndex) !== B.resolve(o.outerIndex)) row.outerChanged = B.resolve(o.outerIndex);
+        res.exports.push(row);
+    }
+    for (const o of B.exports) if (!seen.has(o.path)) res.exports.push({ path: o.path, class: B.resolve(o.classIndex), status: 'removed', size: o.serialSize });
+    return res;
+}
+
+const results = [];
+for (const [k, g] of groups) {
+    if (pkgFilter && !k.includes(pkgFilter)) continue;
+    let r;
+    try { r = diffPackage(k, g); } catch (e) { r = { package: k, error: e.message }; }
+    results.push(r);
+    const count = (s) => r.exports ? r.exports.filter((x) => x.status === s).length : 0;
+    console.log(`\n== ${k}${r.historical ? `  (vs ${r.historical})` : ''}`);
+    if (r.error) { console.log(`  ERROR ${r.error}`); continue; }
+    if (r.note) { console.log(`  ${r.note}`); continue; }
+    for (const [f, v] of Object.entries(r.summary)) console.log(`  summary.${f}: ${f === 'customVersions' ? `+${v.added.length} -${v.removed.length}` : JSON.stringify(v)}`);
+    if (r.names.added.length || r.names.removed.length) console.log(`  names +${r.names.added.length} -${r.names.removed.length}${r.names.added.length ? `  added: ${r.names.added.slice(0, 12).join(', ')}${r.names.added.length > 12 ? ' ...' : ''}` : ''}${r.names.removed.length ? `  removed: ${r.names.removed.slice(0, 12).join(', ')}` : ''}`);
+    for (const x of r.imports.added) console.log(`  import + ${x}`);
+    for (const x of r.imports.removed) console.log(`  import - ${x}`);
+    if (r.imports.retargeted.length > 40) console.log(`  import ~ ${r.imports.retargeted.length} slots now name a different object (table reordered)`);
+    else for (const x of r.imports.retargeted) console.log(`  import ~ ${x}`);
+    const tset = r.exports.filter((x) => x.templateSet).length;
+    console.log(`  exports: ${r.exports.length}${tset ? ` (archetype template set on ${tset})` : ''} | identical ${count('identical')} | identical-after-name-remap ${count('identical-after-name-remap')} | flags-changed ${count('flags-changed')} | changed ${count('changed')} | added ${count('added')} | removed ${count('removed')}`);
+    for (const x of r.exports.filter((x) => !x.status.startsWith('identical'))) {
+        console.log(`    ${x.status.padEnd(8)} ${x.class.padEnd(40)} ${x.path}  ${x.oldSize != null ? `${x.oldSize} -> ${x.size} B` : `${x.size} B`}${x.classChanged ? `  (class was ${x.classChanged})` : ''}${x.outerChanged ? `  (outer was ${x.outerChanged})` : ''}${x.flags ? `  [${x.flags.join('; ')}]` : ''}`);
+    }
+}
+if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(results, null, 2));

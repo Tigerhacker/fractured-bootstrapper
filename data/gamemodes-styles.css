@@ -214,10 +214,27 @@ body:not(.not-game) #container .view-gamemodes.no-input{
 .view-gamemodes .gamemode-container[data-panels="6"],
 .view-gamemodes .gamemode-container[data-panels="7"],
 .view-gamemodes .gamemode-container[data-panels="8"],
-.view-gamemodes .gamemode-container[data-panels="9"] {
+.view-gamemodes .gamemode-container[data-panels="9"],
+.view-gamemodes .gamemode-container[data-panels="10"],
+.view-gamemodes .gamemode-container[data-panels="11"],
+.view-gamemodes .gamemode-container[data-panels="12"] {
   overflow-x: hidden;
   overflow-y: auto;
   grid-template: repeat(auto-fit, 23.5em) / repeat(2, 1fr);
+}
+
+/* fractured-bootstrapper: rows beyond the ones that fit (auto-fit) are implicit and would be
+   sized to their content, squashing the tiles in them (Legacy Episodes with the extra episode tiles
+   has ten panels, five rows; 10-12 added, as unmatched counts fall back to the stock 2x3 grid). Give them the same height as the explicit rows. */
+.view-gamemodes .gamemode-container[data-panels="5"],
+.view-gamemodes .gamemode-container[data-panels="6"],
+.view-gamemodes .gamemode-container[data-panels="7"],
+.view-gamemodes .gamemode-container[data-panels="8"],
+.view-gamemodes .gamemode-container[data-panels="9"],
+.view-gamemodes .gamemode-container[data-panels="10"],
+.view-gamemodes .gamemode-container[data-panels="11"],
+.view-gamemodes .gamemode-container[data-panels="12"] {
+  grid-auto-rows: 23.5em;
 }
 
 /* fractured-bootstrapper: Solo page with five tiles. Legacy Episodes becomes a one-row banner

@@ -1,0 +1,68 @@
+{
+  "id": "bootstrapper-pak-folder",
+  "title": "Mount spacegame/Content/BootstrapperPaks/ (skip with -NoBootstrapperPaks)",
+  "status": "testing",
+  "requires": [],
+  "targets": [
+    {
+      "target": "spacegame/Binaries/Win64/Fractured Space.exe",
+      "edits": [
+        {
+          "offset": "0x1AA4C79",
+          "rva": "0x1AA5679",
+          "original": "48 8B 5C 24 60",
+          "patched": "E9 A2 29 36 02",
+          "note": "FPakPlatformFile::GetPakFolders epilogue: `mov rbx,[rsp+0x60]` -> `jmp 0x3E08020` (stub). The stub ends with this epilogue (0x1AA5679-0x1AA5692) itself and returns to GetPakFolders' caller; the rest of the original epilogue is no longer reached."
+        }
+      ],
+      "section": {
+        "code": [
+          {
+            "rva": "0x3E08000",
+            "size": "0x14C",
+            "file": "files/stub.bin",
+            "sha256": "fb240851286b7d823e1a40a307de880b307f2b2aafdd387269d5ad128ce0e4b2",
+            "note": "src/stub.S (build.sh, listing stub.lst): 0x20 bytes int3 padding, code 0x3E08020-0x3E080E1 ending in GetPakFolders' epilogue, copy of its UNWIND_INFO at 0x3E080E4, UTF-16 strings \"NoBootstrapperPaks\", \"%sBootstrapperPaks/\" and \"\""
+          }
+        ],
+        "unwind": [
+          {
+            "begin": "0x3E08000",
+            "end": "0x3E080E1",
+            "unwind": "0x3E080E4"
+          }
+        ]
+      }
+    },
+    {
+      "target": "spacegame/Binaries/Win64/spserver.exe",
+      "edits": [
+        {
+          "offset": "0x182A089",
+          "rva": "0x182AA89",
+          "original": "48 8B 5C 24 60",
+          "patched": "E9 92 A5 13 02",
+          "note": "Same hook in the local server the client starts for solo play (FPakPlatformFile::GetPakFolders at rva 0x182A8D0): `mov rbx,[rsp+0x60]` -> `jmp 0x3965020` (stub). Without it the server cannot open maps in BootstrapperPaks and drops the client when it travels to one."
+        }
+      ],
+      "section": {
+        "code": [
+          {
+            "rva": "0x3965000",
+            "size": "0x14C",
+            "file": "files/stub-server.bin",
+            "sha256": "457929c35c5028998436f13fab881d45660eb9837720da28c0de8bfacb09cff4",
+            "note": "src/stub.S assembled with --defsym SERVER=1 (build.sh, listing stub-server.lst): same layout as stub.bin, server function addresses"
+          }
+        ],
+        "unwind": [
+          {
+            "begin": "0x3965000",
+            "end": "0x39650E1",
+            "unwind": "0x39650E4"
+          }
+        ]
+      }
+    }
+  ]
+}

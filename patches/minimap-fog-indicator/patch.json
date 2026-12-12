@@ -1,0 +1,44 @@
+{
+  "id": "minimap-fog-indicator",
+  "title": "Show space fog (Nebula Storm) on the in-match minimap again",
+  "status": "testing",
+  "target": "spacegame/Content/Paks/BP.pak",
+  "assets": [
+    {
+      "path": "HUD/SpaceGameHUDBlueprint.uasset",
+      "replace": "files/HUD/SpaceGameHUDBlueprint.uasset",
+      "baseSha256": "f5fa6be6ad275e404a530efda06ce6b8b154aff1c26e8270c7412d2bcadf4ea3",
+      "sha256": "59f614c09d8d21af25a67bdf3703f5fa655fe0e7cbc68a8eace66a7334b03a84"
+    },
+    {
+      "path": "HUD/SpaceGameHUDBlueprint.uexp",
+      "replace": "files/HUD/SpaceGameHUDBlueprint.uexp",
+      "baseSha256": "fda802e14fa19c853bf234fe49c180ff824b5f3a8849f5cbdcce58e4845825c4",
+      "sha256": "7f5af08f524f4803f6f6b2b797b4739fda454bedeba54d6d96bd9a4b732cf15d"
+    },
+    {
+      "path": "UI/T_FogBand.uasset",
+      "replace": "files/UI/T_FogBand.uasset",
+      "baseSha256": null,
+      "sha256": "9e6cb767a9a394d96103cf57cc024100634094433b241a77ee486a62947fdf14"
+    },
+    {
+      "path": "UI/T_FogBand.uexp",
+      "replace": "files/UI/T_FogBand.uexp",
+      "baseSha256": null,
+      "sha256": "416028b78374d90b1719ae2cfd599df4af50ddbd4d8fd3c82f0d5b1771219396"
+    },
+    {
+      "path": "HUD/M_NebulaStorm.uasset",
+      "replace": "files/HUD/M_NebulaStorm.uasset",
+      "baseSha256": null,
+      "sha256": "b2a54c219703d4c013a111efff21f6cfc52348755e443416b89a2b89cd9a4e53"
+    },
+    {
+      "path": "HUD/M_NebulaStorm.uexp",
+      "replace": "files/HUD/M_NebulaStorm.uexp",
+      "baseSha256": null,
+      "sha256": "a487ac995e10ef8808d81ebe04dd71322a431cd2d735ead098c52e3f2a74a494"
+    }
+  ]
+}

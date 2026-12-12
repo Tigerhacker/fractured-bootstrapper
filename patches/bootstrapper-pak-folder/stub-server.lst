@@ -1,0 +1,139 @@
+0000000143965000 <_start>:
+   143965000:	int3
+   143965001:	int3
+   143965002:	int3
+   143965003:	int3
+   143965004:	int3
+   143965005:	int3
+   143965006:	int3
+   143965007:	int3
+   143965008:	int3
+   143965009:	int3
+   14396500a:	int3
+   14396500b:	int3
+   14396500c:	int3
+   14396500d:	int3
+   14396500e:	int3
+   14396500f:	int3
+   143965010:	int3
+   143965011:	int3
+   143965012:	int3
+   143965013:	int3
+   143965014:	int3
+   143965015:	int3
+   143965016:	int3
+   143965017:	int3
+   143965018:	int3
+   143965019:	int3
+   14396501a:	int3
+   14396501b:	int3
+   14396501c:	int3
+   14396501d:	int3
+   14396501e:	int3
+   14396501f:	int3
+
+0000000143965020 <hook>:
+   143965020:	xor    r14d,r14d
+   143965023:	call   1407340b0 <FCommandLine_Get>
+   143965028:	mov    rcx,rax
+   14396502b:	lea    rdx,[rip+0xca]        # 1439650fc <str_param>
+   143965032:	call   140766050 <FParse_Param>
+   143965037:	test   al,al
+   143965039:	jne    1439650c7 <done>
+   14396503f:	lea    rcx,[rbp-0x30]
+   143965043:	call   1407683b0 <FPaths_ProjectContentDir>
+   143965048:	lea    r8,[rip+0xfb]        # 14396514a <str_empty>
+   14396504f:	cmp    DWORD PTR [rax+0x8],0x0
+   143965053:	je     143965058 <hook+0x38>
+   143965055:	mov    r8,QWORD PTR [rax]
+   143965058:	lea    rdx,[rip+0xc3]        # 143965122 <str_format>
+   14396505f:	lea    rcx,[rbp-0x20]
+   143965063:	call   14069db80 <FString_Printf>
+   143965068:	movsxd rsi,DWORD PTR [rbx+0x8]
+   14396506c:	lea    eax,[rsi+0x1]
+   14396506f:	mov    DWORD PTR [rbx+0x8],eax
+   143965072:	cmp    eax,DWORD PTR [rbx+0xc]
+   143965075:	jle    143965081 <hook+0x61>
+   143965077:	mov    edx,esi
+   143965079:	mov    rcx,rbx
+   14396507c:	call   141f52d00 <TArray_FString_ResizeGrow>
+   143965081:	mov    rcx,rsi
+   143965084:	shl    rcx,0x4
+   143965088:	add    rcx,QWORD PTR [rbx]
+   14396508b:	je     1439650ab <hook+0x8b>
+   14396508d:	mov    QWORD PTR [rcx],r14
+   143965090:	mov    rax,QWORD PTR [rbp-0x20]
+   143965094:	mov    QWORD PTR [rcx],rax
+   143965097:	mov    eax,DWORD PTR [rbp-0x18]
+   14396509a:	mov    QWORD PTR [rbp-0x20],r14
+   14396509e:	mov    DWORD PTR [rcx+0x8],eax
+   1439650a1:	mov    eax,DWORD PTR [rbp-0x14]
+   1439650a4:	mov    DWORD PTR [rcx+0xc],eax
+   1439650a7:	mov    QWORD PTR [rbp-0x18],r14
+   1439650ab:	mov    rcx,QWORD PTR [rbp-0x20]
+   1439650af:	test   rcx,rcx
+   1439650b2:	je     1439650b9 <hook+0x99>
+   1439650b4:	call   1406b92b0 <FMemory_Free>
+   1439650b9:	mov    rcx,QWORD PTR [rbp-0x30]
+   1439650bd:	test   rcx,rcx
+   1439650c0:	je     1439650c7 <done>
+   1439650c2:	call   1406b92b0 <FMemory_Free>
+
+00000001439650c7 <done>:
+   1439650c7:	mov    rbx,QWORD PTR [rsp+0x60]
+   1439650cc:	mov    rsi,QWORD PTR [rsp+0x68]
+   1439650d1:	mov    rdi,QWORD PTR [rsp+0x70]
+   1439650d6:	mov    r14,QWORD PTR [rsp+0x78]
+   1439650db:	add    rsp,0x50
+   1439650df:	pop    rbp
+   1439650e0:	ret
+
+00000001439650e1 <code_end>:
+   1439650e1:	nop    DWORD PTR [rax]
+
+00000001439650e4 <unwind_info>:
+   1439650e4:	add    DWORD PTR [rdx+rcx*1],ebx
+   1439650e7:	add    BYTE PTR [rsp+riz*8],bl
+   1439650ea:	ltr    WORD PTR [rsp+rsi*2]
+   1439650ee:	(bad)
+   1439650ef:	add    BYTE PTR [rsp+riz*2],bl
+   1439650f2:	or     eax,0xc341c00
+   1439650f7:	add    BYTE PTR [rdx+rdx*4],bl
+   1439650fa:	.byte 0x15
+   1439650fb:	push   rax
+
+00000001439650fc <str_param>:
+   1439650fc:	rex.WRX add BYTE PTR [rdi+0x0],r13b
+   143965100:	rex.X add BYTE PTR [rdi+0x0],bpl
+   143965104:	outs   dx,DWORD PTR ds:[rsi]
+   143965105:	add    BYTE PTR [rax+rax*1+0x73],dh
+   143965109:	add    BYTE PTR [rax+rax*1+0x72],dh
+   14396510d:	add    BYTE PTR [rcx+0x0],ah
+   143965110:	jo     143965112 <str_param+0x16>
+   143965112:	jo     143965114 <str_param+0x18>
+   143965114:	add    BYTE PTR gs:[rdx+0x0],dh
+   143965118:	push   rax
+   143965119:	add    BYTE PTR [rcx+0x0],ah
+   14396511c:	imul   eax,DWORD PTR [rax],0x73
+   14396511f:	add    BYTE PTR [rax],al
+	...
+
+0000000143965122 <str_format>:
+   143965122:	and    eax,0x42007300
+   143965127:	add    BYTE PTR [rdi+0x0],ch
+   14396512a:	outs   dx,DWORD PTR ds:[rsi]
+   14396512b:	add    BYTE PTR [rax+rax*1+0x73],dh
+   14396512f:	add    BYTE PTR [rax+rax*1+0x72],dh
+   143965133:	add    BYTE PTR [rcx+0x0],ah
+   143965136:	jo     143965138 <str_format+0x16>
+   143965138:	jo     14396513a <str_format+0x18>
+   14396513a:	add    BYTE PTR gs:[rdx+0x0],dh
+   14396513e:	push   rax
+   14396513f:	add    BYTE PTR [rcx+0x0],ah
+   143965142:	imul   eax,DWORD PTR [rax],0x73
+   143965145:	add    BYTE PTR [rdi],ch
+   143965147:	add    BYTE PTR [rax],al
+	...
+
+000000014396514a <str_empty>:
+	...

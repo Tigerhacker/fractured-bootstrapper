@@ -72,7 +72,13 @@ for (const entry of manifest.dataMapping) {
 }
 
 const listed = new Set(manifest.dataMapping.map((e) => e.src));
-for (const f of fs.readdirSync(dataDir)) {
+// Files (also in subfolders such as data/BootstrapperPaks/) that nothing ships.
+function listFiles(dir, rel = '') {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory()
+        ? listFiles(path.join(dir, e.name), rel + e.name + '/')
+        : [rel + e.name]));
+}
+for (const f of listFiles(dataDir)) {
     if (!listed.has(f) && !IGNORED.has(f)) {
         console.log(`UNLISTED  data/${f} is not in dataMapping`);
     }

@@ -108,6 +108,7 @@ function onReady() {
 
     window.interop.steam((folder) => {
         if (window.interop.showLinuxSettings) setupLinuxSettings(folder);
+        setupExtraPaks(folder);
         if(folder === null){
             (async () => {
                 await ipcRenderer.invoke("showMessageBox", {
@@ -136,6 +137,54 @@ function onReady() {
     }
 
     readVersion();
+}
+
+// "Extra paks" card: list spacegame/Content/BootstrapperPaks, toggle paks on/off, safe mode.
+function setupExtraPaks(folder) {
+    const paks = window.interop.bootstrapperPaks;
+    const render = () => {
+        const list = $('#extra-paks-list').empty();
+        const status = $('#extra-paks-status').text('');
+        if (!folder) { status.text('Game folder not found.'); return; }
+        let items = [];
+        try {
+            items = paks.list(folder);
+        } catch (e) {
+            status.text('Could not read the folder: ' + e.message);
+            return;
+        }
+        if (!items.length) status.text('No paks in this folder.');
+        for (const p of items) {
+            const checkbox = $('<input type="checkbox" class="mr-2">').prop('checked', p.enabled);
+            const label = $('<label class="mb-0 d-flex align-items-center"></label>')
+                .append(checkbox, $('<span style="font-family: monospace;"></span>').text(p.name));
+            const badge = $('<span class="badge"></span>');
+            if (p.duplicate) badge.addClass('badge-danger').text(p.enabled ? 'duplicate: delete one copy' : 'duplicate (.disabled copy)');
+            else if (!p.shipped) badge.addClass('badge-warning').text('not from the bootstrapper');
+            else if (p.modified) badge.addClass('badge-danger').text('changed');
+            else badge.addClass('badge-success').text('bootstrapper');
+            checkbox.on('change', () => {
+                try {
+                    paks.setEnabled(folder, p.name, checkbox.prop('checked'));
+                } catch (e) {
+                    ipcRenderer.invoke('showMessageBox', { title: ' ', type: 'error', message: 'Could not change ' + p.name, detail: e.message });
+                }
+                render();
+            });
+            list.append($('<li class="list-group-item d-flex justify-content-between align-items-center"></li>').append(label, badge));
+        }
+    };
+    $('#extra-paks-safe-mode')
+        .prop('checked', !!window.interop.settingGet(paks.SAFE_MODE_SETTING))
+        .off('change').on('change', function () {
+            if (this.checked) window.interop.settingSet(paks.SAFE_MODE_SETTING, true);
+            else window.interop.settingDel(paks.SAFE_MODE_SETTING);
+        });
+    $('#extra-paks-refresh').off('click').on('click', render);
+    $('#extra-paks-open').off('click').on('click', () => {
+        if (folder) ipcRenderer.invoke('openPath', paks.folderPath(folder), true);
+    });
+    render();
 }
 
 function logout() {

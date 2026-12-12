@@ -1,0 +1,521 @@
+
+== Audio/PlaceholderSpeech/GlitchSound  (vs 2017-10-26 Audio/PlaceholderSpeech/GlitchSound.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +1 -0  added: Default__SoundWave
+  import + /Script/Engine.SoundWave /Script/Engine.Default__SoundWave
+  exports: 1 (archetype template set on 1) | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Blueprints/Ai/FTUE/BotPlayerControllerHalloweenBot  (vs 2017-10-26 Blueprints/Ai/FTUE/BotPlayerControllerHalloweenBot.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +8 -0  added: Default__IntProperty, Default__Function, Default__ClassProperty, Default__BoolProperty, Default__BlueprintGeneratedClass, Default__SceneComponent, Default__SCS_Node, Default__SimpleConstructionScript
+  import + /Script/CoreUObject.IntProperty /Script/CoreUObject.Default__IntProperty
+  import + /Script/CoreUObject.Function /Script/CoreUObject.Default__Function
+  import + /Script/CoreUObject.ClassProperty /Script/CoreUObject.Default__ClassProperty
+  import + /Script/CoreUObject.BoolProperty /Script/CoreUObject.Default__BoolProperty
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  import + /Script/Engine.SceneComponent /Script/Engine.Default__SceneComponent
+  import + /Script/Engine.SCS_Node /Script/Engine.Default__SCS_Node
+  import + /Script/Engine.SimpleConstructionScript /Script/Engine.Default__SimpleConstructionScript
+  exports: 17 (archetype template set on 17) | identical 17 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Blueprints/Ai/FTUE/BP_HalloweenBotBehaviour  (vs 2017-10-26 Blueprints/Ai/FTUE/BP_HalloweenBotBehaviour.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +7 -0  added: Default__IntProperty, Default__BoolProperty, Default__ObjectProperty, Default__ByteProperty, Default__Function, Default__StructProperty, Default__BlueprintGeneratedClass
+  import + /Script/CoreUObject.IntProperty /Script/CoreUObject.Default__IntProperty
+  import + /Script/CoreUObject.BoolProperty /Script/CoreUObject.Default__BoolProperty
+  import + /Script/CoreUObject.ObjectProperty /Script/CoreUObject.Default__ObjectProperty
+  import + /Script/CoreUObject.ByteProperty /Script/CoreUObject.Default__ByteProperty
+  import + /Script/CoreUObject.Function /Script/CoreUObject.Default__Function
+  import + /Script/CoreUObject.StructProperty /Script/CoreUObject.Default__StructProperty
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  exports: 20 (archetype template set on 20) | identical 20 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b  (vs 2017-10-26 Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +10 -1  added: /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b, Default__ObjectProperty, Default__Function, Default__BlueprintGeneratedClass, Default__CapsuleComponent, Default__ParticleSystemComponent, Default__SceneComponent, Default__SCS_Node, Default__SimpleConstructionScript, Default__StaticMeshComponent  removed: /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b
+  import + /Script/CoreUObject.ObjectProperty /Script/CoreUObject.Default__ObjectProperty
+  import + /Script/CoreUObject.Function /Script/CoreUObject.Default__Function
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  import + /Script/Engine.CapsuleComponent /Script/Engine.Default__CapsuleComponent
+  import + /Script/Engine.ParticleSystemComponent /Script/Engine.Default__ParticleSystemComponent
+  import + /Script/Engine.SceneComponent /Script/Engine.Default__SceneComponent
+  import + /Script/Engine.SCS_Node /Script/Engine.Default__SCS_Node
+  import + /Script/Engine.SimpleConstructionScript /Script/Engine.Default__SimpleConstructionScript
+  import + /Script/Engine.StaticMeshComponent /Script/Engine.Default__StaticMeshComponent
+  exports: 112 (archetype template set on 112) | identical 112 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Environment/Promotions/Halloween_2015/MI_Sun_Alpha_Halloween  (vs 2017-10-26 Environment/Promotions/Halloween_2015/MI_Sun_Alpha_Halloween.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +1 -0  added: Default__MaterialInstanceConstant
+  import + /Script/Engine.MaterialInstanceConstant /Script/Engine.Default__MaterialInstanceConstant
+  exports: 1 (archetype template set on 1) | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Environment/Sky/Textures/MI_Nebula_Vertex_8  (vs 2017-10-26 Environment/Sky/Textures/MI_Nebula_Vertex_8.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +1 -0  added: Default__MaterialInstanceConstant
+  import + /Script/Engine.MaterialInstanceConstant /Script/Engine.Default__MaterialInstanceConstant
+  exports: 1 (archetype template set on 1) | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Art_01_Fog_Halloween  (vs 2017-10-26 Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Art_01_Fog_Halloween.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +24 -1  added: /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b, Default__BlueprintGeneratedClass, Default__AbstractNavData, Default__BodySetup, Default__BP_Asteroid_Colony_Alpha1_C, Default__BP_Asteroid_Colony_Alpha1b_C, Default__BP_Moon_Alpha_01_A_Atmos_C, Default__BP_Moon_Alpha_01_B_Atmos_C, Default__BP_Moon_Alpha_01_C_Atmos_C, Default__BP_Moon_C, Default__BP_Nebula_3_C, /Game/Environment/Sky/Nebulas/BP_Nebula_3 ...  removed: /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b
+  import + /Script/Engine.BlueprintGeneratedClass /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule1_GEN_VARIABLE
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule2_GEN_VARIABLE
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule3_GEN_VARIABLE
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule4_GEN_VARIABLE
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule5_GEN_VARIABLE
+  import + /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule_GEN_VARIABLE
+  import + /Script/CoreUObject.Package /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem12_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem2_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem3_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem4_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem6_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem7_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem8_GEN_VARIABLE
+  import + /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem_GEN_VARIABLE
+  import + /Script/Engine.SceneComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.DefaultSceneRoot_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Dome_A_L0_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Env_Asteroid_Rainbow_04_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh10_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh12_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh13_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh17_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh18_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh19_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh1_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh24_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh26_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh27_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh28_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh2_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh3_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh5_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh7_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh8_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh9_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh_GEN_VARIABLE
+  import + /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Tank_Sphere_L0_GEN_VARIABLE
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  import + /Script/Engine.AbstractNavData /Script/Engine.Default__AbstractNavData
+  import + /Script/Engine.BodySetup /Script/Engine.Default__BodySetup
+  import + /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1.BP_Asteroid_Colony_Alpha1_C /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1.Default__BP_Asteroid_Colony_Alpha1_C
+  import + /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.Default__BP_Asteroid_Colony_Alpha1b_C
+  import + /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_A_Atmos.BP_Moon_Alpha_01_A_Atmos_C /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_A_Atmos.Default__BP_Moon_Alpha_01_A_Atmos_C
+  import + /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_B_Atmos.BP_Moon_Alpha_01_B_Atmos_C /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_B_Atmos.Default__BP_Moon_Alpha_01_B_Atmos_C
+  import + /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_C_Atmos.BP_Moon_Alpha_01_C_Atmos_C /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Moon_Alpha_01_C_Atmos.Default__BP_Moon_Alpha_01_C_Atmos_C
+  import + /Game/Environment/Planets/Zeroed/BP_Moon.BP_Moon_C /Game/Environment/Planets/Zeroed/BP_Moon.Default__BP_Moon_C
+  import + /Game/Environment/Sky/Nebulas/BP_Nebula_3.BP_Nebula_3_C /Game/Environment/Sky/Nebulas/BP_Nebula_3.Default__BP_Nebula_3_C
+  import + /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Planet_Alpha_01_A_Atmos.BP_Planet_Alpha_01_A_Atmos_C /Game/Environment/Planets/Zeroed/Materials/Alpha1/BP_Planet_Alpha_01_A_Atmos.Default__BP_Planet_Alpha_01_A_Atmos_C
+  import + /Game/Environment/Planets/Zeroed/BP_Planet.BP_Planet_C /Game/Environment/Planets/Zeroed/BP_Planet.Default__BP_Planet_C
+  import + /Game/Blueprints/Environments/BP_Sun_NPE.BP_Sun_NPE_C /Game/Blueprints/Environments/BP_Sun_NPE.Default__BP_Sun_NPE_C
+  import + /Script/Engine.Level /Script/Engine.Default__Level
+  import + /Script/Engine.LevelStreamingKismet /Script/Engine.Default__LevelStreamingKismet
+  import + /Script/Engine.MaterialInstanceDynamic /Script/Engine.Default__MaterialInstanceDynamic
+  import + /Script/Engine.Model /Script/Engine.Default__Model
+  import + /Game/Blueprints/FX_Environment/SectorSettings.SectorSettings_C /Game/Blueprints/FX_Environment/SectorSettings.Default__SectorSettings_C
+  import + /Script/Engine.SkyLight /Script/Engine.Default__SkyLight
+  import + /Script/Engine.World /Script/Engine.Default__World
+  import + /Script/Engine.WorldSettings /Script/Engine.Default__WorldSettings
+  import - /Script/Engine.BlueprintGeneratedClass /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule1_GEN_VARIABLE
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule2_GEN_VARIABLE
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule3_GEN_VARIABLE
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule4_GEN_VARIABLE
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule5_GEN_VARIABLE
+  import - /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule_GEN_VARIABLE
+  import - /Script/CoreUObject.Package /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem12_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem2_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem3_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem4_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem6_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem7_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem8_GEN_VARIABLE
+  import - /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem_GEN_VARIABLE
+  import - /Script/Engine.SceneComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.DefaultSceneRoot_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Dome_A_L0_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Env_Asteroid_Rainbow_04_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh10_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh12_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh13_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh17_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh18_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh19_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh1_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh24_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh26_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh27_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh28_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh2_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh3_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh5_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh7_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh8_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh9_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh_GEN_VARIABLE
+  import - /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Tank_Sphere_L0_GEN_VARIABLE
+  import ~ #7: /Script/Engine.BlueprintGeneratedClass /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C -> /Script/Engine.BlueprintGeneratedClass /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C
+  import ~ #22: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule1_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule1_GEN_VARIABLE
+  import ~ #23: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule2_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule2_GEN_VARIABLE
+  import ~ #24: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule3_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule3_GEN_VARIABLE
+  import ~ #25: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule4_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule4_GEN_VARIABLE
+  import ~ #26: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule5_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule5_GEN_VARIABLE
+  import ~ #27: /Script/Engine.CapsuleComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule_GEN_VARIABLE -> /Script/Engine.CapsuleComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Capsule_GEN_VARIABLE
+  import ~ #88: /Script/CoreUObject.Package /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b -> /Script/CoreUObject.Package /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b
+  import ~ #118: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem12_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem12_GEN_VARIABLE
+  import ~ #119: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem2_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem2_GEN_VARIABLE
+  import ~ #120: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem3_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem3_GEN_VARIABLE
+  import ~ #121: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem4_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem4_GEN_VARIABLE
+  import ~ #122: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem6_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem6_GEN_VARIABLE
+  import ~ #123: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem7_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem7_GEN_VARIABLE
+  import ~ #124: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem8_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem8_GEN_VARIABLE
+  import ~ #125: /Script/Engine.ParticleSystemComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem_GEN_VARIABLE -> /Script/Engine.ParticleSystemComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.ParticleSystem_GEN_VARIABLE
+  import ~ #134: /Script/Engine.SceneComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.DefaultSceneRoot_GEN_VARIABLE -> /Script/Engine.SceneComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.DefaultSceneRoot_GEN_VARIABLE
+  import ~ #174: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Dome_A_L0_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Dome_A_L0_GEN_VARIABLE
+  import ~ #175: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Env_Asteroid_Rainbow_04_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.SM_Env_Asteroid_Rainbow_04_GEN_VARIABLE
+  import ~ #176: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh10_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh10_GEN_VARIABLE
+  import ~ #177: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh12_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh12_GEN_VARIABLE
+  import ~ #178: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh13_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh13_GEN_VARIABLE
+  import ~ #179: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh17_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh17_GEN_VARIABLE
+  import ~ #180: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh18_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh18_GEN_VARIABLE
+  import ~ #181: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh19_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh19_GEN_VARIABLE
+  import ~ #182: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh1_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh1_GEN_VARIABLE
+  import ~ #183: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh24_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh24_GEN_VARIABLE
+  import ~ #184: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh26_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh26_GEN_VARIABLE
+  import ~ #185: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh27_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh27_GEN_VARIABLE
+  import ~ #186: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh28_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh28_GEN_VARIABLE
+  import ~ #187: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh2_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh2_GEN_VARIABLE
+  import ~ #188: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh3_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh3_GEN_VARIABLE
+  import ~ #189: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh5_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh5_GEN_VARIABLE
+  import ~ #190: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh7_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh7_GEN_VARIABLE
+  import ~ #191: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh8_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh8_GEN_VARIABLE
+  import ~ #192: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh9_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh9_GEN_VARIABLE
+  import ~ #193: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.StaticMesh_GEN_VARIABLE
+  import ~ #194: /Script/Engine.StaticMeshComponent /Game/Environment/Asteroids/Mined/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Tank_Sphere_L0_GEN_VARIABLE -> /Script/Engine.StaticMeshComponent /Game/Blueprints/Makichika/Charon/Legacy/BP_Asteroid_Colony_Alpha1b.BP_Asteroid_Colony_Alpha1b_C.Tank_Sphere_L0_GEN_VARIABLE
+  exports: 733 (archetype template set on 733) | identical 732 | identical-after-name-remap 0 | flags-changed 0 | changed 1 | added 0 | removed 0
+    changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_Alpha_Art_01_Fog_Halloween.PersistentLevel.SphereReflectionCapture_Alpha1.NewReflectionComponent  1573248 -> 283226 B
+
+== Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Art_01_Fog_Halloween_BuiltData  (vs 2017-10-26 Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Art_01_Fog_Halloween_BuiltData.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +3 -0  added: Default__LightMapTexture2D, Default__MapBuildDataRegistry, Default__ShadowMapTexture2D
+  import + /Script/Engine.LightMapTexture2D /Script/Engine.Default__LightMapTexture2D
+  import + /Script/Engine.MapBuildDataRegistry /Script/Engine.Default__MapBuildDataRegistry
+  import + /Script/Engine.ShadowMapTexture2D /Script/Engine.Default__ShadowMapTexture2D
+  exports: 82 (archetype template set on 82) | identical 82 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Design_Halloween  (vs 2017-10-26 Maps/ActionConquest/Halloween/Map_ActionConquest_Alpha_Design_Halloween.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +276 -0  added: /Script/OnlineSubsystem, BaseQuickOrderComponent, /Game/Blueprints/HUD/W_Minimap, W_Minimap_C, /Game/Blueprints/HUD/W_MinimapSector, W_MinimapSector_C, W_Minimap, GetSectorById, Init, CharonVisibilityMainHUD, CharonVisibilitySector, CharonLineHitDistance ...
+  import + /Script/CoreUObject.Class /Script/spacegame.BaseQuickOrderComponent
+  import + /Script/CoreUObject.Enum /Script/OnlineSubsystem.EGameMatchType
+  import + /Script/CoreUObject.Function /Script/spacegame.BaseQuickOrderComponent.EventPing
+  import + /Script/CoreUObject.Package /Script/OnlineSubsystem
+  import + /Script/CoreUObject.Package /Game/Blueprints/HUD/W_Minimap
+  import + /Script/UMG.WidgetBlueprintGeneratedClass /Game/Blueprints/HUD/W_Minimap.W_Minimap_C
+  import + /Script/CoreUObject.Package /Game/Blueprints/HUD/W_MinimapSector
+  import + /Script/UMG.WidgetBlueprintGeneratedClass /Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_MainHUD_01.W_MainHUD_01_C.W_Minimap
+  import + /Script/CoreUObject.Function /Game/Blueprints/HUD/W_Minimap.W_Minimap_C.GetSectorById
+  import + /Script/CoreUObject.Function /Game/Blueprints/HUD/W_MinimapSector.W_MinimapSector_C.Init
+  import + /Script/CoreUObject.Function /Script/spacegame.AudioController.TriggerVOEventFromBlueprint
+  import + /Script/CoreUObject.ObjectProperty /Script/spacegame.ShipPawn.TargetingComponent
+  import + /Script/CoreUObject.Class /Script/spacegame.TargetingComponent
+  import + /Script/CoreUObject.Function /Script/spacegame.TargetingComponent.GetSelectedTarget
+  import + /Script/CoreUObject.ObjectProperty /Script/CoreUObject.Default__ObjectProperty
+  import + /Script/CoreUObject.StrProperty /Script/CoreUObject.Default__StrProperty
+  import + /Script/CoreUObject.StructProperty /Script/CoreUObject.Default__StructProperty
+  import + /Script/CoreUObject.IntProperty /Script/CoreUObject.Default__IntProperty
+  import + /Script/CoreUObject.ArrayProperty /Script/CoreUObject.Default__ArrayProperty
+  import + /Script/CoreUObject.BoolProperty /Script/CoreUObject.Default__BoolProperty
+  import + /Script/CoreUObject.FloatProperty /Script/CoreUObject.Default__FloatProperty
+  import + /Script/CoreUObject.MapProperty /Script/CoreUObject.Default__MapProperty
+  import + /Script/CoreUObject.ByteProperty /Script/CoreUObject.Default__ByteProperty
+  import + /Script/CoreUObject.EnumProperty /Script/CoreUObject.Default__EnumProperty
+  import + /Script/CoreUObject.DelegateProperty /Script/CoreUObject.Default__DelegateProperty
+  import + /Script/CoreUObject.NameProperty /Script/CoreUObject.Default__NameProperty
+  import + /Script/CoreUObject.Function /Script/CoreUObject.Default__Function
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  import + /Script/Engine.AbstractNavData /Script/Engine.Default__AbstractNavData
+  import + /Script/Engine.BodySetup /Script/Engine.Default__BodySetup
+  import + /Game/Blueprints/BP_HalloweenPortal.BP_HalloweenPortal_C /Game/Blueprints/BP_HalloweenPortal.Default__BP_HalloweenPortal_C
+  import + /Game/Blueprints/FX_Environment/BP_SuperlifterHologram.BP_SuperlifterHologram_C /Game/Blueprints/FX_Environment/BP_SuperlifterHologram.Default__BP_SuperlifterHologram_C
+  import + /Script/Engine.Level /Script/Engine.Default__Level
+  import + /Script/Engine.LevelStreamingKismet /Script/Engine.Default__LevelStreamingKismet
+  import + /Script/Engine.LightMapTexture2D /Script/Engine.Default__LightMapTexture2D
+  import + /Script/Engine.MapBuildDataRegistry /Script/Engine.Default__MapBuildDataRegistry
+  import + /Script/Engine.Model /Script/Engine.Default__Model
+  import + /Script/Engine.ShadowMapTexture2D /Script/Engine.Default__ShadowMapTexture2D
+  import + /Script/Engine.TimelineComponent /Script/Engine.Default__TimelineComponent
+  import + /Script/Engine.World /Script/Engine.Default__World
+  import + /Script/Engine.WorldSettings /Script/Engine.Default__WorldSettings
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/SpaceGameHUDBlueprint.SpaceGameHUDBlueprint_C.MainHUDWidgetReference
+  import + /Script/CoreUObject.Function /Script/spacegame.GameplayBlueprintLibrary.GetGameState
+  import + /Script/CoreUObject.Function /Script/spacegame.SpaceMatchGameState.GetCurrentGameStage
+  import + /Script/CoreUObject.Function /Script/spacegame.ShipPawn.HasLocalShipPostSpawnCalled
+  import + /Script/CoreUObject.Function /Script/spacegame.AudioController.GetInstance
+  import + /Script/CoreUObject.Function /Script/spacegame.AudioController.TriggerVOEventAndWait
+  import + /Script/CoreUObject.Package /Game/Blueprints/HUD/W_Notifications
+  import + /Script/UMG.WidgetBlueprintGeneratedClass /Game/Blueprints/HUD/W_Notifications.W_Notifications_C
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.AllyDestIMG
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.EnemyDestIMG
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.ResourceAmountAllies
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.ResourceAmountEnemies
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.ResourceImageAllies
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.ResourceImageEnemy
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_Notifications.W_Notifications_C.KillNotification_Charon
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.Conv_ByteToInt
+  import + /Script/CoreUObject.Class /Script/Engine.KismetTextLibrary
+  import + /Script/CoreUObject.Function /Script/Engine.KismetTextLibrary.Conv_StringToText
+  import + /Script/CoreUObject.Package /Script/UMG
+  import + /Script/CoreUObject.Class /Script/UMG.TextBlock
+  import + /Script/CoreUObject.Function /Script/UMG.TextBlock.SetText
+  import + /Script/CoreUObject.Class /Script/UMG.Widget
+  import + /Script/CoreUObject.Function /Script/UMG.Widget.SetVisibility
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.NotEqual_IntInt
+  import + /Script/CoreUObject.Class /Script/UMG.UserWidget
+  import + /Script/CoreUObject.Function /Script/UMG.UserWidget.PlayAnimation
+  import - /Script/CoreUObject.Class /Script/spacegame.QuickOrderComponent
+  import - /Script/Engine.CurveFloat /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveFloat_2
+  import - /Script/Engine.CurveVector /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveVector_2
+  import - /Script/CoreUObject.Enum /Script/spacegame.EGameMatchType
+  import - /Script/CoreUObject.Function /Script/spacegame.QuickOrderComponent.EventPing
+  import ~ #140: /Script/CoreUObject.Class /Script/spacegame.QuickOrderComponent -> /Script/CoreUObject.Class /Script/spacegame.BaseQuickOrderComponent
+  import ~ #154: /Script/Engine.CurveFloat /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveFloat_2 -> /Script/Engine.CurveFloat /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveFloat_0
+  import ~ #156: /Script/Engine.CurveVector /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveVector_2 -> /Script/Engine.CurveVector /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C.CurveVector_0
+  import ~ #161: /Script/CoreUObject.Enum /Script/spacegame.EGameMatchType -> /Script/CoreUObject.Enum /Script/OnlineSubsystem.EGameMatchType
+  import ~ #232: /Script/CoreUObject.Function /Script/spacegame.QuickOrderComponent.EventPing -> /Script/CoreUObject.Function /Script/spacegame.BaseQuickOrderComponent.EventPing
+  exports: 951 (archetype template set on 928) | identical 777 | identical-after-name-remap 0 | flags-changed 0 | changed 151 | added 23 | removed 0
+    changed  /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.ExecuteUbergraph_Map_ActionConquest_Alpha_Design_Halloween.CallFunc_EqualEqual_ObjectObject_ReturnValue2  38 -> 38 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.ExecuteUbergraph_Map_ActionConquest_Alpha_Design_Halloween  12135 -> 12226 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.GameStageChanged_Event_0  72 -> 72 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.BeginForPvP  64 -> 64 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.OnCrewPodUnlocked  74 -> 74 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.PlayerLeftHiddenSector  74 -> 74 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.PlayerJoinedHiddenSector  74 -> 200 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.DoMapPingAlert  64 -> 64 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.KillDistressSignal  64 -> 64 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.InitiateHiddenSectorTrigger  64 -> 64 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.OnComponentBeginOverlap_Event_0  122 -> 122 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.PlayerUnlocksHiddenSector  64 -> 64 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.NewTargetObjectiveForBot  62 -> 62 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.SomeoneDiesClient  72 -> 72 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.BadmanGotKilled  102 -> 102 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.BndEvt__TriggerVolume1_Unknown_K2Node_ActorBoundEvent_216_ActorEndOverlapSignature__DelegateSignature  82 -> 82 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.BndEvt__TriggerVolume1_Unknown_K2Node_ActorBoundEvent_10_ActorBeginOverlapSignature__DelegateSignature  82 -> 82 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.ReceiveTick  72 -> 305 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.ReceiveBeginPlay  62 -> 62 B
+    changed  /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.SetHiddenSectorVisibility.Visible  38 -> 38 B
+    changed  /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.SetHiddenSectorVisibility  166 -> 241 B
+    changed  /Script/Engine.BlueprintGeneratedClass   Map_ActionConquest_Alpha_Design_Halloween_C  455 -> 515 B
+    changed  Map_ActionConquest_Alpha_Design_Halloween_C Default__Map_ActionConquest_Alpha_Design_Halloween_C  1633 -> 1925 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_1.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_10.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_100.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_101.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_102.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_103.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_104.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_105.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_106.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_107.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_108.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_109.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_11.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_110.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_111.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_112.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_113.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_114.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_115.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_116.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_117.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_118.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_119.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_12.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_120.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_121.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_122.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_123.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_124.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_125.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_126.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_13.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_14.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_15.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_16.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_17.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_18.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_19.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_2.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_20.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_21.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_22.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_23.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_24.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_25.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_26.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_27.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_28.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_29.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_3.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_30.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_31.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_32.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_33.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_34.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_35.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_36.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_37.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_38.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_39.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_4.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_40.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_41.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_42.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_43.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_44.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_45.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_46.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_47.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_48.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_49.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_5.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_50.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_51.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_52.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_53.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_54.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_55.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_56.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_57.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_58.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_59.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_6.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_60.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_61.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_62.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_63.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_64.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_65.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_66.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_67.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_68.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_69.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_7.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_70.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_71.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_72.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_73.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_74.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_75.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_76.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_77.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_78.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_79.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_8.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_80.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_81.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_82.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_83.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_84.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_85.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_86.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_87.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_88.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_89.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_9.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_90.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_91.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_92.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_93.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_94.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_95.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_96.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_97.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_98.BoxComponent  468 -> 501 B
+    changed  /Script/Engine.BoxComponent              Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.JP_Alpha1_9_99.BoxComponent  468 -> 501 B
+    changed  /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.ShipDetectionArea_Unknown  461 -> 428 B
+    changed  /Script/Engine.TimelineComponent         Map_ActionConquest_Alpha_Design_Halloween.PersistentLevel.ShipDetectionArea_Unknown.Timeline_WarpSphere  794 -> 12 B  [notForClient 0->1; notForServer 0->1]
+    added    /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Alpha_Design_Halloween_C.SetHiddenSectorVisibility.CharonVisibilityMainHUD  40 B
+    added    /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Alpha_Design_Halloween_C.SetHiddenSectorVisibility.CharonVisibilitySector  40 B
+    added    /Script/CoreUObject.FloatProperty        Map_ActionConquest_Alpha_Design_Halloween_C.ExecuteUbergraph_Map_ActionConquest_Alpha_Design_Halloween.CharonLineHitDistance  36 B
+    added    /Script/CoreUObject.FloatProperty        Map_ActionConquest_Alpha_Design_Halloween_C.ExecuteUbergraph_Map_ActionConquest_Alpha_Design_Halloween.CharonSphereHitDistance  36 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceIntroSent  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceSpottedSent  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceCombatSentServer  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceCombatSentClient  38 B
+    added    /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceCombat  106 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceBusy  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonSpottedVoicePending  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonCombatVoicePending  38 B
+    added    /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceFinished  54 B
+    added    /Script/CoreUObject.IntProperty          Map_ActionConquest_Alpha_Design_Halloween_C.CharonVoiceFinished.Linkage  36 B
+    added    /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.CharonDispatchStoryVoice  726 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardBannerPending  38 B
+    added    /Script/CoreUObject.BoolProperty         Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardBannerShown  38 B
+    added    /Script/CoreUObject.IntProperty          Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardTeam  36 B
+    added    /Script/CoreUObject.IntProperty          Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardAmount  36 B
+    added    /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardReady  175 B
+    added    /Script/CoreUObject.IntProperty          Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardReady.WinningTeam  36 B
+    added    /Script/CoreUObject.IntProperty          Map_ActionConquest_Alpha_Design_Halloween_C.CharonRewardReady.BountyAmount  36 B
+    added    /Script/CoreUObject.Function             Map_ActionConquest_Alpha_Design_Halloween_C.CharonDisplayRewardBanner  2357 B
+
+== Maps/ActionConquest/Map_ActionConquest_A1_B2_CharonEvent  (vs 2017-10-26 Maps/ActionConquest/Map_ActionConquest_A1_B2_CharonEvent.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +14 -0  added: Default__BoolProperty, Default__IntProperty, Default__Function, Default__ObjectProperty, Default__ArrayProperty, Default__StructProperty, Default__BlueprintGeneratedClass, Default__BookMark, Default__BP_CommunicationManager_C, Default__Level, Default__LevelStreamingAlwaysLoaded, Default__Model ...
+  import + /Script/CoreUObject.BoolProperty /Script/CoreUObject.Default__BoolProperty
+  import + /Script/CoreUObject.IntProperty /Script/CoreUObject.Default__IntProperty
+  import + /Script/CoreUObject.Function /Script/CoreUObject.Default__Function
+  import + /Script/CoreUObject.ObjectProperty /Script/CoreUObject.Default__ObjectProperty
+  import + /Script/CoreUObject.ArrayProperty /Script/CoreUObject.Default__ArrayProperty
+  import + /Script/CoreUObject.StructProperty /Script/CoreUObject.Default__StructProperty
+  import + /Script/Engine.BlueprintGeneratedClass /Script/Engine.Default__BlueprintGeneratedClass
+  import + /Script/Engine.BookMark /Script/Engine.Default__BookMark
+  import + /Game/Blueprints/Communication/BP_CommunicationManager.BP_CommunicationManager_C /Game/Blueprints/Communication/BP_CommunicationManager.Default__BP_CommunicationManager_C
+  import + /Script/Engine.Level /Script/Engine.Default__Level
+  import + /Script/Engine.LevelStreamingAlwaysLoaded /Script/Engine.Default__LevelStreamingAlwaysLoaded
+  import + /Script/Engine.Model /Script/Engine.Default__Model
+  import + /Script/Engine.World /Script/Engine.Default__World
+  import + /Script/Engine.WorldSettings /Script/Engine.Default__WorldSettings
+  exports: 51 (archetype template set on 51) | identical 51 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Map_ActionConquest_A1_B2_CharonEvent_BuiltData  (vs 2017-10-26 Maps/ActionConquest/Map_ActionConquest_A1_B2_CharonEvent_BuiltData.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":510}
+  summary.customVersions: +27 -0
+  names +1 -0  added: Default__MapBuildDataRegistry
+  import + /Script/Engine.MapBuildDataRegistry /Script/Engine.Default__MapBuildDataRegistry
+  exports: 1 (archetype template set on 1) | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0

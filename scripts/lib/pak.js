@@ -13,6 +13,12 @@
 //    by one; padding repeats the block's leading bytes (what UnrealPak does).
 //  - The entry hash is sha1 of the first `size` stored (encrypted) bytes.
 //
+// Historical builds (Oct 2017 - Mar 2018, see docs/historical-paks.md) are read too:
+//  - Pak version 3 has the same footer and record layout as version 4.
+//  - Their encrypted blocks are masked before AES: XOR each stored byte at
+//    block-relative position i with HISTORICAL_XOR_MASK[i % 16], then AES-256-ECB.
+//    Pass { xor: true } to openPak for those. Writing never applies the mask.
+//
 // The key is never stored in the repo: pass it in or set FS_PAK_AES_KEY, or put
 // it in a gitignored `.pak-key` file at the repo root (hex, optional 0x).
 
@@ -91,12 +97,31 @@ class Reader {
     }
 }
 
-function openPak(file, key) {
+// The 16-byte mask historical builds apply on top of AES, derived from the
+// constant 0x3204987523498753 (byte i = state >> i; state rotates right by 4).
+const HISTORICAL_XOR_MASK = (() => {
+    let state = 0x3204987523498753n;
+    const out = Buffer.alloc(16);
+    for (let i = 0n; i < 16n; i++) {
+        out[Number(i)] = Number((state >> i) & 0xffn);
+        state = (state >> 4n) | ((state & 0xfn) << 60n);
+    }
+    return out;
+})();
+
+function unmask(buf) {
+    const d = Buffer.from(buf);
+    for (let i = 0; i < d.length; i++) d[i] ^= HISTORICAL_XOR_MASK[i & 15];
+    return d;
+}
+
+// opts.xor: the pak is from a historical build that masks blocks (see top).
+function openPak(file, key, opts = {}) {
     const buf = fs.readFileSync(file);
     const ft = buf.subarray(buf.length - FOOTER_SIZE);
     if (ft.readUInt32LE(1) !== MAGIC) throw new Error(`${file}: not a pak file (bad footer magic)`);
     const version = ft.readInt32LE(5);
-    if (version !== 4) throw new Error(`${file}: pak version ${version} not supported (expected 4)`);
+    if (version !== 4 && version !== 3) throw new Error(`${file}: pak version ${version} not supported (expected 3 or 4)`);
     if (ft[0]) throw new Error(`${file}: encrypted index not supported`);
     const indexOffset = Number(ft.readBigInt64LE(9));
     const indexSize = Number(ft.readBigInt64LE(17));
@@ -108,7 +133,7 @@ function openPak(file, key) {
         const name = r.fstring();
         entries.push({ name, ...r.record() });
     }
-    return { file, buf, version, mountPoint, entries, key: key || null };
+    return { file, buf, version, mountPoint, entries, key: key || null, xor: !!opts.xor };
 }
 
 function headerSize(e) {
@@ -126,13 +151,13 @@ function readEntry(pak, e) {
     if (!e.compression) {
         const start = e.offset + headerSize(e);
         let d = pak.buf.subarray(start, start + (e.encrypted ? align16(e.size) : e.size));
-        if (e.encrypted) d = aes(key, d, true);
+        if (e.encrypted) d = aes(key, pak.xor ? unmask(d) : d, true);
         return d.subarray(0, e.size);
     }
     if (e.compression !== COMPRESS_ZLIB) throw new Error(`${e.name}: unsupported compression ${e.compression}`);
     const parts = e.blocks.map(([s, t]) => {
         let d = pak.buf.subarray(s, s + (e.encrypted ? align16(t - s) : t - s));
-        if (e.encrypted) d = aes(key, d, true);
+        if (e.encrypted) d = aes(key, pak.xor ? unmask(d) : d, true);
         return zlib.inflateSync(d.subarray(0, t - s));
     });
     const out = Buffer.concat(parts);
@@ -240,4 +265,4 @@ function writePak(file, { mountPoint, items, key, version = 4 }) {
     return entries;
 }
 
-module.exports = { loadKey, openPak, readEntry, writePak, rawRecord, headerSize };
+module.exports = { loadKey, openPak, readEntry, writePak, rawRecord, headerSize, HISTORICAL_XOR_MASK };

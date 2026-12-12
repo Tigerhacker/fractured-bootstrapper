@@ -5,14 +5,53 @@
         "size": 62232064,
         "extension": {
             "note": "Fixed windows for patch-added sections (scripts/lib/pe.js). Code starts at the base's SizeOfImage; data follows. Never move these: patch code embeds these RVAs.",
-            "code": { "rva": "0x3E06000", "size": "0x10000" },
-            "data": { "rva": "0x3E16000", "size": "0x10000" }
+            "code": {
+                "rva": "0x3E06000",
+                "size": "0x10000"
+            },
+            "data": {
+                "rva": "0x3E16000",
+                "size": "0x10000"
+            }
         },
         "source": "Source build spacegame-Win64-Shipping-30.exe (built Jul 25 2019, linked 2019-08-13, PDB GUID 54356d53...), distributed outside Steam. NOT the Steam store exe (08dbf76d..., Jan 2019), which lacks -flhost=/-discord= support."
+    },
+    "spacegame/Binaries/Win64/spserver.exe": {
+        "sha256": "22e5a945a219dabc5ecfe72aabcf0c302e858c9b78320b633cee179a034c1e48",
+        "size": 57396736,
+        "extension": {
+            "note": "Fixed windows for patch-added sections (scripts/lib/pe.js), at this base's SizeOfImage. Never move these: patch code embeds these RVAs.",
+            "code": {
+                "rva": "0x3965000",
+                "size": "0x10000"
+            },
+            "data": {
+                "rva": "0x3975000",
+                "size": "0x10000"
+            }
+        },
+        "source": "Steam depot 310381 (app 310380), unmodified: the local dedicated server the client starts for solo play. ManifestID 8101770338226431610 (2019-01-21) lists it with SHA-1 c009243d54e1d6a83accb45964784b9cbc87acbb.",
+        "data": "spserver.exe"
     },
     "spacegame/Content/Paks/BP.pak": {
         "sha256": "cfa30ee8f3019c5b334f7a83843322e87cedd93e9c90d13b18bc4473bc975a49",
         "size": 71567712,
         "source": "Steam depot (app 310380), unmodified"
+    },
+    "spacegame/Content/BootstrapperPaks/Event_Charon.pak": {
+        "new": {
+            "mountPoint": "../../../spacegame/Content/",
+            "encrypted": false
+        },
+        "data": "BootstrapperPaks/Event_Charon.pak",
+        "source": "New additive pak for the Charon (Halloween 2017) event, built from patches/ only (no Steam base). Installed to spacegame/Content/BootstrapperPaks/, which the stock exe never mounts, so Steam \"Verify integrity\" restores stock behaviour."
+    },
+    "spacegame/Content/BootstrapperPaks/Event_Christmas.pak": {
+        "new": {
+            "mountPoint": "../../../spacegame/Content/",
+            "encrypted": false
+        },
+        "data": "BootstrapperPaks/Event_Christmas.pak",
+        "source": "New additive pak for the Christmas (Omega, 2017) event, built from patches/ only (no Steam base). Installed to spacegame/Content/BootstrapperPaks/, which the stock exe never mounts, so Steam \"Verify integrity\" restores stock behaviour."
     }
 }

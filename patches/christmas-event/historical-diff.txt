@@ -1,0 +1,530 @@
+
+== Blueprints/Makichika/Xmas/XmasEventLogic  (vs 2019-01-21 Blueprints/Maps/XmasEvent/XmasEventLogic.uasset)
+  names +50 -1  added: /Game/Blueprints/Makichika/Xmas/XmasEventLogic, bServerFinishedPostSpawn, GenericStatusModifierComponent_0, W_Notifications_27, /Game/Blueprints/HUD/W_MainHUD, SceneComponent_1, SceneComponent_0, StatusEffectWarhead_0, 0, Rutolf_CharacterSelection, GameStageChanged_Event_0, NewVar_0 ...  removed: /Game/Blueprints/Maps/XmasEvent/XmasEventLogic
+  import + /Script/CoreUObject.BoolProperty /Script/spacegame.ShipPawn.bServerFinishedPostSpawn
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_MainHUD_01.W_MainHUD_01_C.W_ScoreGamma_268
+  import + /Script/CoreUObject.Package /Game/Blueprints/HUD/W_ScoreGamma
+  import + /Script/UMG.WidgetBlueprintGeneratedClass /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.GammaBarsBg
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.GammaCountdown
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.AllyGammaShips
+  import + /Script/CoreUObject.ObjectProperty /Game/Blueprints/HUD/W_ScoreGamma.W_ScoreGamma_C.EnemyGammaShips
+  import + /Script/CoreUObject.Class /Script/UMG.PanelWidget
+  import + /Script/CoreUObject.Class /Script/UMG.Widget
+  import + /Script/CoreUObject.Function /Script/UMG.Widget.GetParent
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.NotEqual_ObjectObject
+  import + /Script/CoreUObject.Function /Script/UMG.Widget.RemoveFromParent
+  import + /Script/CoreUObject.ObjectProperty /Script/spacegame.ShipPawn.TargetingComponent
+  import + /Script/CoreUObject.Class /Script/spacegame.TargetingComponent
+  import + /Script/CoreUObject.Function /Script/spacegame.TargetingComponent.GetSelectedTarget
+  import + /Script/CoreUObject.Function /Script/spacegame.ShipPawn.GetCurrentSector
+  import + /Script/CoreUObject.Class /Script/CoreUObject.NameProperty
+  import + /Script/CoreUObject.NameProperty /Script/CoreUObject.Default__NameProperty
+  import + /Script/CoreUObject.Function /Script/Engine.KismetMathLibrary.EqualEqual_NameName
+  exports: 600 | identical 581 | identical-after-name-remap 0 | flags-changed 0 | changed 5 | added 14 | removed 0
+    changed  /Script/Engine.BlueprintGeneratedClass   XmasEventLogic_C  796 -> 876 B
+    changed  XmasEventLogic_C                         Default__XmasEventLogic_C  7632 -> 8204 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.ExecuteUbergraph_XmasEventLogic  22024 -> 22460 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.TickUpGammaClient  60 -> 74 B
+    changed  /Script/CoreUObject.Function             XmasEventLogic_C.ReceiveTick  72 -> 92 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfiguredScore  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasConfigureGammaHUD  509 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasMainHUD  36 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasScore  36 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasConfigureGammaHUD.XmasGammaPanel  36 B
+    added    /Script/CoreUObject.BoolProperty         XmasEventLogic_C.XmasCombatVoicePending  34 B
+    added    /Script/CoreUObject.BoolProperty         XmasEventLogic_C.XmasIntroVoicePlayed  34 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasTauntedBossPawn  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasCombatTargeted  70 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasDetectCombat  446 B
+    added    /Script/CoreUObject.ObjectProperty       XmasEventLogic_C.XmasDetectCombat.XmasVoiceTarget  36 B
+    added    /Script/CoreUObject.Function             XmasEventLogic_C.XmasSelectEncounterVoice  442 B
+    added    /Script/CoreUObject.NameProperty         XmasEventLogic_C.XmasSelectEncounterVoice.OriginalEvent  32 B
+    added    /Script/CoreUObject.NameProperty         XmasEventLogic_C.XmasSelectEncounterVoice.ReturnValue  32 B
+
+== Environment/Planets/Zeroed/Materials/Omega/BP_Planet_Omega_A_Atmos  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/BP_Planet_Omega_A_Atmos.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +3 -0  added: SCS_Node_0, SimpleConstructionScript_0, 0
+  exports: 7 | identical 7 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Moon_Omega_A  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Moon_Omega_A.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A_Atmos  (vs 2018-03-01 Environment/Planets/Zeroed/Materials/Omega/MI_Planet_Omega_A_Atmos.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  exports: 1 | identical 1 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Map_ActionConquest_A1_B2_XmasEvent  (vs 2018-03-01 Maps/ActionConquest/Map_ActionConquest_A1_B2_XmasEvent.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +23 -0  added: BookMark_0, BookMark_2, BP_CommunicationManager_144, 0, InstancedFoliageActor_0, LevelStreamingAlwaysLoaded_1, LevelStreamingAlwaysLoaded_10, LevelStreamingAlwaysLoaded_11, LevelStreamingAlwaysLoaded_13, LevelStreamingAlwaysLoaded_14, LevelStreamingAlwaysLoaded_15, LevelStreamingAlwaysLoaded_16 ...
+  exports: 52 | identical 52 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +224 -0  added: MapBuildDataId, /Game/Environment/Sky/Nebulas/BP_Nebula_3, MI_Nebula_Vertex_9, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_01/SM_Env_Asteroid_Rainbow, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_02/SM_Env_Asteroid_Rainbow, /Game/Environment/Asteroids/Early_Access/SharpTextured/Asteroid_Rainbow_04/SM_Env_Asteroid_Rainbow, /Game/Environment/Sky/Textures/MI_Nebula_Vertex_9, /Game/Environment/Skybox/SM_Starmesh, SceneComponent_1, SM_Starmesh, StatusEffectWarhead_0, BodySetup_588 ...
+  exports: 436 | identical 435 | identical-after-name-remap 0 | flags-changed 0 | changed 1 | added 0 | removed 0
+    changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_Omega_Art.PersistentLevel.SphereReflectionCapture_Alpha1.NewReflectionComponent  1573174 -> 685837 B
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Art_BuiltData.uasset)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +269 -0  added: HQ_Lightmap0_31, HQ_Lightmap0_32, HQ_Lightmap0_33, HQ_Lightmap0_34, HQ_Lightmap0_35, HQ_Lightmap0_36, HQ_Lightmap0_37, HQ_Lightmap0_38, HQ_Lightmap0_39, HQ_Lightmap0_40, HQ_Lightmap0_41, HQ_Lightmap0_42 ...
+  exports: 270 | identical 270 | identical-after-name-remap 0 | flags-changed 0 | changed 0 | added 0 | removed 0
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_Omega_Design.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +557 -0  added: /Game/Blueprints/Makichika/Xmas/XmasEventLogic, XmasEventLogic_C, Default__XmasEventLogic_C, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, GenericStatusModifierComponent_0, W_Notifications_27, /Game/Blueprints/HUD/W_MainHUD, SceneComponent_1, SceneComponent_0 ...
+  import + /Script/CoreUObject.WeakObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
+  import + /Script/CoreUObject.Package /Game/Blueprints/Makichika/Xmas/XmasEventLogic
+  import + /Script/Engine.BlueprintGeneratedClass /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C
+  import + /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C /Game/Blueprints/Makichika/Xmas/XmasEventLogic.Default__XmasEventLogic_C
+  import + /Script/Engine.SceneComponent /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C.DefaultSceneRoot_GEN_VARIABLE
+  import - /Script/CoreUObject.ObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
+  import ~ #276: /Script/CoreUObject.ObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState -> /Script/CoreUObject.WeakObjectProperty /Script/spacegame.StatusEffectInflictorData.InflictorPlayerState
+  exports: 1570 | identical 1163 | identical-after-name-remap 0 | flags-changed 403 | changed 2 | added 2 | removed 0
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.UberGraphFrame  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/Engine.BlueprintGeneratedClass   Map_ActionConquest_Omega_Design_C  755 -> 755 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed Map_ActionConquest_Omega_Design_C        Default__Map_ActionConquest_Omega_Design_C  8797 -> 8797 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.BadguyCrew.BadguyCrew  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.BadguyCrew  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.XmasBotKilledServer  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.EntryPoint  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design  15375 -> 15375 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.RemoveXmasWidget  60 -> 60 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.PusherDead  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ZeroHealthReached  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.CustomEvent.deltaHp  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.CustomEvent  72 -> 72 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.BossTakesAHit.deltaHp  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.BossTakesAHit  72 -> 72 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.On HUD Ready  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.StartCountdownTimer.TimeTillNextBossfight  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.StartCountdownTimer  74 -> 74 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ClearCountdownText  60 -> 60 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.SetPusherBotMessageClient.KillingTeam  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.SetPusherBotMessageClient  74 -> 74 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.TickUpGammaClient  60 -> 60 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.Notifications  60 -> 60 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ResetNextJumpToGamma  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.StopMovingAOEAlong  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BndEvt__TriggerVolume1_Gamma_K2Node_ActorBoundEvent_0_ActorBeginOverlapSignature__DelegateSignature.OverlappedActor  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.BndEvt__TriggerVolume1_Gamma_K2Node_ActorBoundEvent_0_ActorBeginOverlapSignature__DelegateSignature  86 -> 86 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.GameStageChanged_Event_0.Stage  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.GameStageChanged_Event_0  72 -> 72 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BadmanGotKilled.KillerLastHit  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.BadmanGotKilled  114 -> 114 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BadmanGotKilled.DamageAssists.DamageAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.BadmanGotKilled.DamageAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BadmanGotKilled.SupportAssists.SupportAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.BadmanGotKilled.SupportAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_DamageAssists.K2Node_CustomEvent_DamageAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_DamageAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_SupportAssists.K2Node_CustomEvent_SupportAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_SupportAssists  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeArray_Array.K2Node_MakeArray_Array  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeArray_Array  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeArray_Array2.K2Node_MakeArray_Array2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeArray_Array2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.NavPoints.NavPoints  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.NavPoints  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.PlayersInSector.PlayersInSector  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ArrayProperty        Map_ActionConquest_Omega_Design_C.PlayersInSector  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ByteByte_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ByteByte_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ByteByte_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ByteByte_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue5  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_IntInt_ReturnValue6  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ObjectObject_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ObjectObject_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_EqualEqual_ObjectObject_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_ForceJumpToDestination_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_ForceJumpToDestination_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GreaterEqual_IntInt_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GreaterEqual_IntInt_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsAlliedTeamToLocalPlayer_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsBotInOmega_value  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsBotInOmega_value2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsDedicatedServer_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsDedicatedServer_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsDedicatedServer_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsDedicatedServer_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsDedicatedServer_ReturnValue5  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsLocalPlayerInOmega_value  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsPlayInEditor_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue10  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue11  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue12  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue13  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue14  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue15  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue16  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue17  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue18  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue19  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue20  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue21  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue22  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue23  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue5  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue6  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue7  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue8  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_IsValid_ReturnValue9  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_ReturnValue5  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Less_IntInt_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Less_IntInt_ReturnValue2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Less_IntInt_ReturnValue3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Less_IntInt_ReturnValue4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_RandomBool_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess10  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess11  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess12  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess13  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess14  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess15  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess16  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess17  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess18  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess19  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess3  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess4  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess5  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess6  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess7  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess8  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_bSuccess9  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_SwitchInteger2_CmpSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_SwitchInteger3_CmpSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_SwitchInteger_CmpSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_Has_Been_Initd_Variable  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_Has_Been_Initd_Variable2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_IsClosed_Variable  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_IsClosed_Variable2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_Variable  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_Variable2  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_bool_Whether_the_gate_is_currently_open_or_close_Variable  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ReceiveTick.DeltaSeconds  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ReceiveTick  72 -> 72 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.ReceiveBeginPlay  58 -> 58 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.OnRep_AIShipPawnReferenceXmasbot  43 -> 43 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsBotInOmega.value  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.IsBotInOmega  419 -> 419 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsBotInOmega.BotIsInOmega  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsBotInOmega.CallFunc_EqualEqual_ObjectObject_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsBotInOmega.CallFunc_Less_IntInt_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsBotInOmega.K2Node_DynamicCast_bSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.value  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.Function             Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega  521 -> 521 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_EqualEqual_ObjectObject_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_IsValid_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_Less_IntInt_ReturnValue  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.K2Node_DynamicCast_bSuccess  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.PlayerIsInOmega  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.IsPiE  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.ShouldAttachAOEtoPusherBot  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.Team1GotBuff  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.BoolProperty         Map_ActionConquest_Omega_Design_C.UpdatePushePriosPending  34 -> 34 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.BossKillingTeam  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetTeam_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetTeam_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetTeam_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_KillingTeam  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_Stage  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select_Default  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable6  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ByteProperty         Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_byte_Variable7  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate6  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.DelegateProperty     Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CreateDelegate_OutputDelegate7  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Conv_IntToFloat_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Divide_FloatFloat_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Divide_FloatFloat_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetCurrentHealth_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetCurrentHealth_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetMaxHealth_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetMaxHealth_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.FloatProperty        Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Event_DeltaSeconds  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.BadmanBounty  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.CurrentNavPointIndex  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue4  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue5  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Add_IntInt_ReturnValue6  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Length_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Length_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Length_ReturnValue3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_RandomIntegerInRange_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_RandomIntegerInRange_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_RandomIntegerInRange_ReturnValue3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_deltaHp  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_deltaHp2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_TimeTillNextBossfight  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Array_Index_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Array_Index_Variable2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Array_Index_Variable3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Loop_Counter_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Loop_Counter_Variable2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_int_Loop_Counter_Variable3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsBotInOmega.CallFunc_Add_IntInt_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsBotInOmega.CallFunc_Array_Length_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsBotInOmega.Temp_int_Array_Index_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsBotInOmega.Temp_int_Loop_Counter_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_Add_IntInt_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_Array_Length_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.Temp_int_Array_Index_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.Temp_int_Loop_Counter_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.OmegaNumberClient  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.OmegaNumberServer  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.IntProperty          Map_ActionConquest_Omega_Design_C.TimeTillNextOmega  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    changed  /Script/Engine.Level                     Map_ActionConquest_Omega_Design.PersistentLevel  2526 -> 2526 B
+    flags-changed Map_ActionConquest_Omega_Design_C        Map_ActionConquest_Omega_Design.PersistentLevel.Map_ActionConquest_Omega_Design_C_0  12 -> 12 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDs.ReplacementPartGUIDs_Value  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDs.ReplacementPartGUIDs  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.MapProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDs  40 -> 40 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDsPusher.ReplacementPartGUIDsPusher_Value  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDsPusher.ReplacementPartGUIDsPusher  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.MapProperty          Map_ActionConquest_Omega_Design_C.ReplacementPartGUIDsPusher  40 -> 40 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.AIShipPawnReferencePusher  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.AIShipPawnReferenceXmasbot  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BadmanGotKilled.Victim  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BndEvt__TriggerVolume1_Gamma_K2Node_ActorBoundEvent_0_ActorBeginOverlapSignature__DelegateSignature.OtherActor  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.BossPlayerState  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.DebuffPusherBotRef  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.DetectAOE  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Get_Item  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Get_Item2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Array_Get_Item3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_BeginDeferredActorSpawnFromClass_ReturnValue5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Create_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_FinishSpawningActor_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_FinishSpawningActor_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_FinishSpawningActor_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_FinishSpawningActor_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_FinishSpawningActor_ReturnValue5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetGameMode_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetGameState_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetGameState_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetHUD_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetHUD_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetHUD_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetHUD_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetLocalPlayerController_ReturnValue6  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_GetOwner_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue6  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue7  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetPawn_ReturnValue8  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_ServerSpawnCustomBotPlayer_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_ServerSpawnCustomBotPlayer_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_ActorBoundEvent_OtherActor  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_ActorBoundEvent_OverlappedActor  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_KillerLastHit  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_CustomEvent_Victim  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsAIShip_Pawn  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsAIShip_Pawn2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsAIShip_Pawn3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsMining_Game_State_Blueprint  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsMining_Game_State_Blueprint2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsShip_Pawn  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsShip_Pawn2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsShip_Pawn3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsShip_Pawn4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Base_Game_Mode  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_AIController  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_HUD  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_HUDBlueprint  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_HUDBlueprint2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_HUDBlueprint3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_Player_State  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_Player_State2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_Player_State3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_DynamicCast_AsSpace_Game_Player_State4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.HUDReference  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsBotInOmega.CallFunc_Array_Get_Item  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsBotInOmega.K2Node_DynamicCast_AsShip_Pawn  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_Array_Get_Item  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_GetLocalPlayerController_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.CallFunc_K2_GetPawn_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.IsLocalPlayerInOmega.K2Node_DynamicCast_AsShip_Pawn  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.JD_OmegaBoss_Centre2_ExecuteUbergraph_Map_ActionConquest_Omega_Design_RefProperty  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.JD_OmegaBoss_Centre_ExecuteUbergraph_Map_ActionConquest_Omega_Design_RefProperty  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.OmegaWidgetRef  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.PusherBotController  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.PusherPlayerState  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ShipDetectionArea_Gamma1_EdGraph_1_RefProperty  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ShipDetectionArea_Gamma1_EdGraph_2_RefProperty  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.ShipDetectionArea_Gamma1_ExecuteUbergraph_Map_ActionConquest_Omega_Design_RefProperty  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.T2PusherBotController  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.XmasBotBuffVariable  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.XmasBotController  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.ObjectProperty       Map_ActionConquest_Omega_Design_C.XmasBotNoJumpAOE  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    changed  /Game/Blueprints/Sectors/ShipDetectionAreaBlueprint.ShipDetectionAreaBlueprint_C Map_ActionConquest_Omega_Design.PersistentLevel.ShipDetectionArea_Gamma1  446 -> 491 B
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.BotName  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.BotSuffix  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Concat_StrStr_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Concat_StrStr_ReturnValue2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Concat_StrStr_ReturnValue3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_Conv_IntToString_ReturnValue  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select2_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select3_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select4_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select5_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select6_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_Select7_Default  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable10  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable11  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable12  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable13  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable14  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable15  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable16  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable17  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable18  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable19  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable2  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable20  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable21  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable22  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable23  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable24  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable25  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable26  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable27  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable28  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable29  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable3  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable30  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable31  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable32  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable4  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable5  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable6  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable7  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable8  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StrProperty          Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.Temp_string_Variable9  32 -> 32 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.Blue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.BossShipGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.BrawlerGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.BrawlerSkinGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.DestroyerBotSetup  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.DestroyerGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.DestroyerSkinGuid  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetActorLocation_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetActorLocation_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_GetActorLocation_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_SweepHitResult  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_SweepHitResult2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_SweepHitResult3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_SweepHitResult4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_K2_SetActorLocation_SweepHitResult5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_MakeTransform_ReturnValue  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_MakeTransform_ReturnValue2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_MakeTransform_ReturnValue3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_MakeTransform_ReturnValue4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.CallFunc_MakeTransform_ReturnValue5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_ObjectiveTagPriority  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_ObjectiveTagPriority2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_ObjectiveTagPriority3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_ObjectiveTagPriority4  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_ObjectiveTagPriority5  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_SpaceGamePlayerSetup  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_StatusEffectInflictorData  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_StatusEffectInflictorData2  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ExecuteUbergraph_Map_ActionConquest_Omega_Design.K2Node_MakeStruct_StatusEffectInflictorData3  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.Green  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.Grey  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff1StatusEffectInfo  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff1StatusModifier  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff2StatusEffectInfo  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff2StatusModifier  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff3StatusEffectInfo  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.OmegaBuff3StatusModifier  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ParagonGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.ParagonSkinGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.PioneerGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.PioneerSkinGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.PusherShipGUID  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.PusherShipSkinGuid  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.Red  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    flags-changed /Script/CoreUObject.StructProperty       Map_ActionConquest_Omega_Design_C.White  36 -> 36 B  [notForClient 0->1; notForServer 0->1]
+    added    /Game/Blueprints/Makichika/Xmas/XmasEventLogic.XmasEventLogic_C Map_ActionConquest_Omega_Design.PersistentLevel.XmasEventLogic_Restored  70 B
+    added    /Script/Engine.SceneComponent            Map_ActionConquest_Omega_Design.PersistentLevel.XmasEventLogic_Restored.DefaultSceneRoot  12 B
+
+== Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump  (vs 2018-03-01 Maps/ActionConquest/Xmas/Map_ActionConquest_T3Jump.umap)
+  summary.unversioned: {"historical":true,"restored":false}
+  summary.legacyUE3Version: {"historical":0,"restored":864}
+  summary.fileVersionUE4: {"historical":0,"restored":514}
+  summary.customVersions: +31 -0
+  names +46 -0  added: MapBuildDataId, CurveFloat_0, CurveFloat_1, CurveFloat_3, CurveVector_0, FlightModelStatusModifierComponent_0, SceneComponent_1, SceneComponent_3, SceneComponent_9, SceneComponent_2, SphereComponent_9, StatusEffectWarhead_0 ...
+  exports: 126 | identical 123 | identical-after-name-remap 0 | flags-changed 0 | changed 3 | added 0 | removed 0
+    changed  /Script/Engine.LightMapTexture2D         Map_ActionConquest_T3Jump_BuiltData.HQ_Lightmap0_1  5903 -> 5903 B
+    changed  /Script/Engine.LightMapTexture2D         Map_ActionConquest_T3Jump_BuiltData.LQ_Lightmap_0_1  3159 -> 3159 B
+    changed  /Script/Engine.SphereReflectionCaptureComponent Map_ActionConquest_T3Jump.PersistentLevel.SphereReflectionCapture_T1Jump1.NewReflectionComponent  1573129 -> 213914 B

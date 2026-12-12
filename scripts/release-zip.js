@@ -89,7 +89,7 @@ function unpack(zipFile, dataDir = DATA) {
         if (!m) continue; // README, SHA256SUMS, bootlegger.json
         const data = e.read();
         if (sha256(data) !== m.sha256) throw new Error(`${e.name} in zip does not match patch_manifest.js (zip is from another patch level?)`);
-        fs.mkdirSync(dataDir, { recursive: true });
+        fs.mkdirSync(path.dirname(path.join(dataDir, m.src)), { recursive: true }); // src may be in a subfolder (BootstrapperPaks/)
         fs.writeFileSync(path.join(dataDir, m.src), data);
         n++;
         byDest.delete(e.name);

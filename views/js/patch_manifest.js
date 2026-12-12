@@ -28,20 +28,20 @@ const dataMapping = [
     {
         src: "gamemodes-config.js",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-config.js",
-        md5: "98ef75a070c63ade15da66dbb187a6b8",
-        sha256: "3c4faf4289b6cff79c4a7af42fd0d027b26ee8cde8b273da6ffdee9e095c5067",
+        md5: "a41e869f83b0f1a668934f6f5031650d",
+        sha256: "780991ec9a9da6a8a747e13db68c6187e05a171fd2d0e67fd11f630f7bd54576",
     },
     {
         src: "gamemodes-styles.css",
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/gamemodes-styles.css",
-        md5: "a77c0549eef2a7ec86c47d00c24658ea",
-        sha256: "51b2eddc2dc7193bb954bc19f8706994ba7070d13fe2f7eedd079403a08e3a4d",
+        md5: "2c1d43e5f093c3352d9dd473c4bf06fa",
+        sha256: "745ef4828c7c7165b161105767f1baf8a4952f20de2da1ef359d3ecdb3630b73",
     },
     {
         src: "nsloctext.js",
         dest: "spacegame/Content/UIResources/frontend/data/translations/nsloctext.js",
-        md5: "322cedd955cd2b720967dda851164140",
-        sha256: "d677ad0f5d8efa53b7f24ef6574fa348d469de33e96033ad95c0f39316a71c0b",
+        md5: "724d2ebd184a275f2c5bd7f5e0a53975",
+        sha256: "0af5b738f6b2188c9ed82298ddc57b43cce30ce67eada31d305a21cf2e650684",
     },
     {
         src: "BP.pak",
@@ -66,6 +66,24 @@ const dataMapping = [
         dest: "Engine/Config/BaseEngine.ini",
         md5: "280bf6a1ea48fa3c536a7a3b20cc150c",
         sha256: "047690ae6ce7ba5c0c7a5c8ab5b786050f02f985f3f8958f4d66f85ad1223dd4",
+    },
+    {
+        src: "images/gamemodes/legacy/charon-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/charon-event.png",
+        md5: "87d989de8907dadabe053c25186217e2",
+        sha256: "cb7d6efe2c0682342dde1b87170fdc3b8c397b6d5a132563e205884cca2de198",
+    },
+    {
+        src: "images/gamemodes/legacy/xmas-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/xmas-event.png",
+        md5: "8ca8a934bc4555c76223cc623171aa55",
+        sha256: "d030283c97c009d8f1e1bf0db45cfa83c4840681a840ea45779309cc8644dcbf",
+    },
+    {
+        src: "images/gamemodes/legacy/fog-event.png",
+        dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/fog-event.png",
+        md5: "6666818daff4ff9d99000333c7dcfc77",
+        sha256: "4e05dc1edc0cc3fff0837ecd0f9582989488045e63be0e71a218432e7b04ae05",
     }
 ];
 
