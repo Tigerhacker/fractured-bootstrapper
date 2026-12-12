@@ -1,7 +1,7 @@
 {
   "id": "charon-event",
   "title": "Charon (Halloween 2017) event maps and assets",
-  "status": "testing",
+  "status": "shipped",
   "requires": [],
   "target": "spacegame/Content/BootstrapperPaks/Event_Charon.pak",
   "assets": [

@@ -30,8 +30,7 @@
                 "size": "0x10000"
             }
         },
-        "source": "Steam depot 310381 (app 310380), unmodified: the local dedicated server the client starts for solo play. ManifestID 8101770338226431610 (2019-01-21) lists it with SHA-1 c009243d54e1d6a83accb45964784b9cbc87acbb.",
-        "data": "spserver.exe"
+        "source": "Steam depot 310381 (app 310380), unmodified: the local dedicated server the client starts for solo play. ManifestID 8101770338226431610 (2019-01-21) lists it with SHA-1 c009243d54e1d6a83accb45964784b9cbc87acbb."
     },
     "spacegame/Content/Paks/BP.pak": {
         "sha256": "cfa30ee8f3019c5b334f7a83843322e87cedd93e9c90d13b18bc4473bc975a49",

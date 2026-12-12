@@ -1,7 +1,7 @@
 {
   "id": "solo-event-episodes",
   "title": "Solo vs AI legacy episodes for the Charon and Christmas event maps",
-  "status": "testing",
+  "status": "shipped",
   "requires": [
     "charon-event",
     "christmas-event",

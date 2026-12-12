@@ -1,7 +1,7 @@
 {
   "id": "christmas-event",
   "title": "Christmas (Omega) event maps and assets",
-  "status": "testing",
+  "status": "shipped",
   "requires": [],
   "target": "spacegame/Content/BootstrapperPaks/Event_Christmas.pak",
   "assets": [

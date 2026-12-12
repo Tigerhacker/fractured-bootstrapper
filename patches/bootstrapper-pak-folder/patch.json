@@ -1,7 +1,7 @@
 {
   "id": "bootstrapper-pak-folder",
   "title": "Mount spacegame/Content/BootstrapperPaks/ (skip with -NoBootstrapperPaks)",
-  "status": "testing",
+  "status": "shipped",
   "requires": [],
   "targets": [
     {

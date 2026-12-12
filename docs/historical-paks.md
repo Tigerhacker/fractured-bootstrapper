@@ -89,7 +89,7 @@ the current build.
 ## Shipping event paks (maintainer)
 
 The four patches (`bootstrapper-pak-folder`, the two event patches and `solo-event-episodes`)
-are `testing`. To ship them together:
+shipped in 2.1.0. These were the steps used to ship them, kept for the next pak:
 
 1. Test in-game with `npm run patches:build -- --testing --out ../fs-test` (copy the exe over
    `spacegame/Binaries/Win64/Fractured Space.exe` and `BootstrapperPaks/*.pak` into

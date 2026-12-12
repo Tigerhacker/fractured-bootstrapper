@@ -1,6 +1,6 @@
 {
     "name": "fractured-space-bootstrapper",
-    "version": "2.0.1",
+    "version": "2.1.0",
     "description": "Launcher and patcher for playing Fractured Space on community servers",
     "author": "Tigerhacker",
     "repository": {
@@ -74,7 +74,7 @@
                 "rpm"
             ],
             "category": "Game",
-      "icon": "build/icons",
+            "icon": "build/icons",
             "executableName": "fractured-space-bootstrapper",
             "artifactName": "FracturedSpaceBootstrapper-${arch}.${ext}",
             "maintainer": "Tigerhacker <2382883+Tigerhacker@users.noreply.github.com>",

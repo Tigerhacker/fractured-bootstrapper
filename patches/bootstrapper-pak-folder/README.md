@@ -46,8 +46,7 @@ identical to the client's `FCommandLine::Get`):
 
 The stub is the same source (`src/stub.S`, `--defsym SERVER=1` for the server; `build.sh` builds
 both). The server's `.fspcode`/`.fspdata` windows start at its SizeOfImage (`bases.json`).
-`spserver.exe` has no `dataMapping` entry yet: `bases.json` `"data"` names its output, and a build
-only produces it when a selected patch changes it, so shipped-only builds are unchanged. The server
+`spserver.exe` ships with this patch (its own `dataMapping` entry). The server
 is started by the client, so `-NoBootstrapperPaks` on the client does not reach it; with safe mode
 on the server still mounts the folder, which only adds maps nobody can select.
 

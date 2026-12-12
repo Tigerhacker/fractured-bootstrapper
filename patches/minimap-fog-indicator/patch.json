@@ -1,7 +1,7 @@
 {
   "id": "minimap-fog-indicator",
   "title": "Show space fog (Nebula Storm) on the in-match minimap again",
-  "status": "testing",
+  "status": "shipped",
   "target": "spacegame/Content/Paks/BP.pak",
   "assets": [
     {

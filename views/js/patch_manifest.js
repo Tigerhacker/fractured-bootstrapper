@@ -4,8 +4,8 @@ const dataMapping = [
     {
         src: "Fractured Space.exe",
         dest: "spacegame/Binaries/Win64/Fractured Space.exe",
-        md5: "cf0343ba8e3c6f235efbec46cadafd0f",
-        sha256: "432144749c867c9bb423e6970cd7a09de0672790bd2c727b4bef3ab596cad406",
+        md5: "0deaabef64475286f2903c49d1a499bf",
+        sha256: "db2250c7a29f7427215ac510ee9eb32c9d2bb89437eba8d9ef475e64ea7d4b01",
     },
     {
         src: "ClientConfig.json",
@@ -46,8 +46,8 @@ const dataMapping = [
     {
         src: "BP.pak",
         dest: "spacegame/Content/Paks/BP.pak",
-        md5: "e93cc6c7560fd91527e5e7ae5a90131c",
-        sha256: "51fd7ea2aa695fb8761b245845c8bc8241c0fd1f6439f5136e86e0b630ee5245",
+        md5: "7731f91796ff07940ae4f465e1f656af",
+        sha256: "7247a7f93dd938f8e0b9113b8cd6d0384a45b5b4bf5909a6e4b491e79f3b9033",
     },
     {
         src: "results-script.js",
@@ -84,6 +84,24 @@ const dataMapping = [
         dest: "spacegame/Content/UIResources/frontend/views/gamemodes/images/legacy/fog-event.png",
         md5: "6666818daff4ff9d99000333c7dcfc77",
         sha256: "4e05dc1edc0cc3fff0837ecd0f9582989488045e63be0e71a218432e7b04ae05",
+    },
+    {
+        src: "BootstrapperPaks/Event_Charon.pak",
+        dest: "spacegame/Content/BootstrapperPaks/Event_Charon.pak",
+        md5: "23d61faaa36ecc3d7957ac602ff822b2",
+        sha256: "df58934b92ef8daa37e82e47e0b9563ba6546215d95d790ba809eef5462f5ee1",
+    },
+    {
+        src: "BootstrapperPaks/Event_Christmas.pak",
+        dest: "spacegame/Content/BootstrapperPaks/Event_Christmas.pak",
+        md5: "d86148802b48c12f7546fda8d851b813",
+        sha256: "7de663defe674082b45a782b3d0cc6df676cf6567d0a845ee756e4d9c2e5340a",
+    },
+    {
+        src: "spserver.exe",
+        dest: "spacegame/Binaries/Win64/spserver.exe",
+        md5: "9735d2a554ed29fe0b167608b22a557b",
+        sha256: "0867f0d175a0ced06a25024a12efdd06cc5f80f72b00357e135b8c6c9febde73",
     }
 ];
 
@@ -91,7 +109,9 @@ const dataMapping = [
 // other folder: a dest whose folder is missing from the install is an error, since it means
 // the install is broken or not the one we expect. List every new folder on its own, including
 // new parents (both "spacegame/Content/New" and "spacegame/Content/New/Sub").
-const createDirs = [];
+const createDirs = [
+    "spacegame/Content/BootstrapperPaks",
+];
 
 module.exports = {
     patchLevel,
