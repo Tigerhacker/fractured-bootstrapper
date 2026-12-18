@@ -79,4 +79,4 @@ Publish the release only after both the Windows and Linux builds are uploaded, o
 won't find `latest-linux.yml` and their update check fails.
 
 # Join the Discord community
-[https://discord.gg/6DqDJUWgWQ](https://discord.gg/u4gsGCrqfp)
+[https://lifeline.returnvector.net/discord.html](https://lifeline.returnvector.net/discord.html)
