@@ -8,6 +8,7 @@ const { GAME_EXE, resolveGamePath, resolveGamePaths } = require('./game-folder.j
 const { dataMapping, createDirs } = require('./patch_manifest.js');
 const settings = require('./settings.js');
 const bootstrapperPaks = require('./bootstrapper-paks.js');
+const steamPresence = require('./steam-presence.js');
 
 function redact(text) {
     return String(text).replace(/-discord=[^\s"]+/g, "-discord=<removed>");
@@ -151,6 +152,10 @@ function launchWindows(folder, args, callback) {
     child.on('exit', (code) => {
         if (code) reportError(new Error(`Game exited with code ${code}`));
     });
+
+    // The game never registers with Steam itself; a helper does it so Steam shows it as running.
+    // It exits on its own when the game does.
+    if (child.pid) steamPresence.start(folder, child.pid);
 
     let gameUpChecker = setInterval(() => {
         child_process.exec('tasklist', (error, stdout) => {
